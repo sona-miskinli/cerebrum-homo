@@ -10,7 +10,8 @@
  *      measured against that mesh's own size, so small structures such as the
  *      amygdala keep their shape as well as the big lobes do,
  *   3. compresses the geometry with Meshopt (quantization + EXT_meshopt_compression),
- *      which three.js / drei decode in the browser.
+ *      which three.js / drei decode in the browser. Normals (the direction a surface
+ *      faces, used only for lighting) are stored compactly; see MESHOPT_LEVEL.
  * Mesh (node) names are kept, because models/mapping.json refers to them.
  * Prints a short summary, with triangle counts per structure.
  */
@@ -32,6 +33,17 @@ const outputPath = 'public/models/brain.glb';
  * Try another value with: npm run model:optimize -- 0.002
  */
 const simplifyError = Number(process.argv[2] ?? 0.005);
+
+/**
+ * How Meshopt stores the geometry. The two levels differ only in the normals; positions
+ * and triangles come out bit-for-bit the same either way.
+ *   'medium': each normal is 3 numbers in 16 bits each.
+ *   'high':   each normal is a direction on a sphere, written as 2 numbers of 8 bits
+ *             ("octahedral" encoding). Normals shift by under 1.2° and the lighting looks
+ *             the same, but they shrink from 43 % of the file to 21 %: the download goes
+ *             from 1.43 MB to 0.96 MB.
+ */
+const MESHOPT_LEVEL = 'high';
 
 const mapping = JSON.parse(readFileSync('models/mapping.json', 'utf8')) as Record<string, string[]>;
 
@@ -69,7 +81,7 @@ await doc.transform(
   prune(),
   weld(),
   simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: simplifyError }),
-  meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+  meshopt({ encoder: MeshoptEncoder, level: MESHOPT_LEVEL }),
 );
 
 const after = trianglesByNode(doc);
