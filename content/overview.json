@@ -1,0 +1,89 @@
+{
+  "name": "The human brain",
+  "latinName": "Encephalon",
+  "summary": "The brain is the organ inside the skull that, together with the spinal cord, makes up the central nervous system. An adult brain holds roughly 86 billion nerve cells (**neurons**) and about as many other cells, mostly support cells called **glia**, wired together into networks. Moving, sensing, remembering and feeling all depend on many brain regions working together, not on any single region alone. Click a part of the brain to learn what it is involved in, and how sure science is about each claim.",
+  "claims": [
+    {
+      "claim": "Together with the spinal cord, the brain forms the central nervous system.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022"]
+    },
+    {
+      "claim": "An adult human brain has about 86 billion neurons, plus a similar number of other cells, mostly glia.",
+      "evidence": "established",
+      "sourceIds": ["azevedo-2009", "von-bartheld-2016"]
+    },
+    {
+      "claim": "The brain makes up about 2% of body weight but uses about 20% of the body's energy.",
+      "evidence": "established",
+      "sourceIds": ["raichle-2002"]
+    },
+    {
+      "claim": "Most mental abilities depend on many brain regions working together in networks, not on a single region.",
+      "evidence": "established",
+      "sourceIds": ["bassett-2017"]
+    },
+    {
+      "claim": "The two halves of the brain (hemispheres) are partly specialized: in most people, for example, language depends more on the left hemisphere.",
+      "evidence": "established",
+      "sourceIds": ["toga-2003"]
+    },
+    {
+      "claim": "\"We only use 10% of our brain.\" Brain scans show activity throughout the brain, and damage to almost any part of it has effects.",
+      "evidence": "myth",
+      "sourceIds": ["lilienfeld-2010"]
+    },
+    {
+      "claim": "\"People are either left-brained (logical) or right-brained (creative).\" A study of over 1,000 people's brain scans found no sign that some people use one hemisphere more than the other overall.",
+      "evidence": "myth",
+      "sourceIds": ["nielsen-2013", "lilienfeld-2010"]
+    },
+    {
+      "claim": "\"The brain has ten times more glial cells than neurons.\" Careful cell counts show roughly one glial cell per neuron.",
+      "evidence": "myth",
+      "sourceIds": ["von-bartheld-2016"]
+    }
+  ],
+  "unknowns": "Nobody yet knows how the activity of billions of neurons gives rise to conscious experience: why seeing red or feeling pain *feels like something*. There is no complete wiring diagram of the human brain at the level of single cells, and we only partly understand how memories are stored and why brains differ from person to person. Even the well-known figure of 86 billion neurons comes from careful counts in just four adult men, so how much it varies between people is still being measured.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 13.2: The Central Nervous System. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "azevedo-2009",
+      "citation": "Azevedo FAC, Carvalho LRB, Grinberg LT et al. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. Journal of Comparative Neurology, 513(5), 532–541.",
+      "url": "https://doi.org/10.1002/cne.21974"
+    },
+    {
+      "id": "von-bartheld-2016",
+      "citation": "von Bartheld CS, Bahney J, Herculano-Houzel S (2016). The search for true numbers of neurons and glial cells in the human brain: a review of 150 years of cell counting. Journal of Comparative Neurology, 524(18), 3865–3895.",
+      "url": "https://doi.org/10.1002/cne.24040"
+    },
+    {
+      "id": "raichle-2002",
+      "citation": "Raichle ME, Gusnard DA (2002). Appraising the brain's energy budget. Proceedings of the National Academy of Sciences, 99(16), 10237–10239.",
+      "url": "https://doi.org/10.1073/pnas.172399499"
+    },
+    {
+      "id": "bassett-2017",
+      "citation": "Bassett DS, Sporns O (2017). Network neuroscience. Nature Neuroscience, 20(3), 353–364.",
+      "url": "https://doi.org/10.1038/nn.4502"
+    },
+    {
+      "id": "toga-2003",
+      "citation": "Toga AW, Thompson PM (2003). Mapping brain asymmetry. Nature Reviews Neuroscience, 4(1), 37–48.",
+      "url": "https://doi.org/10.1038/nrn1009"
+    },
+    {
+      "id": "nielsen-2013",
+      "citation": "Nielsen JA, Zielinski BA, Ferguson MA, Lainhart JE, Anderson JS (2013). An evaluation of the left-brain vs. right-brain hypothesis with resting state functional connectivity magnetic resonance imaging. PLoS ONE, 8(8), e71275.",
+      "url": "https://doi.org/10.1371/journal.pone.0071275"
+    },
+    {
+      "id": "lilienfeld-2010",
+      "citation": "Lilienfeld SO, Lynn SJ, Ruscio J, Beyerstein BL (2010). 50 Great Myths of Popular Psychology: Shattering Widespread Misconceptions about Human Behavior. Wiley-Blackwell. ISBN 978-1-4051-3111-7."
+    }
+  ]
+}

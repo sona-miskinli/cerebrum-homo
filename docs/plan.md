@@ -117,6 +117,8 @@ Run with `npm test`. They fail if:
 
 The checks live in `src/content/check.ts` (`checkStructureFile`) and run from `tests/content.test.ts`; each problem is one line naming the file and field.
 
+The overview (`content/overview.json`, spec §7.3) has its own schema (`overviewSchema`) and check (`checkOverviewFile`): the same shape and source rules, with `claims` in place of `involvedIn` and no structure-only fields.
+
 ### 4.4 How content gets written
 Content is where the learning happens, so it follows a fixed process:
 1. Claude drafts the structure's content **only from sources that can be checked** (textbooks, review articles, reputable open educational resources), with real citations.

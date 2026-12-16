@@ -1,3 +1,5 @@
+import overview from '../../content/overview.json';
+
 /**
  * Every file in `content/structures/`, keyed by file name (e.g. `hippocampus.json`).
  * Vite bundles them at build time, so adding a structure needs no code change (spec §7.3).
@@ -12,3 +14,6 @@ const modules = import.meta.glob<unknown>('../../content/structures/*.json', {
 export const structureFiles: Record<string, unknown> = Object.fromEntries(
   Object.entries(modules).map(([path, data]) => [path.split('/').pop()!, data]),
 );
+
+/** The whole-brain overview, unchecked like the files above (`checkOverviewFile` checks it). */
+export const overviewFile: unknown = overview;

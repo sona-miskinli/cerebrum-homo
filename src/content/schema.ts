@@ -45,7 +45,30 @@ export const structureSchema = z.strictObject({
   sources: z.array(sourceSchema).min(1, 'must list at least one source'),
 });
 
+/** A statement about the brain as a whole, e.g. a well-known fact or a popular myth. */
+export const claimSchema = z.strictObject({
+  claim: text,
+  evidence: evidenceSchema,
+  sourceIds: z.array(idSchema).min(1, 'must list at least one source'),
+});
+
+/**
+ * The whole-brain overview (`content/overview.json`), shown when nothing is selected
+ * (spec §7.1). Like a structure, but without `id`, `group` and `relatedStructures`, and
+ * with `claims` instead of `involvedIn`, since the whole brain is involved in everything.
+ */
+export const overviewSchema = z.strictObject({
+  name: text,
+  latinName: text,
+  summary: text,
+  claims: z.array(claimSchema).min(1, 'must list at least one claim'),
+  unknowns: text,
+  sources: z.array(sourceSchema).min(1, 'must list at least one source'),
+});
+
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type InvolvedIn = z.infer<typeof involvedInSchema>;
 export type Structure = z.infer<typeof structureSchema>;
+export type Claim = z.infer<typeof claimSchema>;
+export type Overview = z.infer<typeof overviewSchema>;

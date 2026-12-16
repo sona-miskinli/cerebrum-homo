@@ -1,9 +1,46 @@
 import { describe, expect, it } from 'vitest';
 import mapping from '../models/mapping.json';
-import { checkStructureFile } from '../src/content/check.ts';
-import { structureFiles } from '../src/content/files.ts';
+import { checkOverviewFile, checkStructureFile } from '../src/content/check.ts';
+import { overviewFile, structureFiles } from '../src/content/files.ts';
 
 const knownIds = Object.keys(mapping);
+
+describe('content/overview.json', () => {
+  it('follows the content rules', () => {
+    expect(checkOverviewFile('overview.json', overviewFile)).toEqual([]);
+  });
+});
+
+describe('checkOverviewFile', () => {
+  const valid = () => ({
+    name: 'The human brain',
+    latinName: 'Encephalon',
+    summary: 'Text.',
+    claims: [{ claim: 'Text.', evidence: 'myth', sourceIds: ['book-2020'] }],
+    unknowns: 'Text.',
+    sources: [{ id: 'book-2020', citation: 'Author A (2020). Book. Publisher.' }],
+  });
+
+  it('accepts a valid file', () => {
+    expect(checkOverviewFile('overview.json', valid())).toEqual([]);
+  });
+
+  it('reports structure-only fields, missing fields and unlisted sources', () => {
+    expect(checkOverviewFile('overview.json', { ...valid(), group: 'Lobes' })).toEqual([
+      'overview.json: file has unknown field(s) "group" (check the spelling, spec §7.3)',
+    ]);
+    const noUnknowns: Partial<ReturnType<typeof valid>> = valid();
+    delete noUnknowns.unknowns;
+    expect(checkOverviewFile('overview.json', noUnknowns)).toEqual([
+      'overview.json: unknowns is missing',
+    ]);
+    const file = valid();
+    file.claims[0].sourceIds = ['paper-2021'];
+    expect(checkOverviewFile('overview.json', file)).toEqual([
+      'overview.json: claims[0].sourceIds points to "paper-2021", which is not listed in sources',
+    ]);
+  });
+});
 
 describe('content/structures', () => {
   it('has at least one file', () => {

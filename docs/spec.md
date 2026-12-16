@@ -149,6 +149,8 @@ Each structure file contains:
 
 Which parts of the 3D model belong to a structure is not stored in its content file but in `models/mapping.json`, the one place for that (decided 2026-12-11, T3.1).
 
+The **whole-brain overview** lives in `content/overview.json`. It has the same fields as a structure file except `id`, `group`, `altNames` and `relatedStructures`, and it lists `claims` (`{ claim, evidence, sourceIds }`) instead of `involvedIn`, because the whole brain is involved in everything and its claims can also be popular myths. (Decided by the owner 2026-12-16, T3.3.)
+
 A future guided tour will simply be an ordered list of structure `id`s, using the same files.
 
 ## 8. Non-functional requirements
