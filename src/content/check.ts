@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { structureSchema } from './schema.ts';
+import { overviewSchema, structureSchema, type Source } from './schema.ts';
 
 /**
  * Checks one structure content file and returns a list of readable problems (empty = fine).
@@ -31,18 +31,7 @@ export function checkStructureFile(
     add('id', `"${structure.id}" is not a structure in models/mapping.json`);
   }
 
-  const sourceIds = structure.sources.map((s) => s.id);
-  for (const id of duplicates(sourceIds)) {
-    add('sources', `use the id "${id}" more than once`);
-  }
-
-  structure.involvedIn.forEach((item, i) => {
-    for (const id of item.sourceIds) {
-      if (!sourceIds.includes(id)) {
-        add(`involvedIn[${i}].sourceIds`, `points to "${id}", which is not listed in sources`);
-      }
-    }
-  });
+  checkSources(structure.sources, structure.involvedIn, 'involvedIn', add);
 
   structure.relatedStructures.forEach((id, i) => {
     if (id === structure.id) {
@@ -56,6 +45,41 @@ export function checkStructureFile(
   }
 
   return problems;
+}
+
+/**
+ * Checks the whole-brain overview file (`content/overview.json`) the same way: its shape,
+ * and that every claim points to a listed source.
+ */
+export function checkOverviewFile(fileName: string, data: unknown): string[] {
+  const parsed = overviewSchema.safeParse(data);
+  if (!parsed.success) {
+    return parsed.error.issues.map((issue) => `${fileName}: ${describeIssue(issue, data)}`);
+  }
+  const problems: string[] = [];
+  const add = (where: string, message: string) => problems.push(`${fileName}: ${where} ${message}`);
+  checkSources(parsed.data.sources, parsed.data.claims, 'claims', add);
+  return problems;
+}
+
+/** Source ids must be unique, and every item must point only to listed sources. */
+function checkSources(
+  sources: readonly Source[],
+  items: readonly { sourceIds: readonly string[] }[],
+  itemsField: string,
+  add: (where: string, message: string) => void,
+) {
+  const sourceIds = sources.map((s) => s.id);
+  for (const id of duplicates(sourceIds)) {
+    add('sources', `use the id "${id}" more than once`);
+  }
+  items.forEach((item, i) => {
+    for (const id of item.sourceIds) {
+      if (!sourceIds.includes(id)) {
+        add(`${itemsField}[${i}].sourceIds`, `points to "${id}", which is not listed in sources`);
+      }
+    }
+  });
 }
 
 /** Turns a Zod issue into a sentence like `involvedIn[0].evidence must be one of …`. */
