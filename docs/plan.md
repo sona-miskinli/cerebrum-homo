@@ -126,6 +126,8 @@ Content is where the learning happens, so it follows a fixed process:
 3. The project owner reads it, asks questions, and approves or changes it.
 4. Only then is the file committed.
 
+Exception (decided by the owner 2026-12-19): T3.7–T3.12 skip step 3. Claude checks every source itself (DOIs in Crossref, key abstracts in PubMed, web pages loaded) and commits once the checks pass; the owner may read and change the files later.
+
 **Claude never invents a source, a citation, a page number or a URL.** If a claim can't be backed by a real source, it is removed or marked as an open question.
 
 ## 5. App architecture
