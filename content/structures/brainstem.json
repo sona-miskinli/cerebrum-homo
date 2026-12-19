@@ -1,0 +1,159 @@
+{
+  "id": "brainstem",
+  "name": "Brainstem",
+  "latinName": "Truncus encephali",
+  "altNames": ["Brain stem"],
+  "group": "Hindbrain",
+  "summary": "The brainstem is the stalk at the base of the brain that connects it to the spinal cord. It has three parts, from top to bottom: the **midbrain**, the **pons** and the **medulla oblongata**. The main pathways between the brain and the spinal cord pass through it, and most of the nerves of the head and face (the **cranial nerves**) connect to it. Groups of nerve cells inside it are involved in breathing, heart rate, swallowing, staying awake and sleep, working together with the cerebellum behind it, the thalamus above it and the cortex.",
+  "involvedIn": [
+    {
+      "function": "A highway between brain and body. The main pathways that carry movement commands down from the cerebral cortex, and touch, pain and other body signals up to it, all run through the brainstem. The movement pathway forms two ridges on the front of the medulla, the **pyramids**; at the lower end of the medulla most of its fibers cross to the other side (the **pyramidal decussation**). This crossing is one reason why each half of the brain controls the muscles of the opposite half of the body. The brainstem also passes copies of movement commands and signals from the body on to the cerebellum, through the pons and a nucleus in the medulla called the **inferior olive** (see the cerebellum page).",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "openstax-ap-2022-motor"]
+    },
+    {
+      "function": "Connecting the head and face. Most of the twelve pairs of cranial nerves connect to the brainstem. Their motor fibers start in **nuclei** (clusters of nerve cells) inside the brainstem and control muscles of the head and neck, such as those that move the eyes; their sensory fibers bring in signals from the head and neck, including most of the special senses such as hearing and taste.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "openstax-ap-2022-pns"]
+    },
+    {
+      "function": "Breathing. The basic rhythm of breathing is generated in the medulla, without any conscious effort. In 1991 researchers found a small region there, the **preBötzinger complex**, that is needed for the rhythm in newborn rats: removing only this region stopped it. It is now seen as the core of a network of linked rhythm-making circuits. Most of this evidence comes from animals; a matching region has been identified in the human medulla, and it is damaged in a brain disease that disturbs breathing.",
+      "evidence": "established",
+      "sourceIds": ["smith-1991", "del-negro-2018", "schwarzacher-2011"]
+    },
+    {
+      "function": "Heart rate and blood pressure. Regions in the pons and medulla help regulate the heart and blood vessels, adjusting them automatically without our noticing.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns"]
+    },
+    {
+      "function": "Swallowing. The sequence of muscle movements in a swallow is produced by a network of nerve cells in the medulla (a **central pattern generator**: a circuit that produces a rhythmic or ordered movement on its own once it is triggered). One group of these cells, in the back of the medulla, triggers and times the sequence; another group, in the side of the medulla, passes the commands on to the nerve cells that drive the swallowing muscles.",
+      "evidence": "established",
+      "sourceIds": ["jean-2001"]
+    },
+    {
+      "function": "Staying awake and conscious. A loose network of nerve cells running through the core of the brainstem, the **reticular formation**, is involved in sleep and wakefulness. It was first described in cats in 1949, and its links upward through the thalamus to the cortex were found soon after (see the thalamus page). In a study of 47 people with brainstem strokes, the nine who fell into a coma had damage in the back part (tegmentum) of the pons or of the upper pons and midbrain, mostly on both sides. In those without coma, the damage was outside the tegmentum or small and on one side only.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "parvizi-2003", "taran-2023"]
+    },
+    {
+      "function": "The locus coeruleus and attention. A small cluster of cells in the pons, the **locus coeruleus**, sends the messenger chemical noradrenaline to much of the brain and has long been linked to arousal. One influential theory, based mainly on recordings in monkeys, proposes that it does something more specific: its activity pattern helps the brain switch between focusing on the task at hand and exploring alternatives. This is a theory still being tested, not settled knowledge.",
+      "evidence": "debated",
+      "sourceIds": ["aston-jones-2005"]
+    },
+    {
+      "function": "REM sleep and the paralysis that comes with it. During **REM sleep**, the sleep stage with most vivid dreams, the muscles of the body go slack. Circuits in the pons are involved in this paralysis: in **REM sleep behavior disorder** it fails, and people move as if acting out their dreams. Most of the circuit is known from cats and rats; in the few people with this disorder caused by a visible lesion, the damage was in the upper back part of the pons and midbrain.",
+      "evidence": "established",
+      "sourceIds": ["boeve-2007"]
+    },
+    {
+      "function": "Orienting to sights and sounds. The roof of the midbrain has four small bumps, the **colliculi**. The lower pair (**inferior colliculi**) is a relay on the hearing pathway, passing sound information on to the thalamus. The upper pair (**superior colliculi**) combines visual, sound and touch information about where things are, and is involved in turning the eyes and head toward something that catches our attention, such as a sudden noise. Recent animal work suggests it also takes part in attention and decisions.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "basso-2017"]
+    },
+    {
+      "function": "Movement and Parkinson's disease. A dark band of cells in the midbrain, the **substantia nigra** (\"black substance\"), sends the messenger chemical dopamine to the striatum, part of the basal ganglia deep in the forebrain, which help regulate movement. The loss of these cells, which leaves the striatum short of dopamine, is a hallmark of **Parkinson's disease**, whose main signs are slowness of movement and other motor problems. Many other cell types throughout the nervous system are affected as well, so Parkinson's is not only a disease of the substantia nigra.",
+      "evidence": "established",
+      "sourceIds": ["poewe-2017", "openstax-ap-2022-cns"]
+    },
+    {
+      "function": "Turning pain up or down. A pathway from the midbrain (the **periaqueductal gray**) to the lower brainstem (the **rostral ventromedial medulla**) and on to the spinal cord can damp down or strengthen incoming pain signals. Higher brain areas involved in fear, illness and stress use it to turn pain up or down. It was once described as the brain's \"pain-killing system\"; researchers now see it as a system that weighs pain against other needs.",
+      "evidence": "established",
+      "sourceIds": ["heinricher-2009"]
+    },
+    {
+      "function": "Locked-in syndrome shows that the brainstem's movement pathways and its role in wakefulness can be separated. Sudden damage to the front part of the pons, its most common cause, can cut the movement pathways while leaving wakefulness and awareness intact. People with **locked-in syndrome** are awake and aware but cannot speak or move their limbs or face; many can still communicate with eye movements. It sometimes takes months before others notice that they are conscious.",
+      "evidence": "established",
+      "sourceIds": ["laureys-2005"]
+    },
+    {
+      "function": "The idea that the brainstem is an old \"reptilian brain\" inside us, with newer layers (an emotional brain, then a thinking cortex) added on top during evolution. This layered picture is still common in introductory psychology textbooks, but researchers who study brain evolution have long rejected it: brain parts did not simply pile up in that order, and the brainstem is not a leftover from reptiles.",
+      "evidence": "myth",
+      "sourceIds": ["cesario-2020"]
+    }
+  ],
+  "relatedStructures": ["cerebellum", "thalamus", "frontal-lobe"],
+  "unknowns": "Much of what we know about the brainstem's small nuclei comes from cats, rats and monkeys; in humans many of them are hard to see on brain scans, so how closely they match is often unclear. How the breathing rhythm is actually produced in the preBötzinger complex, and how it is tuned by emotions, speech and other behaviors, is still being worked out. Which of the many brainstem cell groups are truly needed for consciousness, and how they work together with the thalamus and cortex, is not settled. The exact circuit that paralyzes the body in REM sleep, and the human equivalent of the key nuclei found in animals, are still debated. What the locus coeruleus contributes beyond general arousal is an open question. In the 3D model used here, the cerebellar peduncles, the fiber bundles that connect the brainstem with the cerebellum, belong to neither structure.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022-cns",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 13.2: The Central Nervous System. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "openstax-ap-2022-pns",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 13.4: The Peripheral Nervous System. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
+    },
+    {
+      "id": "openstax-ap-2022-motor",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.3: Motor Responses. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+    },
+    {
+      "id": "smith-1991",
+      "citation": "Smith JC, Ellenberger HH, Ballanyi K, Richter DW, Feldman JL (1991). Pre-Bötzinger complex: a brainstem region that may generate respiratory rhythm in mammals. Science, 254(5032), 726–729.",
+      "url": "https://doi.org/10.1126/science.1683005"
+    },
+    {
+      "id": "del-negro-2018",
+      "citation": "Del Negro CA, Funk GD, Feldman JL (2018). Breathing matters. Nature Reviews Neuroscience, 19(6), 351–367.",
+      "url": "https://doi.org/10.1038/s41583-018-0003-6"
+    },
+    {
+      "id": "schwarzacher-2011",
+      "citation": "Schwarzacher SW, Rüb U, Deller T (2011). Neuroanatomical characteristics of the human pre-Bötzinger complex and its involvement in neurodegenerative brainstem diseases. Brain, 134(1), 24–35.",
+      "url": "https://doi.org/10.1093/brain/awq327"
+    },
+    {
+      "id": "jean-2001",
+      "citation": "Jean A (2001). Brain stem control of swallowing: neuronal network and cellular mechanisms. Physiological Reviews, 81(2), 929–969.",
+      "url": "https://doi.org/10.1152/physrev.2001.81.2.929"
+    },
+    {
+      "id": "parvizi-2003",
+      "citation": "Parvizi J, Damasio AR (2003). Neuroanatomical correlates of brainstem coma. Brain, 126(7), 1524–1536.",
+      "url": "https://doi.org/10.1093/brain/awg166"
+    },
+    {
+      "id": "taran-2023",
+      "citation": "Taran S, Gros P, Gofton T, Boyd G, Briard JN, Chassé M, Singh JM (2023). The reticular activating system: a narrative review of discovery, evolving understanding, and relevance to current formulations of brain death. Canadian Journal of Anesthesia, 70(4), 788–795.",
+      "url": "https://doi.org/10.1007/s12630-023-02421-6"
+    },
+    {
+      "id": "aston-jones-2005",
+      "citation": "Aston-Jones G, Cohen JD (2005). An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance. Annual Review of Neuroscience, 28, 403–450.",
+      "url": "https://doi.org/10.1146/annurev.neuro.28.061604.135709"
+    },
+    {
+      "id": "boeve-2007",
+      "citation": "Boeve BF, Silber MH, Saper CB, Ferman TJ, Dickson DW, Parisi JE, Benarroch EE, Ahlskog JE, Smith GE, Caselli RC, Tippman-Peikert M, Olson EJ, Lin SC, Young T, Wszolek Z, Schenck CH, Mahowald MW, Castillo PR, Del Tredici K, Braak H (2007). Pathophysiology of REM sleep behaviour disorder and relevance to neurodegenerative disease. Brain, 130(11), 2770–2788.",
+      "url": "https://doi.org/10.1093/brain/awm056"
+    },
+    {
+      "id": "basso-2017",
+      "citation": "Basso MA, May PJ (2017). Circuits for action and cognition: a view from the superior colliculus. Annual Review of Vision Science, 3, 197–226.",
+      "url": "https://doi.org/10.1146/annurev-vision-102016-061234"
+    },
+    {
+      "id": "poewe-2017",
+      "citation": "Poewe W, Seppi K, Tanner CM, Halliday GM, Brundin P, Volkmann J, Schrag AE, Lang AE (2017). Parkinson disease. Nature Reviews Disease Primers, 3, 17013.",
+      "url": "https://doi.org/10.1038/nrdp.2017.13"
+    },
+    {
+      "id": "heinricher-2009",
+      "citation": "Heinricher MM, Tavares I, Leith JL, Lumb BM (2009). Descending control of nociception: specificity, recruitment and plasticity. Brain Research Reviews, 60(1), 214–225.",
+      "url": "https://doi.org/10.1016/j.brainresrev.2008.12.009"
+    },
+    {
+      "id": "laureys-2005",
+      "citation": "Laureys S, Pellas F, Van Eeckhout P, Ghorbel S, Schnakers C, Perrin F, Berré J, Faymonville ME, Pantke KH, Damas F, Lamy M, Moonen G, Goldman S (2005). The locked-in syndrome: what is it like to be conscious but paralyzed and voiceless? Progress in Brain Research, 150, 495–511.",
+      "url": "https://doi.org/10.1016/S0079-6123(05)50034-7"
+    },
+    {
+      "id": "cesario-2020",
+      "citation": "Cesario J, Johnson DJ, Eisthen HL (2020). Your brain is not an onion with a tiny reptile inside. Current Directions in Psychological Science, 29(3), 255–260.",
+      "url": "https://doi.org/10.1177/0963721420917687"
+    }
+  ]
+}

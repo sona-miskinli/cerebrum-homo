@@ -1,0 +1,179 @@
+{
+  "id": "cerebellum",
+  "name": "Cerebellum",
+  "latinName": "Cerebellum",
+  "altNames": [],
+  "group": "Hindbrain",
+  "summary": "The cerebellum (Latin for \"little brain\") sits at the back of the head, below the occipital lobes and behind the brainstem, to which it is attached by three pairs of thick fiber bundles, the **cerebellar peduncles**. It makes up only about a tenth of the brain's mass, but its surface is very tightly folded, and it holds most of the brain's neurons. A narrow middle strip, the **vermis**, joins two large hemispheres, and clusters of neurons deep inside (the **deep cerebellar nuclei**) send out its messages. The cerebellum is best known for being involved in coordinating movement and balance and in fine-tuning movements through practice. It works in loops with the cerebral cortex, and many of these loops connect with areas involved in thinking and emotion, not only movement.",
+  "involvedIn": [
+    {
+      "function": "Coordinating movement and balance. When the motor cortex sends a command to the muscles, a copy of it reaches the cerebellum through the pons. The cerebellum compares this copy with feedback from the muscles, joints and balance organs, and if the movement is going off course, for example when you slip on a wet floor, it sends out a correction. The middle parts (the vermis and a small lobe underneath, the flocculonodular lobe) are mainly involved in balance and walking; the large lateral hemispheres, which receive much of their input from the cerebral cortex, in planning and guiding movements of the arms and legs.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-13-2", "openstax-ap-2022-16-5", "manto-2012"]
+    },
+    {
+      "function": "What happens when it is damaged. Damage to the cerebellum, for example from a stroke, a tumor or an inherited disease, makes movements clumsy and unsteady, a condition called **ataxia**: people sway or stagger when they walk, overshoot or undershoot when they reach for something (**dysmetria**), and their speech can become slurred and uneven (**dysarthria**). The cerebellum is also very sensitive to alcohol, which is why drunk people sway and slur, and why police sobriety tests resemble the coordination tests doctors use to check the cerebellum.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-16-5", "schmahmann-2019", "ackermann-2008"]
+    },
+    {
+      "function": "Adjusting movements through practice. In a classic experiment, people threw balls of clay at a target while wearing prism glasses that shifted their view sideways. At first they missed, but within a few throws healthy people adapted and hit the target again. Many people with damage to the cerebellum or its input pathways adapted poorly or not at all. Interestingly, some patients could not adapt but had hardly any clumsiness, and others were clumsy but adapted normally, so the two jobs depend on partly different parts of the circuit. People with cerebellar damage have the most trouble with movements that need to be planned ahead rather than corrected on the fly.",
+      "evidence": "established",
+      "sourceIds": ["martin-1996", "bastian-2006"]
+    },
+    {
+      "function": "A simple kind of learning: blinking at a warning signal. Animals can learn to blink in response to a signal that predicts something touching the eye, a form of **classical conditioning**. In rabbits, damaging two of the deep cerebellar nuclei abolished this learned blink, while the cerebellar cortex was not needed for the blink itself. This is one of the best-studied examples of learning in the brain. Researchers still discuss exactly where the memory is stored: the evidence suggests it is shared between the cerebellar cortex, which seems to matter for the timing of the blink, and the deep nuclei.",
+      "evidence": "established",
+      "sourceIds": ["mccormick-1984", "raymond-1996", "openstax-ap-2022-16-5"]
+    },
+    {
+      "function": "Predicting what our own movements will do. A leading idea is that the cerebellum learns **internal models**: inner simulations of the body that predict the results of a movement before feedback from the senses arrives, which is too slow for fast movements. One illustration is tickling: touch you produce yourself feels less ticklish, and in a brain imaging study the cerebellum responded differently when a movement produced a touch than when it did not, as if it predicted the touch so the brain could tune it down. Some researchers suggest the cerebellum may build similar models of thoughts, too. The idea is widely used, but it is still debated whether the cerebellum predicts movement commands, their sensory results, or both.",
+      "evidence": "debated",
+      "sourceIds": ["wolpert-1998", "bastian-2006", "blakemore-1998", "ito-2008"]
+    },
+    {
+      "function": "Keeping time. In a study comparing patients with different kinds of brain damage, people with cerebellar damage were the only group who had trouble both tapping a steady rhythm and telling apart two very short time intervals, while they judged loudness normally. This led to the idea that the cerebellum works as a precise timer for short intervals, used both for movement and for perception. It remains one of several competing proposals about what the cerebellum fundamentally does.",
+      "evidence": "debated",
+      "sourceIds": ["ivry-1989", "manto-2012"]
+    },
+    {
+      "function": "Packing in most of the brain's neurons. Only about 19% of the roughly 86 billion neurons in the human brain are in the cerebral cortex, and across 19 mammal species, humans included, the cerebellum has on average about 3.6 neurons for every neuron in the cerebral cortex. So, although it is small, the cerebellum contains most of the brain's neurons. Its surface is also huge: unfolded, it would be a strip about 10 cm wide and almost 1 m long, equal to about 78% of the surface of the cerebral cortex, compared with about 33% in macaque monkeys.",
+      "evidence": "established",
+      "sourceIds": ["azevedo-2009", "herculano-houzel-2010", "sereno-2020"]
+    },
+    {
+      "function": "Working in loops with the cerebral cortex. The cerebral cortex sends signals to the cerebellum through the pons, and the cerebellum sends its output back to the cortex through the thalamus. Each part of the cerebellum mainly returns its output to the cortical area it gets its input from, forming closed loops, and these loops reach not only the motor areas but also parts of the prefrontal and parietal cortex. Inside the cerebellum, the body is mapped twice (in the front part upside down, in a back part upright), and brain imaging shows that movement tasks activate mainly the front part, while language, memory and emotion tasks activate parts of the back. Because the connections cross over, the right half of the cerebellum works mainly with the left half of the cerebrum, which is why language activity is stronger in the right cerebellum.",
+      "evidence": "established",
+      "sourceIds": ["strick-2009", "buckner-2011", "stoodley-2009", "openstax-ap-2022-16-5"]
+    },
+    {
+      "function": "\"The cerebellum only deals with movement.\" This is a common view, and movement is still where its role is clearest. But anatomy shows that much of the cerebellum's output reaches non-motor areas of the cortex, and imaging finds it active in tasks involving attention, planning, language, working memory, pain and emotion. In a brain imaging study of 1,000 people, most of the human cerebellum was linked to association areas of the cortex (areas involved in higher functions such as thinking) rather than to motor areas.",
+      "evidence": "myth",
+      "sourceIds": ["strick-2009", "buckner-2011", "schmahmann-1998"]
+    },
+    {
+      "function": "Thinking and feeling after cerebellar damage. In a study of 20 patients with diseases limited to the cerebellum, those with damage to the back part (the posterior lobe) and the vermis often had problems with planning, switching between tasks, finding words, abstract reasoning and working memory, with spatial thinking, and with language, and some showed personality changes such as blunted feelings or disinhibited behavior. Damage to the front part caused only minor changes of this kind. The authors named this the **cerebellar cognitive affective syndrome**. Later work has supported the syndrome, but it rests mainly on studies of fairly small groups of patients, and how the cerebellum contributes to thinking is still unclear.",
+      "evidence": "debated",
+      "sourceIds": ["schmahmann-1998", "schmahmann-2019"]
+    },
+    {
+      "function": "A role in autism. Differences in the structure of the cerebellum and in its chemical messengers are often found in autistic people, and the cerebellum is connected with areas of the cortex involved in social interaction. Some researchers propose that problems in the cerebellum during sensitive periods of early development could disturb how these other brain areas mature, and so explain key features of autism. But some findings, such as a smaller vermis, are not seen consistently, and the idea that the cerebellum helps cause autism remains a proposal.",
+      "evidence": "debated",
+      "sourceIds": ["fatemi-2012", "wang-2014"]
+    }
+  ],
+  "relatedStructures": ["brainstem", "thalamus", "frontal-lobe", "parietal-lobe"],
+  "unknowns": "Researchers do not agree on what basic kind of computation the cerebellum performs: predicting the results of movements, keeping time, learning from errors, or some combination. Exactly where and how motor memories are stored, shared between the cerebellar cortex and the deep nuclei, is still being worked out. The back of the cerebellum has several maps linked to thinking and emotion, but what it adds to these functions is unclear. Whether cerebellar differences help cause conditions such as autism, or follow from them, is not known. Why the human cerebellum is so much larger than expected compared with other primates, and what that means for human abilities, is an open question. Where the cerebellum ends is partly a matter of convention: the cerebellar peduncles that join it to the brainstem belong clearly to neither. In the 3D model used here, the peduncles are left out, and a block of white matter the model labels only as \"hindbrain\" is counted as part of the cerebellum because it lies almost entirely next to it.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022-13-2",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 13.2: The Central Nervous System. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "openstax-ap-2022-16-5",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 16.5: The Coordination and Gait Exams. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/16-5-the-coordination-and-gait-exams"
+    },
+    {
+      "id": "manto-2012",
+      "citation": "Manto M, Bower JM, Conforto AB, Delgado-García JM, da Guarda SN, Gerwig M, Habas C, Hagura N, Ivry RB, Mariën P, Molinari M, Naito E, Nowak DA, Oulad Ben Taib N, Pelisson D, Tesche CD, Tilikete C, Timmann D (2012). Consensus paper: roles of the cerebellum in motor control: the diversity of ideas on cerebellar involvement in movement. The Cerebellum, 11(2), 457–487.",
+      "url": "https://doi.org/10.1007/s12311-011-0331-9"
+    },
+    {
+      "id": "schmahmann-2019",
+      "citation": "Schmahmann JD (2019). The cerebellum and cognition. Neuroscience Letters, 688, 62–75.",
+      "url": "https://doi.org/10.1016/j.neulet.2018.07.005"
+    },
+    {
+      "id": "ackermann-2008",
+      "citation": "Ackermann H (2008). Cerebellar contributions to speech production and speech perception: psycholinguistic and neurobiological perspectives. Trends in Neurosciences, 31(6), 265–272.",
+      "url": "https://doi.org/10.1016/j.tins.2008.02.011"
+    },
+    {
+      "id": "martin-1996",
+      "citation": "Martin TA, Keating JG, Goodkin HP, Bastian AJ, Thach WT (1996). Throwing while looking through prisms. I. Focal olivocerebellar lesions impair adaptation. Brain, 119(4), 1183–1198.",
+      "url": "https://doi.org/10.1093/brain/119.4.1183"
+    },
+    {
+      "id": "bastian-2006",
+      "citation": "Bastian AJ (2006). Learning to predict the future: the cerebellum adapts feedforward movement control. Current Opinion in Neurobiology, 16(6), 645–649.",
+      "url": "https://doi.org/10.1016/j.conb.2006.08.016"
+    },
+    {
+      "id": "mccormick-1984",
+      "citation": "McCormick DA, Thompson RF (1984). Cerebellum: essential involvement in the classically conditioned eyelid response. Science, 223(4633), 296–299.",
+      "url": "https://doi.org/10.1126/science.6701513"
+    },
+    {
+      "id": "raymond-1996",
+      "citation": "Raymond JL, Lisberger SG, Mauk MD (1996). The cerebellum: a neuronal learning machine? Science, 272(5265), 1126–1131.",
+      "url": "https://doi.org/10.1126/science.272.5265.1126"
+    },
+    {
+      "id": "wolpert-1998",
+      "citation": "Wolpert DM, Miall RC, Kawato M (1998). Internal models in the cerebellum. Trends in Cognitive Sciences, 2(9), 338–347.",
+      "url": "https://doi.org/10.1016/S1364-6613(98)01221-2"
+    },
+    {
+      "id": "blakemore-1998",
+      "citation": "Blakemore SJ, Wolpert DM, Frith CD (1998). Central cancellation of self-produced tickle sensation. Nature Neuroscience, 1(7), 635–640.",
+      "url": "https://doi.org/10.1038/2870"
+    },
+    {
+      "id": "ito-2008",
+      "citation": "Ito M (2008). Control of mental activities by internal models in the cerebellum. Nature Reviews Neuroscience, 9(4), 304–313.",
+      "url": "https://doi.org/10.1038/nrn2332"
+    },
+    {
+      "id": "ivry-1989",
+      "citation": "Ivry RB, Keele SW (1989). Timing functions of the cerebellum. Journal of Cognitive Neuroscience, 1(2), 136–152.",
+      "url": "https://doi.org/10.1162/jocn.1989.1.2.136"
+    },
+    {
+      "id": "azevedo-2009",
+      "citation": "Azevedo FAC, Carvalho LRB, Grinberg LT, Farfel JM, Ferretti REL, Leite REP, Jacob Filho W, Lent R, Herculano-Houzel S (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. Journal of Comparative Neurology, 513(5), 532–541.",
+      "url": "https://doi.org/10.1002/cne.21974"
+    },
+    {
+      "id": "herculano-houzel-2010",
+      "citation": "Herculano-Houzel S (2010). Coordinated scaling of cortical and cerebellar numbers of neurons. Frontiers in Neuroanatomy, 4, 12.",
+      "url": "https://doi.org/10.3389/fnana.2010.00012"
+    },
+    {
+      "id": "sereno-2020",
+      "citation": "Sereno MI, Diedrichsen J, Tachrount M, Testa-Silva G, d'Arceuil H, De Zeeuw C (2020). The human cerebellum has almost 80% of the surface area of the neocortex. Proceedings of the National Academy of Sciences, 117(32), 19538–19543.",
+      "url": "https://doi.org/10.1073/pnas.2002896117"
+    },
+    {
+      "id": "strick-2009",
+      "citation": "Strick PL, Dum RP, Fiez JA (2009). Cerebellum and nonmotor function. Annual Review of Neuroscience, 32, 413–434.",
+      "url": "https://doi.org/10.1146/annurev.neuro.31.060407.125606"
+    },
+    {
+      "id": "buckner-2011",
+      "citation": "Buckner RL, Krienen FM, Castellanos A, Diaz JC, Yeo BTT (2011). The organization of the human cerebellum estimated by intrinsic functional connectivity. Journal of Neurophysiology, 106(5), 2322–2345.",
+      "url": "https://doi.org/10.1152/jn.00339.2011"
+    },
+    {
+      "id": "stoodley-2009",
+      "citation": "Stoodley CJ, Schmahmann JD (2009). Functional topography in the human cerebellum: a meta-analysis of neuroimaging studies. NeuroImage, 44(2), 489–501.",
+      "url": "https://doi.org/10.1016/j.neuroimage.2008.08.039"
+    },
+    {
+      "id": "schmahmann-1998",
+      "citation": "Schmahmann JD, Sherman JC (1998). The cerebellar cognitive affective syndrome. Brain, 121(4), 561–579.",
+      "url": "https://doi.org/10.1093/brain/121.4.561"
+    },
+    {
+      "id": "wang-2014",
+      "citation": "Wang SS-H, Kloth AD, Badura A (2014). The cerebellum, sensitive periods, and autism. Neuron, 83(3), 518–532.",
+      "url": "https://doi.org/10.1016/j.neuron.2014.07.016"
+    },
+    {
+      "id": "fatemi-2012",
+      "citation": "Fatemi SH, Aldinger KA, Ashwood P, Bauman ML, Blaha CD, Blatt GJ, Chauhan A, Chauhan V, Dager SR, Dickson PE, Estes AM, Goldowitz D, Heck DH, Kemper TL, King BH, Martin LA, Millen KJ, Mittleman G, Mosconi MW, Persico AM, Sweeney JA, Webb SJ, Welsh JP (2012). Consensus paper: pathological role of the cerebellum in autism. The Cerebellum, 11(3), 777–807.",
+      "url": "https://doi.org/10.1007/s12311-012-0355-9"
+    }
+  ]
+}
