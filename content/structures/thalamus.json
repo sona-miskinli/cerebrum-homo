@@ -1,0 +1,157 @@
+{
+  "id": "thalamus",
+  "name": "Thalamus",
+  "latinName": "Thalamus",
+  "altNames": [],
+  "group": "Deep structures",
+  "summary": "The thalamus is a pair of egg-shaped masses of gray matter deep in the middle of the brain, one in each hemisphere, sitting on top of the brainstem. It is part of the **diencephalon** (the \"between-brain\") and is made up of many groups of nerve cells called **nuclei**. Signals from almost all the senses pass through it on their way to the cerebral cortex, so it is often called a relay station; but it also takes part in movement, sleep, alertness, memory and attention, always working in loops with the cortex and other parts of the brain.",
+  "involvedIn": [
+    {
+      "function": "Passing sensory signals on to the cortex. All the senses except smell send their signals through the thalamus before they reach the cortex, and each sense has its own nucleus: signals from the eyes go through the **lateral geniculate nucleus** to the visual cortex, signals from the ears through the **medial geniculate nucleus** to the auditory cortex, and signals for touch, pain and temperature from the body through other thalamic nuclei to the somatosensory cortex. Smell is the exception: it reaches the cortex without a stop in the thalamus.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "openstax-ap-2022-sensory", "sherman-2002"]
+    },
+    {
+      "function": "More than a relay. In the best-studied thalamic nucleus, the lateral geniculate nucleus, only about 5–10% of the inputs to its relay cells come from the retina; the rest come from the cortex, the brainstem and local cells, and change how signals are passed on, for example depending on attention. Some researchers go further: they propose that many nuclei (such as the **pulvinar**) receive their main input from the cortex itself and pass messages from one cortical area to another, so that the thalamus takes part in much of the cortex's ongoing work. How important these cortex-thalamus-cortex routes are is still argued about.",
+      "evidence": "debated",
+      "sourceIds": ["sherman-2002", "sherman-2016"]
+    },
+    {
+      "function": "Movement. A group of thalamic nuclei, the **motor thalamus**, sits between the motor areas of the cortex and two other brain systems that help control movement: the **basal ganglia** (deep nuclei of the cerebrum) and the cerebellum. Their output reaches the motor cortex through the thalamus, in loops that run from the cortex and back to it. How the motor thalamus combines these inputs is still debated.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022-cns", "bosch-bouju-2013"]
+    },
+    {
+      "function": "Tremor. In 1991 a team in Grenoble placed electrodes in a small part of the motor thalamus (the **ventral intermediate nucleus**) of 32 people with disabling tremor from Parkinson's disease or essential tremor, and stimulated it continuously with a weak electric current. Of the 43 sides of the brain treated, 38 (88%) showed complete relief or a major improvement in tremor. Side effects were mild and went away when the stimulation was turned down or off. This method is called **deep brain stimulation**; the result shows how closely this part of the thalamus is tied to the circuits that control movement.",
+      "evidence": "established",
+      "sourceIds": ["benabid-1991"]
+    },
+    {
+      "function": "Sleep rhythms. During deep (non-REM) sleep, loops between the thalamus and the cortex produce slow, rhythmic waves that can be recorded on the scalp with EEG. One typical rhythm, the **sleep spindle** (short bursts of waves at about 7–14 per second), is generated in the thalamus. In cats, cutting the thalamus off from its thin outer shell, the **thalamic reticular nucleus**, stopped the spindles, which suggests this shell acts as their pacemaker. Spindles are linked to memory and learning during sleep, but what exactly they do is still being studied.",
+      "evidence": "established",
+      "sourceIds": ["steriade-1993", "steriade-1985", "fernandez-2020"]
+    },
+    {
+      "function": "Staying awake and alert. Arousal systems in the brainstem send signals up to the middle of the thalamus (the **central thalamus**), which in turn helps keep the cortex active during wakefulness. Strokes that damage the middle part of the thalamus, especially on both sides, make people very drowsy and hard to keep awake, and can also impair memory and thinking.",
+      "evidence": "established",
+      "sourceIds": ["schiff-2008", "schmahmann-2003"]
+    },
+    {
+      "function": "Helping people with disorders of consciousness. In one patient who had stayed in a **minimally conscious state** (only occasional signs of awareness) for six years after a severe head injury, electrical stimulation of the central thalamus on both sides, tested in a careful double-blind design, increased responsive behaviors, limb control and eating by mouth while the stimulation was on, compared with periods when it was off. This was a single patient, so it shows that recovery can sometimes be helped, not that the method works in general.",
+      "evidence": "weak",
+      "sourceIds": ["schiff-2007"]
+    },
+    {
+      "function": "Memory. Small strokes in the front and middle of the thalamus often cause **amnesia**: a review of 83 such patients found that, as after damage to the hippocampus, they mainly had trouble forming new long-term memories, while short-term memory was spared. The amnesia was best predicted by damage to the bundle of fibers that brings input from the **mammillary bodies** (the mammillothalamic tract). One influential theory holds that the hippocampus and the **anterior thalamic nuclei** form a single system for remembering events; exactly which thalamic nuclei are needed for which kind of memory is still debated.",
+      "evidence": "established",
+      "sourceIds": ["carlesimo-2011", "aggleton-1999"]
+    },
+    {
+      "function": "Attention. When monkeys paid attention to one place in a scene, the pulvinar, a large nucleus at the back of the thalamus, made the activity of the visual cortex areas it connects with rise and fall in step, which may help messages pass between them. Studies in rodents and primates suggest that the thalamus does not only pass on signals but also helps link cortical areas into networks for the task at hand. This view of the thalamus as part of attention and thinking is newer and still being tested.",
+      "evidence": "debated",
+      "sourceIds": ["saalmann-2012", "halassa-2017"]
+    },
+    {
+      "function": "Pain after a thalamic stroke. Strokes in the outer-lower part of the thalamus, where touch and pain signals pass through, can cause loss of feeling on the opposite side of the body, and sometimes a lasting pain in that same area. This is one form of **central post-stroke pain**: pain caused by damage to the brain's own pain pathways rather than by an injury to the body.",
+      "evidence": "established",
+      "sourceIds": ["schmahmann-2003", "klit-2009"]
+    }
+  ],
+  "relatedStructures": [
+    "brainstem",
+    "cerebellum",
+    "hippocampus",
+    "frontal-lobe",
+    "parietal-lobe",
+    "temporal-lobe",
+    "occipital-lobe"
+  ],
+  "unknowns": "Scientists still debate whether most of the thalamus passes messages between cortical areas, as some propose, or mainly relays signals from the senses and other brain systems. It is not settled how the motor thalamus combines the inputs it gets from the basal ganglia and the cerebellum. Sleep spindles are linked to memory, but whether they help memory directly or only go along with it is unclear. Which thalamic nuclei are needed for which kind of memory is still argued about, partly because strokes rarely damage just one nucleus. Whether stimulating the central thalamus can help people with disorders of consciousness in general is not known, since it has been tested in very few people. Much of the detailed knowledge about thalamic circuits comes from cats, rats and monkeys, and how well it carries over to humans is not always clear. Where the thalamus ends is also partly a matter of definition: in a wide sense the word also covers nearby parts such as the epithalamus (with the pineal gland); in the 3D model used here, only the main egg-shaped part is shown, and its thin outer shell, the reticular nucleus, is not included.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022-cns",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 13.2: The Central Nervous System. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "id": "openstax-ap-2022-sensory",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.2: Central Processing. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "sherman-2002",
+      "citation": "Sherman SM, Guillery RW (2002). The role of the thalamus in the flow of information to the cortex. Philosophical Transactions of the Royal Society of London B, 357(1428), 1695–1708.",
+      "url": "https://doi.org/10.1098/rstb.2002.1161"
+    },
+    {
+      "id": "sherman-2016",
+      "citation": "Sherman SM (2016). Thalamus plays a central role in ongoing cortical functioning. Nature Neuroscience, 19(4), 533–541.",
+      "url": "https://doi.org/10.1038/nn.4269"
+    },
+    {
+      "id": "bosch-bouju-2013",
+      "citation": "Bosch-Bouju C, Hyland BI, Parr-Brownlie LC (2013). Motor thalamus integration of cortical, cerebellar and basal ganglia information: implications for normal and parkinsonian conditions. Frontiers in Computational Neuroscience, 7, 163.",
+      "url": "https://doi.org/10.3389/fncom.2013.00163"
+    },
+    {
+      "id": "benabid-1991",
+      "citation": "Benabid AL, Pollak P, Gervason C, Hoffmann D, Gao DM, Hommel M, Perret JE, de Rougemont J (1991). Long-term suppression of tremor by chronic stimulation of the ventral intermediate thalamic nucleus. The Lancet, 337(8738), 403–406.",
+      "url": "https://doi.org/10.1016/0140-6736(91)91175-T"
+    },
+    {
+      "id": "steriade-1993",
+      "citation": "Steriade M, McCormick DA, Sejnowski TJ (1993). Thalamocortical oscillations in the sleeping and aroused brain. Science, 262(5134), 679–685.",
+      "url": "https://doi.org/10.1126/science.8235588"
+    },
+    {
+      "id": "steriade-1985",
+      "citation": "Steriade M, Deschênes M, Domich L, Mulle C (1985). Abolition of spindle oscillations in thalamic neurons disconnected from nucleus reticularis thalami. Journal of Neurophysiology, 54(6), 1473–1497.",
+      "url": "https://doi.org/10.1152/jn.1985.54.6.1473"
+    },
+    {
+      "id": "fernandez-2020",
+      "citation": "Fernandez LMJ, Lüthi A (2020). Sleep spindles: mechanisms and functions. Physiological Reviews, 100(2), 805–868.",
+      "url": "https://doi.org/10.1152/physrev.00042.2018"
+    },
+    {
+      "id": "schiff-2008",
+      "citation": "Schiff ND (2008). Central thalamic contributions to arousal regulation and neurological disorders of consciousness. Annals of the New York Academy of Sciences, 1129, 105–118.",
+      "url": "https://doi.org/10.1196/annals.1417.029"
+    },
+    {
+      "id": "schmahmann-2003",
+      "citation": "Schmahmann JD (2003). Vascular syndromes of the thalamus. Stroke, 34(9), 2264–2278.",
+      "url": "https://doi.org/10.1161/01.STR.0000087786.38997.9E"
+    },
+    {
+      "id": "schiff-2007",
+      "citation": "Schiff ND, Giacino JT, Kalmar K, Victor JD, Baker K, Gerber M, Fritz B, Eisenberg B, Biondi T, O'Connor J, Kobylarz EJ, Farris S, Machado A, McCagg C, Plum F, Fins JJ, Rezai AR (2007). Behavioural improvements with thalamic stimulation after severe traumatic brain injury. Nature, 448(7153), 600–603.",
+      "url": "https://doi.org/10.1038/nature06041"
+    },
+    {
+      "id": "carlesimo-2011",
+      "citation": "Carlesimo GA, Lombardi MG, Caltagirone C (2011). Vascular thalamic amnesia: a reappraisal. Neuropsychologia, 49(5), 777–789.",
+      "url": "https://doi.org/10.1016/j.neuropsychologia.2011.01.026"
+    },
+    {
+      "id": "aggleton-1999",
+      "citation": "Aggleton JP, Brown MW (1999). Episodic memory, amnesia, and the hippocampal–anterior thalamic axis. Behavioral and Brain Sciences, 22(3), 425–444.",
+      "url": "https://doi.org/10.1017/S0140525X99002034"
+    },
+    {
+      "id": "saalmann-2012",
+      "citation": "Saalmann YB, Pinsk MA, Wang L, Li X, Kastner S (2012). The pulvinar regulates information transmission between cortical areas based on attention demands. Science, 337(6095), 753–756.",
+      "url": "https://doi.org/10.1126/science.1223082"
+    },
+    {
+      "id": "halassa-2017",
+      "citation": "Halassa MM, Kastner S (2017). Thalamic functions in distributed cognitive control. Nature Neuroscience, 20(12), 1669–1679.",
+      "url": "https://doi.org/10.1038/s41593-017-0020-1"
+    },
+    {
+      "id": "klit-2009",
+      "citation": "Klit H, Finnerup NB, Jensen TS (2009). Central post-stroke pain: clinical characteristics, pathophysiology, and management. The Lancet Neurology, 8(9), 857–868.",
+      "url": "https://doi.org/10.1016/S1474-4422(09)70176-0"
+    }
+  ]
+}
