@@ -1,0 +1,169 @@
+{
+  "id": "occipital-lobe",
+  "name": "Occipital lobe",
+  "latinName": "Lobus occipitalis",
+  "altNames": [],
+  "group": "Lobes",
+  "summary": "The occipital lobe sits at the very back of the brain, above the cerebellum. On the brain's inner surface a deep groove, the **calcarine sulcus**, runs through it; the strip of cortex along this groove is the **primary visual cortex** (also called V1 or striate cortex), the first stop in the cortex for signals from the eyes. Around it lie more visual areas, so the occipital lobe is mainly involved in seeing, working in networks with the parietal and temporal lobes, where visual processing continues. In people who are blind from birth, parts of it take on other jobs, such as reading Braille by touch.",
+  "involvedIn": [
+    {
+      "function": "Seeing. Signals from the retina travel through a relay station in the thalamus (the **lateral geniculate nucleus**) to the primary visual cortex along the calcarine sulcus. V1 holds a map of the visual field: neighboring points in what we see are handled by neighboring patches of cortex. The map is not to scale: the small center of gaze, where we see sharpest, takes up a much larger share of V1 than the wide periphery.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "horton-1991", "wandell-2007"]
+    },
+    {
+      "function": "Each side sees the opposite half of the world. The left occipital lobe handles the right half of the visual field (from both eyes), and the right lobe the left half. So damage to one occipital lobe, most often from a stroke, can make a person blind to the same half of the visual field in both eyes, a condition called **homonymous hemianopia**. In a study of 904 such cases, the occipital lobe was the most common site of the damage.",
+      "evidence": "established",
+      "sourceIds": ["zhang-2006", "horton-1991"]
+    },
+    {
+      "function": "Passing vision on to the rest of the brain. Around V1 lie many more visual areas (V2, V3, V4 and others), each with its own map of the visual field. From there, visual processing continues in two broad routes: one forward into the temporal lobe, involved in recognizing what things are, and one upward into the parietal lobe, involved in where things are and how to act on them. These routes are described on the temporal and parietal lobe pages.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "wandell-2007", "ungerleider-1994"]
+    },
+    {
+      "function": "Seeing motion. An area near the border of the occipital and temporal lobes (called **V5** or **hMT+**) responds strongly to moving things. A famous patient with damage on both sides around this area lost much of her ability to see motion, even though she could still see still objects, and she could still hear and feel movement normally. Such pure cases are very rare; the strongest evidence for the motion area comes from brain imaging in many people.",
+      "evidence": "established",
+      "sourceIds": ["zihl-1983", "zeki-1991", "wandell-2007"]
+    },
+    {
+      "function": "Whether there is a \"color center\". Damage to the underside of the occipital lobe can take away color vision, a condition called **cerebral achromatopsia**, and this was long taken as proof of a single color center (often named V4). But a review of 92 cases found that the color loss is usually incomplete and always comes with other visual problems. Many researchers now think color is handled by a series of areas, from V1 forward into the temporal lobe, rather than one center.",
+      "evidence": "debated",
+      "sourceIds": ["zeki-1990", "bouvier-2006", "conway-2009"]
+    },
+    {
+      "function": "Reading. When we read, a spot on the underside of the left hemisphere, where the occipital and temporal lobes meet, becomes active in nearly every reader and every script, and damage there can cause **pure alexia**: a specific loss of the ability to recognize written words. Some researchers call it the \"visual word form area\" and think learning to read recycles cortex that evolved for recognizing objects and faces. Others argue it also responds during many tasks with no written words, so it should not be seen as a dedicated reading area.",
+      "evidence": "debated",
+      "sourceIds": ["dehaene-2011", "price-2003"]
+    },
+    {
+      "function": "Blindsight. Some people who are blind in part of their visual field after damage to V1 can still point to, detect or tell apart things shown there, while saying they see nothing. This shows that some visual information reaches the brain by routes that bypass V1. The findings have been repeated in patients and in monkeys, but researchers disagree about how much is truly unseen and how many results come from flaws in the tests.",
+      "evidence": "debated",
+      "sourceIds": ["weiskrantz-1974", "cowey-2010"]
+    },
+    {
+      "function": "Touch and hearing in people who are blind. In people blind from an early age, the visual cortex becomes active when they read Braille or do other tasks by touch or hearing; in sighted people it does not. Briefly disturbing the occipital lobe with magnetic stimulation made blind readers make errors in Braille, which suggests that this activity actually helps them. This change is an example of **cross-modal plasticity**: brain areas of a lost sense are taken over by the remaining senses.",
+      "evidence": "established",
+      "sourceIds": ["sadato-1996", "cohen-1997", "merabet-2010"]
+    },
+    {
+      "function": "Picturing things in the mind's eye. Imagining a scene activates parts of the visual cortex, sometimes including V1, and imagery can work like a weak version of seeing. But some patients with damage to the occipital lobe can still imagine things vividly, and some patients who cannot imagine have damage elsewhere, especially in the left temporal lobe. So how much visual imagery needs the occipital lobe is still argued about.",
+      "evidence": "debated",
+      "sourceIds": ["pearson-2019", "bartolomeo-2002"]
+    },
+    {
+      "function": "The visual aura of migraine: the flickering zigzag patterns some people see before or during a migraine, which slowly drift across the visual field. They are thought to come from a slow wave of disturbed activity spreading across the visual cortex at a few millimeters per minute (**cortical spreading depression**). Brain imaging during auras in three people showed such a wave moving across the occipital lobe, matching where in the visual field each person saw their aura.",
+      "evidence": "established",
+      "sourceIds": ["lauritzen-1994", "hadjikhani-2001"]
+    }
+  ],
+  "relatedStructures": ["thalamus", "parietal-lobe", "temporal-lobe", "frontal-lobe"],
+  "unknowns": "Researchers keep finding new visual field maps and still debate the borders and names of many of them, how they correspond to the areas mapped in monkeys, and what each one adds. Whether a dedicated color area exists in humans, and what area V4 really does, is not settled. It is unclear how much vision in blindsight is truly unconscious, and whether it is useful in everyday life. In people who are blind, scientists do not yet know whether the occipital lobe does the same kind of work for touch and sound that it does for vision, or something new. How the spreading wave behind the migraine aura starts, and how it relates to the headache, is still being studied. Where the occipital lobe ends is partly a matter of convention: on the inner surface a deep groove (the parieto-occipital sulcus) marks its border, but on the outer surface no clear landmark separates it from the parietal and temporal lobes. In the 3D model used here, the fusiform gyrus on the underside of the brain is split between the occipital and temporal lobes.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.2: Central Processing. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "horton-1991",
+      "citation": "Horton JC, Hoyt WF (1991). The representation of the visual field in human striate cortex: a revision of the classic Holmes map. Archives of Ophthalmology, 109(6), 816–824.",
+      "url": "https://doi.org/10.1001/archopht.1991.01080060080030"
+    },
+    {
+      "id": "wandell-2007",
+      "citation": "Wandell BA, Dumoulin SO, Brewer AA (2007). Visual field maps in human cortex. Neuron, 56(2), 366–383.",
+      "url": "https://doi.org/10.1016/j.neuron.2007.10.012"
+    },
+    {
+      "id": "zhang-2006",
+      "citation": "Zhang X, Kedar S, Lynn MJ, Newman NJ, Biousse V (2006). Homonymous hemianopias: clinical-anatomic correlations in 904 cases. Neurology, 66(6), 906–910.",
+      "url": "https://doi.org/10.1212/01.wnl.0000203913.12088.93"
+    },
+    {
+      "id": "ungerleider-1994",
+      "citation": "Ungerleider LG, Haxby JV (1994). 'What' and 'where' in the human brain. Current Opinion in Neurobiology, 4(2), 157–165.",
+      "url": "https://doi.org/10.1016/0959-4388(94)90066-3"
+    },
+    {
+      "id": "zihl-1983",
+      "citation": "Zihl J, von Cramon D, Mai N (1983). Selective disturbance of movement vision after bilateral brain damage. Brain, 106(2), 313–340.",
+      "url": "https://doi.org/10.1093/brain/106.2.313"
+    },
+    {
+      "id": "zeki-1991",
+      "citation": "Zeki S (1991). Cerebral akinetopsia (visual motion blindness): a review. Brain, 114(2), 811–824.",
+      "url": "https://doi.org/10.1093/brain/114.2.811"
+    },
+    {
+      "id": "zeki-1990",
+      "citation": "Zeki S (1990). A century of cerebral achromatopsia. Brain, 113(6), 1721–1777.",
+      "url": "https://doi.org/10.1093/brain/113.6.1721"
+    },
+    {
+      "id": "bouvier-2006",
+      "citation": "Bouvier SE, Engel SA (2006). Behavioral deficits and cortical damage loci in cerebral achromatopsia. Cerebral Cortex, 16(2), 183–191.",
+      "url": "https://doi.org/10.1093/cercor/bhi096"
+    },
+    {
+      "id": "conway-2009",
+      "citation": "Conway BR (2009). Color vision, cones, and color-coding in the cortex. The Neuroscientist, 15(3), 274–290.",
+      "url": "https://doi.org/10.1177/1073858408331369"
+    },
+    {
+      "id": "dehaene-2011",
+      "citation": "Dehaene S, Cohen L (2011). The unique role of the visual word form area in reading. Trends in Cognitive Sciences, 15(6), 254–262.",
+      "url": "https://doi.org/10.1016/j.tics.2011.04.003"
+    },
+    {
+      "id": "price-2003",
+      "citation": "Price CJ, Devlin JT (2003). The myth of the visual word form area. NeuroImage, 19(3), 473–481.",
+      "url": "https://doi.org/10.1016/S1053-8119(03)00084-3"
+    },
+    {
+      "id": "weiskrantz-1974",
+      "citation": "Weiskrantz L, Warrington EK, Sanders MD, Marshall J (1974). Visual capacity in the hemianopic field following a restricted occipital ablation. Brain, 97(4), 709–728.",
+      "url": "https://doi.org/10.1093/brain/97.1.709"
+    },
+    {
+      "id": "cowey-2010",
+      "citation": "Cowey A (2010). The blindsight saga. Experimental Brain Research, 200(1), 3–24.",
+      "url": "https://doi.org/10.1007/s00221-009-1914-2"
+    },
+    {
+      "id": "sadato-1996",
+      "citation": "Sadato N, Pascual-Leone A, Grafman J, Ibañez V, Deiber MP, Dold G, Hallett M (1996). Activation of the primary visual cortex by Braille reading in blind subjects. Nature, 380(6574), 526–528.",
+      "url": "https://doi.org/10.1038/380526a0"
+    },
+    {
+      "id": "cohen-1997",
+      "citation": "Cohen LG, Celnik P, Pascual-Leone A, Corwell B, Falz L, Dambrosia J, Honda M, Sadato N, Gerloff C, Catalá MD, Hallett M (1997). Functional relevance of cross-modal plasticity in blind humans. Nature, 389(6647), 180–183.",
+      "url": "https://doi.org/10.1038/38278"
+    },
+    {
+      "id": "merabet-2010",
+      "citation": "Merabet LB, Pascual-Leone A (2010). Neural reorganization following sensory loss: the opportunity of change. Nature Reviews Neuroscience, 11(1), 44–52.",
+      "url": "https://doi.org/10.1038/nrn2758"
+    },
+    {
+      "id": "pearson-2019",
+      "citation": "Pearson J (2019). The human imagination: the cognitive neuroscience of visual mental imagery. Nature Reviews Neuroscience, 20(10), 624–634.",
+      "url": "https://doi.org/10.1038/s41583-019-0202-9"
+    },
+    {
+      "id": "bartolomeo-2002",
+      "citation": "Bartolomeo P (2002). The relationship between visual perception and visual mental imagery: a reappraisal of the neuropsychological evidence. Cortex, 38(3), 357–378.",
+      "url": "https://doi.org/10.1016/S0010-9452(08)70665-8"
+    },
+    {
+      "id": "lauritzen-1994",
+      "citation": "Lauritzen M (1994). Pathophysiology of the migraine aura: the spreading depression theory. Brain, 117(1), 199–210.",
+      "url": "https://doi.org/10.1093/brain/117.1.199"
+    },
+    {
+      "id": "hadjikhani-2001",
+      "citation": "Hadjikhani N, Sanchez del Rio M, Wu O, Schwartz D, Bakker D, Fischl B, Kwong KK, Cutrer FM, Rosen BR, Tootell RBH, Sorensen AG, Moskowitz MA (2001). Mechanisms of migraine aura revealed by functional MRI in human visual cortex. Proceedings of the National Academy of Sciences, 98(8), 4687–4692.",
+      "url": "https://doi.org/10.1073/pnas.071582498"
+    }
+  ]
+}
