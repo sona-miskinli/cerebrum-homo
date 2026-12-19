@@ -84,15 +84,16 @@
   > *Note:* Approved by the owner 2026-12-19. `content/structures/parietal-lobe.json`: 9 claims (5 established, 3 debated, 1 weak) and 16 sources, all DOIs checked in Crossref (several abstracts read in PubMed) and the OpenStax page loaded. The "two visual streams" idea is split into an established claim (the parietal lobe guides reaching and grasping) and a debated one (how separate the streams are). "Einstein's genius came from his parietal lobes" is labeled weak, not myth: one brain can't support it, but nothing contradicts it either. Karnath 2001 (neglect may come from the temporal, not the parietal lobe) and Culham & Kanwisher 2001 are cited only for the unknowns. Out-of-body experiences (temporo-parietal junction, mostly one patient) were left out; they may fit T3.6.
 - [x] **T3.6 Content: temporal lobe** 👤
   > *Note:* Approved by the owner 2026-12-19. `content/structures/temporal-lobe.json`: 10 claims (6 established, 2 debated, 1 weak, 1 myth) and 23 sources, all DOIs checked in Crossref (key abstracts read in PubMed) and the OpenStax page loaded. Wernicke's area and the fusiform face area are each split into an established claim and a debated one (Binder 2015: Wernicke's area may matter more for producing words; Gauthier 2000: expertise, not only faces). The "God helmet" is labeled myth after a double-blind replication found no effect (Granqvist 2005). Out-of-body experiences (temporo-parietal junction, from the T3.5 note) are labeled weak. Memory is mentioned only briefly and left for T3.11. The parahippocampal gyrus is limbic in our model, which the unknowns say. Moerel 2014, Geschwind 1968 and Shapleske 1999 are cited only for the unknowns.
-- [ ] **T3.7 Content: occipital lobe** 👤
-- [ ] **T3.8 Content: cerebellum** 👤
-- [ ] **T3.9 Content: brainstem** 👤
-- [ ] **T3.10 Content: thalamus** 👤
-- [ ] **T3.11 Content: hippocampus** 👤
-- [ ] **T3.12 Content: amygdala** 👤
+- [ ] **T3.7 Content: occipital lobe**
+- [ ] **T3.8 Content: cerebellum**
+- [ ] **T3.9 Content: brainstem**
+- [ ] **T3.10 Content: thalamus**
+- [ ] **T3.11 Content: hippocampus**
+- [ ] **T3.12 Content: amygdala**
 
-  For each content task, follow plan §4.4: draft only from real, checkable sources → evidence label for every claim → owner reads, asks questions, approves → commit.
-  *Done when:* the file passes `npm test` and 👤 the owner has approved it. Take time here: this is where the learning happens.
+  For each content task, follow plan §4.4: draft only from real, checkable sources → evidence label for every claim → check every source (DOIs in Crossref, key abstracts in PubMed, web pages loaded) → commit.
+  *Done when:* the file passes `npm test` and lint, and every source has been checked.
+  > *Note:* The owner decided (2026-12-19) that T3.7–T3.12 no longer wait for the owner's approval: Claude drafts, checks, ticks and commits them on its own, one task per session, and says at the end what to read first (labels that were a close call, claims left out). The sober content rules in `CLAUDE.md` still apply in full. The owner may read and change the files later.
 
 ## Phase 4: Interface
 
