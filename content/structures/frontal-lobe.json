@@ -1,0 +1,139 @@
+{
+  "id": "frontal-lobe",
+  "name": "Frontal lobe",
+  "latinName": "Lobus frontalis",
+  "altNames": [],
+  "group": "Lobes",
+  "summary": "The frontal lobe is the front part of each half of the brain, in front of the **central sulcus** (a deep groove running across the top of the brain) and above the lateral sulcus; it is the largest of the four lobes. Its rearmost ridge, the precentral gyrus, holds the **primary motor cortex**, which sends the commands for voluntary movements. Further forward lie areas involved in planning movements and producing speech, and at the very front the **prefrontal cortex**, which is involved in planning, self-control and decision-making. None of these jobs happens in the frontal lobe alone: each depends on networks linking it with the other lobes and with deeper structures such as the thalamus.",
+  "involvedIn": [
+    {
+      "function": "Controlling voluntary movements. The primary motor cortex holds a map of the body, with neighboring strips controlling neighboring body parts, and its nerve cells send commands down to the spinal cord.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "penfield-1937"]
+    },
+    {
+      "function": "Planning and starting movements and putting them in the right order, through the premotor cortex and the supplementary motor area just in front of the primary motor cortex.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "nachev-2008"]
+    },
+    {
+      "function": "Producing speech. In most people the left inferior frontal gyrus (**Broca's area**) is involved, working together with language areas in the temporal and parietal lobes.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "tremblay-2016"]
+    },
+    {
+      "function": "Exactly what Broca's area does in language (planning speech, handling grammar, or several separate jobs). It is not one uniform area: some parts seem to work only on language, others on many kinds of demanding tasks. Broca's own patients had damage reaching well beyond the area now named after him.",
+      "evidence": "debated",
+      "sourceIds": ["fedorenko-2020", "dronkers-2007"]
+    },
+    {
+      "function": "Executive functions: keeping information in mind for a short time (working memory), resisting impulses, switching between tasks and planning ahead. The prefrontal cortex is strongly involved, as part of a network with the parietal lobe and deeper structures.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "diamond-2013", "niendam-2012"]
+    },
+    {
+      "function": "Making decisions that weigh future rewards and risks, and guiding social behavior. People with damage to the underside of the frontal lobe (orbitofrontal and ventromedial prefrontal cortex) can make poor real-life choices even when their scores on intelligence tests stay normal.",
+      "evidence": "established",
+      "sourceIds": ["bechara-1994", "bechara-2000"]
+    },
+    {
+      "function": "Recognizing smells and flavors. Smell signals reach the underside of the frontal lobe (**orbitofrontal cortex**), where they meet taste signals and together make up the flavor of food.",
+      "evidence": "established",
+      "sourceIds": ["gottfried-2010", "rolls-2005"]
+    },
+    {
+      "function": "Reasoning and general intelligence, as part of a network linking frontal and parietal areas (the parieto-frontal integration theory). Brain-imaging studies support the idea, but which areas matter and how is still argued about.",
+      "evidence": "debated",
+      "sourceIds": ["jung-2007"]
+    },
+    {
+      "function": "\"The frontal lobe finishes developing at exactly 25.\" The prefrontal cortex is among the last brain areas to mature and keeps changing into the twenties, but different measures of brain development level off at different ages, so there is no single age at which it is \"done\".",
+      "evidence": "myth",
+      "sourceIds": ["gogtay-2004", "somerville-2016"]
+    }
+  ],
+  "relatedStructures": ["parietal-lobe", "temporal-lobe", "thalamus", "amygdala"],
+  "unknowns": "There is no agreed theory of how the prefrontal cortex lets us steer our own thoughts and actions, and researchers still argue about how it divides into subregions with different jobs. Tests of planning and self-control are often called \"frontal\", but they also rely on the parietal lobe and deeper structures, so a poor score does not by itself point to the frontal lobe. It is also unclear what makes the human frontal lobe special: compared with the rest of the cortex, great apes have a frontal lobe about as large as ours, so the differences may lie more in its wiring and the makeup of its areas than in its size.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.3: Motor Responses. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses"
+    },
+    {
+      "id": "penfield-1937",
+      "citation": "Penfield W, Boldrey E (1937). Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain, 60(4), 389–443.",
+      "url": "https://doi.org/10.1093/brain/60.4.389"
+    },
+    {
+      "id": "nachev-2008",
+      "citation": "Nachev P, Kennard C, Husain M (2008). Functional role of the supplementary and pre-supplementary motor areas. Nature Reviews Neuroscience, 9(11), 856–869.",
+      "url": "https://doi.org/10.1038/nrn2478"
+    },
+    {
+      "id": "tremblay-2016",
+      "citation": "Tremblay P, Dick AS (2016). Broca and Wernicke are dead, or moving past the classic model of language neurobiology. Brain and Language, 162, 60–71.",
+      "url": "https://doi.org/10.1016/j.bandl.2016.08.004"
+    },
+    {
+      "id": "fedorenko-2020",
+      "citation": "Fedorenko E, Blank IA (2020). Broca's area is not a natural kind. Trends in Cognitive Sciences, 24(4), 270–284.",
+      "url": "https://doi.org/10.1016/j.tics.2020.01.001"
+    },
+    {
+      "id": "dronkers-2007",
+      "citation": "Dronkers NF, Plaisant O, Iba-Zizen MT, Cabanis EA (2007). Paul Broca's historic cases: high resolution MR imaging of the brains of Leborgne and Lelong. Brain, 130(5), 1432–1441.",
+      "url": "https://doi.org/10.1093/brain/awm042"
+    },
+    {
+      "id": "diamond-2013",
+      "citation": "Diamond A (2013). Executive functions. Annual Review of Psychology, 64, 135–168.",
+      "url": "https://doi.org/10.1146/annurev-psych-113011-143750"
+    },
+    {
+      "id": "niendam-2012",
+      "citation": "Niendam TA, Laird AR, Ray KL, Dean YM, Glahn DC, Carter CS (2012). Meta-analytic evidence for a superordinate cognitive control network subserving diverse executive functions. Cognitive, Affective, & Behavioral Neuroscience, 12(2), 241–268.",
+      "url": "https://doi.org/10.3758/s13415-011-0083-5"
+    },
+    {
+      "id": "bechara-1994",
+      "citation": "Bechara A, Damasio AR, Damasio H, Anderson SW (1994). Insensitivity to future consequences following damage to human prefrontal cortex. Cognition, 50(1–3), 7–15.",
+      "url": "https://doi.org/10.1016/0010-0277(94)90018-3"
+    },
+    {
+      "id": "bechara-2000",
+      "citation": "Bechara A, Damasio H, Damasio AR (2000). Emotion, decision making and the orbitofrontal cortex. Cerebral Cortex, 10(3), 295–307.",
+      "url": "https://doi.org/10.1093/cercor/10.3.295"
+    },
+    {
+      "id": "gottfried-2010",
+      "citation": "Gottfried JA (2010). Central mechanisms of odour object perception. Nature Reviews Neuroscience, 11(9), 628–641.",
+      "url": "https://doi.org/10.1038/nrn2883"
+    },
+    {
+      "id": "rolls-2005",
+      "citation": "Rolls ET (2005). Taste, olfactory, and food texture processing in the brain, and the control of food intake. Physiology & Behavior, 85(1), 45–56.",
+      "url": "https://doi.org/10.1016/j.physbeh.2005.04.012"
+    },
+    {
+      "id": "jung-2007",
+      "citation": "Jung RE, Haier RJ (2007). The Parieto-Frontal Integration Theory (P-FIT) of intelligence: converging neuroimaging evidence. Behavioral and Brain Sciences, 30(2), 135–154.",
+      "url": "https://doi.org/10.1017/S0140525X07001185"
+    },
+    {
+      "id": "gogtay-2004",
+      "citation": "Gogtay N, Giedd JN, Lusk L et al. (2004). Dynamic mapping of human cortical development during childhood through early adulthood. Proceedings of the National Academy of Sciences, 101(21), 8174–8179.",
+      "url": "https://doi.org/10.1073/pnas.0402680101"
+    },
+    {
+      "id": "somerville-2016",
+      "citation": "Somerville LH (2016). Searching for signatures of brain maturity: what are we searching for? Neuron, 92(6), 1164–1167.",
+      "url": "https://doi.org/10.1016/j.neuron.2016.10.059"
+    },
+    {
+      "id": "semendeferi-2002",
+      "citation": "Semendeferi K, Lu A, Schenker N, Damasio H (2002). Humans and great apes share a large frontal cortex. Nature Neuroscience, 5(3), 272–276.",
+      "url": "https://doi.org/10.1038/nn814"
+    }
+  ]
+}

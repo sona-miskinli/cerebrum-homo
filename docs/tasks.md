@@ -78,7 +78,8 @@
 
 - [x] **T3.3 Content: whole-brain overview** 👤
   > *Note:* Approved by the owner 2026-12-16. `content/overview.json`: name *The human brain* (*Encephalon*), summary, 5 established claims and 3 myths (10 % of the brain, left-/right-brained people, 10 glia per neuron), unknowns and 8 sources, all checked (DOIs in Crossref, the book in Open Library, the OpenStax page loaded). The owner decided the overview format: like a structure but without `id`, `group`, `altNames` and `relatedStructures`, and with `claims` (`{ claim, evidence, sourceIds }`) instead of `involvedIn` (spec §7.3, plan §4.3). `overviewSchema` and `checkOverviewFile` share the source checks with structures; `overviewFile` is exported from `src/content/files.ts`. The "86 billion neurons" figure is labeled established, but its small sample (4 brains) is mentioned under unknowns. **For T4.1:** the panel shows the overview when nothing is selected; render `claims` like `involvedIn`, with `<EvidenceLabel>`.
-- [ ] **T3.4 Content: frontal lobe** 👤
+- [x] **T3.4 Content: frontal lobe** 👤
+  > *Note:* Approved by the owner 2026-12-19. `content/structures/frontal-lobe.json`: 9 claims (6 established, 2 debated, 1 myth) and 16 sources, all DOIs checked in Crossref (Bechara 2000's authors in PubMed) and the OpenStax page loaded. Broca's area is split into an established claim (involved in producing speech, within a wider language network) and a debated one (what exactly it does). The myth is "the frontal lobe finishes developing at exactly 25". The owner added smell and flavor (orbitofrontal cortex). Phineas Gage is left out because much of his popular story is exaggerated; lab studies of patients back the decision-making claim instead. Semendeferi 2002 is cited only for the unknowns (great apes have a frontal lobe of similar relative size).
 - [ ] **T3.5 Content: parietal lobe** 👤
 - [ ] **T3.6 Content: temporal lobe** 👤
 - [ ] **T3.7 Content: occipital lobe** 👤
