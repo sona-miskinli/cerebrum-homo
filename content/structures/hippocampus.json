@@ -4,21 +4,211 @@
   "latinName": "Hippocampus",
   "altNames": [],
   "group": "Deep structures",
-  "summary": "Placeholder. The real description is written in task T3.11.",
+  "summary": "The hippocampus is a curved, elongated ridge of gray matter tucked into the inner (medial) part of each temporal lobe, one on each side of the brain. Its name comes from the Greek word for seahorse, which its shape was thought to resemble, and it is usually divided into a **head** at the front, a **body** and a **tail** that curves up at the back. Together with the cortex around it, it is involved in forming new memories of facts and events, in finding our way through space, and in reorganizing memories over time; it does this in networks with the surrounding cortex, the thalamus and other structures, not on its own.",
   "involvedIn": [
     {
-      "function": "Placeholder. The real list of functions is written in task T3.11.",
+      "function": "Forming new memories of facts and events. In 1953, to relieve epilepsy, a surgeon removed the inner parts of both temporal lobes of a patient known as H.M. (Henry Molaison). Afterwards he could no longer form lasting new memories of facts and events (**anterograde amnesia**), even though his intelligence and perception were intact and he could still hold a short list of digits in mind for a few seconds. Later MRI scans showed that the surgery had removed about the front half of the hippocampus on each side, but also most of the **amygdala**, most or all of the **entorhinal cortex** next to it, and other nearby cortex; a study of his brain after his death found that some hippocampal tissue was left. So H.M.'s case shows what the inner temporal lobe as a whole does, not the hippocampus alone.",
       "evidence": "established",
-      "sourceIds": ["ding-2016"]
+      "sourceIds": ["scoville-1957", "corkin-1997", "annese-2014", "squire-wixted-2011"]
+    },
+    {
+      "function": "Damage limited to the hippocampus. A patient known as R.B. had an episode in which his brain was starved of blood (**ischemia**) and was left with a memory problem that lasted for the five years until his death: he had marked trouble forming new memories, but little loss of older ones and no other thinking problems. Examining his brain afterwards showed damage on both sides to one part of the hippocampus, the **CA1 field**, a bottleneck in the chain of processing that runs through the hippocampus. This was the first well-documented case showing that damage to the hippocampus alone is enough to cause lasting amnesia. His amnesia was milder than H.M.'s, which suggests that damage to the nearby cortex makes it worse.",
+      "evidence": "established",
+      "sourceIds": ["zola-morgan-1986", "corkin-1997", "squire-wixted-2011"]
+    },
+    {
+      "function": "Not all kinds of memory. H.M. learned a hand-eye skill (drawing while looking only in a mirror) over a period of days, although he did not remember ever having practiced it. Other amnesic patients learned to read mirror-reversed words at a normal rate. Findings like these led to the idea that there are different memory systems: the hippocampus and the cortex around it are needed for memories of facts and events that we can consciously recall (**declarative memory**), but not for learning skills and habits.",
+      "evidence": "established",
+      "sourceIds": ["squire-wixted-2011", "squire-1991"]
+    },
+    {
+      "function": "Working in a network. The hippocampus works together with the cortex next to it (the entorhinal, perirhinal and parahippocampal cortex), which connects it with wide areas of the outer cortex; together these form the **medial temporal lobe memory system**. One influential theory adds an \"extended hippocampal system\": a bundle of fibers called the **fornix** carries signals from the hippocampus to the mammillary bodies and the **anterior thalamic nuclei**, and damage to some part of this system is a common feature of amnesia. The hippocampus also works with the amygdala, which helps emotionally arousing experiences be remembered more strongly (see the amygdala page).",
+      "evidence": "established",
+      "sourceIds": ["squire-1991", "aggleton-1999", "mcgaugh-2004"]
+    },
+    {
+      "function": "Memories become less dependent on the hippocampus over time. When tested with photos of famous people, H.M. recognized people who became famous in the 1920s–1940s, before his surgery, as well as or better than people his age, but did poorly with those from after it. Patients whose damage was thought to be limited to the hippocampus lost memories of news events only from a few years before their illness. This suggests that the hippocampus is not the final storage place of memories: over time, a process called **systems consolidation** reorganizes them in the outer cortex so that they come to rely less on the hippocampus.",
+      "evidence": "established",
+      "sourceIds": ["squire-wixted-2011", "squire-1991", "squire-2015"]
+    },
+    {
+      "function": "Does the hippocampus stay needed for vivid personal memories? Some researchers argue that it does: in some patients with hippocampal damage, the loss of older memories reaches back across much of their life, and the amount lost depends on the kind of memory tested. In their view, the hippocampus stays involved in detailed memories of personal experiences and of places for as long as those memories exist, while other kinds of memory become stored elsewhere in the brain. Others hold that all such memories eventually become independent. This disagreement is not settled.",
+      "evidence": "debated",
+      "sourceIds": ["nadel-1997", "squire-2015"]
+    },
+    {
+      "function": "Replaying experiences during sleep. In three rats, hippocampal cells that fired together while the animal explored certain places also tended to fire together during deep sleep afterwards, more than in the sleep before. This \"replay\" is thought to be part of the exchange between the hippocampus and the outer cortex during consolidation, but how much it contributes to memory, especially in humans, is still being studied.",
+      "evidence": "debated",
+      "sourceIds": ["wilson-1994", "squire-2015"]
+    },
+    {
+      "function": "Place cells and the sense of space. In 1971, recordings in freely moving rats gave the first evidence for hippocampal cells that become more active when the animal is in a particular place, now called **place cells**. Together with **grid cells** in the nearby entorhinal cortex, which fire in a regular pattern of locations, they are thought to form the brain's map of where we are. Recordings from electrodes placed in the brains of people exploring a virtual town found cells that responded at specific places, mostly in the hippocampus, so humans seem to have a similar system.",
+      "evidence": "established",
+      "sourceIds": ["okeefe-1971", "moser-2008", "ekstrom-2003"]
+    },
+    {
+      "function": "London taxi drivers. To get their license, trainee London taxi drivers spend years learning the city's layout. MRI scans showed that their posterior (back) hippocampi were larger than in people who did not drive taxis, while a part further forward was smaller, and the size went along with years of driving. A later study followed trainees over four years: those who qualified gained gray matter in the posterior hippocampus, while those who failed and people who never trained did not. This suggests that intense spatial learning can change the adult hippocampus, but the studies are small and how the change helps navigation is unclear.",
+      "evidence": "debated",
+      "sourceIds": ["maguire-2000", "woollett-2011"]
+    },
+    {
+      "function": "Imagining new experiences. In one study, a small group of patients with damage to both hippocampi was asked to imagine simple everyday scenes from short spoken cues. Their descriptions were much poorer than those of healthy people and came out as fragments without a coherent sense of space. The authors propose that the hippocampus helps build the spatial setting both for imagined scenes and for re-living past events. This rests on few patients.",
+      "evidence": "weak",
+      "sourceIds": ["hassabis-2007"]
+    },
+    {
+      "function": "New neurons in the adult hippocampus. In adult rodents, new neurons keep being born in one part of the hippocampus, the **dentate gyrus**. Whether this also happens in adult humans is debated. A 1998 study of brain tissue from patients who had received a cell-labeling substance found new neurons in adults; a 2013 study using carbon-14 released by nuclear bomb tests estimated that about 700 new neurons are added to each hippocampus per day. But a 2018 study found that new neurons become rare in childhood and could not detect any in adults, while a 2019 study, using different tissue handling, found thousands of immature neurons in healthy people up to their 80s, and fewer in people with Alzheimer's disease. Whether adult-born neurons matter for human memory is unknown.",
+      "evidence": "debated",
+      "sourceIds": ["eriksson-1998", "spalding-2013", "sorrells-2018", "moreno-jimenez-2019"]
+    },
+    {
+      "function": "Stress. The hippocampus has receptors for stress hormones made by the adrenal glands, and research in rodents and humans shows that it is highly sensitive to stress. In animals, stress hormones remodel the branches of hippocampal neurons and their connections and affect the birth of new neurons, and stress can disturb learning and memory. Much of the detailed evidence comes from animal studies.",
+      "evidence": "established",
+      "sourceIds": ["mcewen-2016", "kim-2002"]
+    },
+    {
+      "function": "Smaller hippocampus in PTSD: cause or effect? People with **post-traumatic stress disorder** (PTSD) tend to have smaller hippocampi, which could mean that trauma damages it. A study of identical twins, where one twin had been through trauma and the other had not, found that the twins of people with severe PTSD had small hippocampi too, even without the trauma. This suggests that a smaller hippocampus may be partly a risk factor that was there before, not only a result of the trauma. How much of each is true is still argued about.",
+      "evidence": "debated",
+      "sourceIds": ["gilbertson-2002"]
+    },
+    {
+      "function": "Alzheimer's disease. In Alzheimer's disease, abnormal tangles (**neurofibrillary tangles**) build up inside neurons in a typical order: a study of 83 brains found that they appear first in a strip of cortex next to the hippocampus (the transentorhinal region), then in the entorhinal cortex with mild involvement of the first sector of the hippocampus itself, and only in the last stages across most of the outer cortex. On MRI scans, shrinkage of the hippocampus and nearby structures is used as one marker of the disease, including at the early stage called **mild cognitive impairment**.",
+      "evidence": "established",
+      "sourceIds": ["braak-1991", "frisoni-2010"]
     }
   ],
-  "relatedStructures": [],
-  "unknowns": "Placeholder. The real text is written in task T3.11.",
+  "relatedStructures": ["temporal-lobe", "thalamus", "amygdala"],
+  "unknowns": "It is not settled whether the hippocampus stays needed for vivid personal memories for as long as they last, or whether all memories eventually become independent of it. How the hippocampus and the outer cortex divide the work of storing memories, and how much replay during sleep contributes, is still being studied. Whether adult humans keep making new hippocampal neurons, and if so whether they matter for memory, is one of the most disputed questions in the field, partly because the results depend on how brain tissue is collected and treated. Whether a small hippocampus in PTSD is a cause, an effect or both is unclear. Much of what we know about place cells, replay and stress comes from rats and other animals, and how well it carries over to humans is not always clear. Classic patients like H.M. had damage that went beyond the hippocampus, so it is hard to say exactly which parts were needed for which kind of memory. Where the hippocampus ends is also partly a matter of definition: some authors include the dentate gyrus and subiculum as a wider \"hippocampal formation\". In the 3D model used here, the hippocampus is shown as three parts (head, body and tail), and much of the cortex next to it (entorhinal, perirhinal and parahippocampal) makes up the parahippocampal gyrus, which the model counts as part of the limbic lobe and does not make clickable.",
   "sources": [
     {
-      "id": "ding-2016",
-      "citation": "Ding S-L et al. (2016). Comprehensive cellular-resolution atlas of the adult human brain. Journal of Comparative Neurology.",
-      "url": "https://doi.org/10.1002/cne.24080"
+      "id": "scoville-1957",
+      "citation": "Scoville WB, Milner B (1957). Loss of recent memory after bilateral hippocampal lesions. Journal of Neurology, Neurosurgery & Psychiatry, 20(1), 11–21.",
+      "url": "https://doi.org/10.1136/jnnp.20.1.11"
+    },
+    {
+      "id": "corkin-1997",
+      "citation": "Corkin S, Amaral DG, González RG, Johnson KA, Hyman BT (1997). H. M.'s medial temporal lobe lesion: findings from magnetic resonance imaging. Journal of Neuroscience, 17(10), 3964–3979.",
+      "url": "https://doi.org/10.1523/JNEUROSCI.17-10-03964.1997"
+    },
+    {
+      "id": "annese-2014",
+      "citation": "Annese J, Schenker-Ahmed NM, Bartsch H, Maechler P, Sheh C, Thomas N, Kayano J, Ghatan A, Bresler N, Frosch MP, Klaming R, Corkin S (2014). Postmortem examination of patient H.M.'s brain based on histological sectioning and digital 3D reconstruction. Nature Communications, 5, 3122.",
+      "url": "https://doi.org/10.1038/ncomms4122"
+    },
+    {
+      "id": "squire-wixted-2011",
+      "citation": "Squire LR, Wixted JT (2011). The cognitive neuroscience of human memory since H.M. Annual Review of Neuroscience, 34, 259–288.",
+      "url": "https://doi.org/10.1146/annurev-neuro-061010-113720"
+    },
+    {
+      "id": "zola-morgan-1986",
+      "citation": "Zola-Morgan S, Squire LR, Amaral DG (1986). Human amnesia and the medial temporal region: enduring memory impairment following a bilateral lesion limited to field CA1 of the hippocampus. Journal of Neuroscience, 6(10), 2950–2967.",
+      "url": "https://doi.org/10.1523/JNEUROSCI.06-10-02950.1986"
+    },
+    {
+      "id": "squire-1991",
+      "citation": "Squire LR, Zola-Morgan S (1991). The medial temporal lobe memory system. Science, 253(5026), 1380–1386.",
+      "url": "https://doi.org/10.1126/science.1896849"
+    },
+    {
+      "id": "aggleton-1999",
+      "citation": "Aggleton JP, Brown MW (1999). Episodic memory, amnesia, and the hippocampal–anterior thalamic axis. Behavioral and Brain Sciences, 22(3), 425–444.",
+      "url": "https://doi.org/10.1017/S0140525X99002034"
+    },
+    {
+      "id": "mcgaugh-2004",
+      "citation": "McGaugh JL (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. Annual Review of Neuroscience, 27, 1–28.",
+      "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144157"
+    },
+    {
+      "id": "squire-2015",
+      "citation": "Squire LR, Genzel L, Wixted JT, Morris RG (2015). Memory consolidation. Cold Spring Harbor Perspectives in Biology, 7(8), a021766.",
+      "url": "https://doi.org/10.1101/cshperspect.a021766"
+    },
+    {
+      "id": "nadel-1997",
+      "citation": "Nadel L, Moscovitch M (1997). Memory consolidation, retrograde amnesia and the hippocampal complex. Current Opinion in Neurobiology, 7(2), 217–227.",
+      "url": "https://doi.org/10.1016/S0959-4388(97)80010-4"
+    },
+    {
+      "id": "wilson-1994",
+      "citation": "Wilson MA, McNaughton BL (1994). Reactivation of hippocampal ensemble memories during sleep. Science, 265(5172), 676–679.",
+      "url": "https://doi.org/10.1126/science.8036517"
+    },
+    {
+      "id": "okeefe-1971",
+      "citation": "O'Keefe J, Dostrovsky J (1971). The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat. Brain Research, 34(1), 171–175.",
+      "url": "https://doi.org/10.1016/0006-8993(71)90358-1"
+    },
+    {
+      "id": "moser-2008",
+      "citation": "Moser EI, Kropff E, Moser M-B (2008). Place cells, grid cells, and the brain's spatial representation system. Annual Review of Neuroscience, 31, 69–89.",
+      "url": "https://doi.org/10.1146/annurev.neuro.31.061307.090723"
+    },
+    {
+      "id": "ekstrom-2003",
+      "citation": "Ekstrom AD, Kahana MJ, Caplan JB, Fields TA, Isham EA, Newman EL, Fried I (2003). Cellular networks underlying human spatial navigation. Nature, 425(6954), 184–188.",
+      "url": "https://doi.org/10.1038/nature01964"
+    },
+    {
+      "id": "maguire-2000",
+      "citation": "Maguire EA, Gadian DG, Johnsrude IS, Good CD, Ashburner J, Frackowiak RSJ, Frith CD (2000). Navigation-related structural change in the hippocampi of taxi drivers. Proceedings of the National Academy of Sciences, 97(8), 4398–4403.",
+      "url": "https://doi.org/10.1073/pnas.070039597"
+    },
+    {
+      "id": "woollett-2011",
+      "citation": "Woollett K, Maguire EA (2011). Acquiring \"the Knowledge\" of London's layout drives structural brain changes. Current Biology, 21(24), 2109–2114.",
+      "url": "https://doi.org/10.1016/j.cub.2011.11.018"
+    },
+    {
+      "id": "hassabis-2007",
+      "citation": "Hassabis D, Kumaran D, Vann SD, Maguire EA (2007). Patients with hippocampal amnesia cannot imagine new experiences. Proceedings of the National Academy of Sciences, 104(5), 1726–1731.",
+      "url": "https://doi.org/10.1073/pnas.0610561104"
+    },
+    {
+      "id": "eriksson-1998",
+      "citation": "Eriksson PS, Perfilieva E, Björk-Eriksson T, Alborn AM, Nordborg C, Peterson DA, Gage FH (1998). Neurogenesis in the adult human hippocampus. Nature Medicine, 4(11), 1313–1317.",
+      "url": "https://doi.org/10.1038/3305"
+    },
+    {
+      "id": "spalding-2013",
+      "citation": "Spalding KL, Bergmann O, Alkass K, Bernard S, Salehpour M, Huttner HB, Boström E, Westerlund I, Vial C, Buchholz BA, Possnert G, Mash DC, Druid H, Frisén J (2013). Dynamics of hippocampal neurogenesis in adult humans. Cell, 153(6), 1219–1227.",
+      "url": "https://doi.org/10.1016/j.cell.2013.05.002"
+    },
+    {
+      "id": "sorrells-2018",
+      "citation": "Sorrells SF, Paredes MF, Cebrian-Silla A, Sandoval K, Qi D, Kelley KW, James D, Mayer S, Chang J, Auguste KI, Chang EF, Gutierrez AJ, Kriegstein AR, Mathern GW, Oldham MC, Huang EJ, Garcia-Verdugo JM, Yang Z, Alvarez-Buylla A (2018). Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults. Nature, 555(7696), 377–381.",
+      "url": "https://doi.org/10.1038/nature25975"
+    },
+    {
+      "id": "moreno-jimenez-2019",
+      "citation": "Moreno-Jiménez EP, Flor-García M, Terreros-Roncal J, Rábano A, Cafini F, Pallas-Bazarra N, Ávila J, Llorens-Martín M (2019). Adult hippocampal neurogenesis is abundant in neurologically healthy subjects and drops sharply in patients with Alzheimer's disease. Nature Medicine, 25(4), 554–560.",
+      "url": "https://doi.org/10.1038/s41591-019-0375-9"
+    },
+    {
+      "id": "mcewen-2016",
+      "citation": "McEwen BS, Nasca C, Gray JD (2016). Stress effects on neuronal structure: hippocampus, amygdala, and prefrontal cortex. Neuropsychopharmacology, 41(1), 3–23.",
+      "url": "https://doi.org/10.1038/npp.2015.171"
+    },
+    {
+      "id": "kim-2002",
+      "citation": "Kim JJ, Diamond DM (2002). The stressed hippocampus, synaptic plasticity and lost memories. Nature Reviews Neuroscience, 3(6), 453–462.",
+      "url": "https://doi.org/10.1038/nrn849"
+    },
+    {
+      "id": "gilbertson-2002",
+      "citation": "Gilbertson MW, Shenton ME, Ciszewski A, Kasai K, Lasko NB, Orr SP, Pitman RK (2002). Smaller hippocampal volume predicts pathologic vulnerability to psychological trauma. Nature Neuroscience, 5(11), 1242–1247.",
+      "url": "https://doi.org/10.1038/nn958"
+    },
+    {
+      "id": "braak-1991",
+      "citation": "Braak H, Braak E (1991). Neuropathological stageing of Alzheimer-related changes. Acta Neuropathologica, 82(4), 239–259.",
+      "url": "https://doi.org/10.1007/BF00308809"
+    },
+    {
+      "id": "frisoni-2010",
+      "citation": "Frisoni GB, Fox NC, Jack CR Jr, Scheltens P, Thompson PM (2010). The clinical use of structural MRI in Alzheimer disease. Nature Reviews Neurology, 6(2), 67–77.",
+      "url": "https://doi.org/10.1038/nrneurol.2009.215"
     }
   ]
 }

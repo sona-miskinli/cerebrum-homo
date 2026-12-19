@@ -1,0 +1,211 @@
+{
+  "id": "amygdala",
+  "name": "Amygdala",
+  "latinName": "Corpus amygdaloideum",
+  "altNames": ["Amygdaloid complex", "Amygdaloid body"],
+  "group": "Deep structures",
+  "summary": "The amygdala is a small, almond-shaped group of nerve-cell clusters (**nuclei**) deep in the inner part of each temporal lobe, one in each hemisphere. It is made up of more than ten nuclei with wide connections to the cortex and to deeper brain regions. Together with the hippocampus and the hypothalamus it is often counted as part of the **limbic system**. It is involved in detecting threats, learning what is dangerous or rewarding, making emotional events easier to remember and reading emotions in faces, always working in networks with other brain regions; it is not a \"fear center\".",
+  "involvedIn": [
+    {
+      "function": "Detecting threats and learning about them. Much of what is known comes from **fear conditioning** in animals: a neutral signal, such as a sound, is paired with something unpleasant until the signal alone triggers defensive reactions. Decades of work, mostly in rats, show that the amygdala is a key part of the circuit that learns, stores and expresses this kind of learned threat response, and that connections onto amygdala cells grow stronger during the learning.",
+      "evidence": "established",
+      "sourceIds": ["ledoux-2000", "sah-2003", "phelps-ledoux-2005"]
+    },
+    {
+      "function": "Fear conditioning in humans. People who had surgery removing the inner part of one temporal lobe, where the amygdala lies, learned conditioned fear responses less well than healthy people. In a classic comparison of patients, a person with damage to both amygdalae did not learn the body's automatic conditioned responses to sounds or pictures paired with an unpleasant stimulus, yet could say which ones had been paired with it; a person with damage to both hippocampi showed the opposite pattern. So the amygdala and the hippocampus support different kinds of learning.",
+      "evidence": "established",
+      "sourceIds": ["labar-1995", "bechara-1995"]
+    },
+    {
+      "function": "Feeling fear of outside threats. A woman known as SM, who has damage to both amygdalae, showed no fear and reported at most minimal fear when exposed to live snakes and spiders, a haunted house and frightening films, and over three months of daily-life reports, while still feeling other emotions. But three patients with damage to both amygdalae did feel fear, and even had panic attacks, when they breathed air with a high level of carbon dioxide. This suggests the amygdala matters for fear triggered by threats in the outside world, but is not needed for every kind of fear. The evidence comes from very few people.",
+      "evidence": "debated",
+      "sourceIds": ["feinstein-2011", "feinstein-2013"]
+    },
+    {
+      "function": "Making emotional events easier to remember. Emotionally arousing experiences, pleasant or unpleasant, are usually remembered better than neutral ones. Studies in animals show that the amygdala, especially its **basolateral** part, carries the memory-strengthening effect of stress hormones and acts on memories stored in other brain regions; in human brain imaging, the more the amygdala is activated while seeing emotional material, the better that material is recalled later. The amygdala can strengthen memories of events that depend on the hippocampus.",
+      "evidence": "established",
+      "sourceIds": ["mcgaugh-2004", "phelps-2004", "phelps-ledoux-2005", "openstax-psych-2020"]
+    },
+    {
+      "function": "Recognizing emotions in faces. Brain imaging studies show that the amygdala responds to both pleasant and unpleasant pictures, and most strongly to faces showing emotion. Ten people with **Urbach–Wiethe disease**, a rare disease in which more than half of patients have damage to both amygdalae, had little trouble with thinking tests but judged emotions in faces less well. Patient SM has particular trouble recognizing fear in faces; this was traced to her not looking at the eyes, and her recognition of fear became normal when she was told to look at them.",
+      "evidence": "established",
+      "sourceIds": ["sergerie-2008", "siebert-2003", "adolphs-2005"]
+    },
+    {
+      "function": "Learning about rewards and value, not only fear. In monkeys, separate groups of amygdala neurons signaled whether a picture predicted something good or something bad, and they changed quickly when the meaning of the pictures was switched, keeping pace with the animals' learning. Reviews conclude that the amygdala is as involved in learning about rewards as about threats, though it is needed for only part of reward learning, and that different amygdala circuits handle different jobs. People with Urbach–Wiethe disease also remembered positive pictures differently, not only negative ones.",
+      "evidence": "established",
+      "sourceIds": [
+        "paton-2006",
+        "baxter-murray-2002",
+        "murray-2007",
+        "janak-tye-2015",
+        "siebert-2003"
+      ]
+    },
+    {
+      "function": "Noticing emotionally important things. When attention is stretched, healthy people are more likely to notice a word with an unpleasant meaning than a neutral one; a patient with damage to both amygdalae did not show this advantage, and among patients who had one amygdala removed, it depended on the left one. The idea that the amygdala helps steer attention and perception toward what matters is supported, but rests on few patients.",
+      "evidence": "debated",
+      "sourceIds": ["anderson-phelps-2001", "phelps-ledoux-2005"]
+    },
+    {
+      "function": "A fast \"low road\" for threats. A popular idea holds that signals from the eyes reach the amygdala through a quick route below the cortex (through the superior colliculus and the pulvinar of the thalamus), letting it react to threats before we are aware of them. A major review argues that the anatomy and physiology do not support a prominent role for such a route in humans, and that the amygdala instead works with cortical networks to judge what is important.",
+      "evidence": "debated",
+      "sourceIds": ["pessoa-adolphs-2010"]
+    },
+    {
+      "function": "Social judgments. Three people with damage to both amygdalae judged unfamiliar faces as more trustworthy and approachable than other people did, especially faces that most people find untrustworthy. A person with complete amygdala damage lacked any sense of personal space, and in healthy people the amygdala became active when someone was close. In healthy adults, a larger amygdala went along with larger and more varied social networks. These findings come from very few patients or from correlations, so they are suggestive rather than settled.",
+      "evidence": "weak",
+      "sourceIds": ["adolphs-1998", "kennedy-2009", "bickart-2011"]
+    },
+    {
+      "function": "Anxiety disorders. A meta-analysis of brain imaging studies found that people with post-traumatic stress disorder, social anxiety disorder or a specific phobia consistently showed more amygdala activity than comparison groups when viewing negative emotional material, as healthy people do during fear conditioning. This shows a link, not that the amygdala causes these disorders. Some researchers argue that the amygdala circuits that detect and respond to threats should be studied separately from the conscious feelings of fear and anxiety, and that mixing the two has slowed progress on treatments.",
+      "evidence": "established",
+      "sourceIds": ["etkin-wager-2007", "ledoux-pine-2016"]
+    },
+    {
+      "function": "The amygdala as the brain's \"fear center\". This popular idea is contradicted by the evidence in two ways. First, the amygdala is not only about fear: it responds to pleasant as well as unpleasant things and takes part in learning about rewards. Second, fear does not live in the amygdala alone: people with damage to both amygdalae can still feel fear and panic, a large meta-analysis found no brain region that is consistently and specifically tied to one emotion, and Joseph LeDoux, a leading researcher of fear conditioning, argues that the circuits that detect threats are not the same as those that give rise to the conscious feeling of fear.",
+      "evidence": "myth",
+      "sourceIds": [
+        "feinstein-2013",
+        "lindquist-2012",
+        "ledoux-2014",
+        "baxter-murray-2002",
+        "sergerie-2008"
+      ]
+    }
+  ],
+  "relatedStructures": ["hippocampus", "temporal-lobe", "frontal-lobe", "thalamus"],
+  "unknowns": "How the amygdala's detection of threats relates to the conscious feeling of fear is not settled: some researchers think the amygdala helps trigger the feeling, others that it mainly drives body reactions and behavior while the feeling arises elsewhere. Why people without amygdalae can still feel fear when breathing carbon dioxide, but not in front of outside threats, is not fully understood. It is unclear how one small structure handles both threats and rewards, and how much its separate nuclei and circuits, mapped mostly in rats, mice and monkeys, work the same way in humans. Whether a fast route below the cortex brings threat signals to the human amygdala is still argued about. Much of the human evidence comes from a handful of patients, especially SM, so it is hard to know how far it generalizes. In anxiety disorders, it is not known whether higher amygdala activity is a cause, a result or a side effect. The left and right amygdalae may do partly different things, and how is not clear. Where the amygdala ends is partly a matter of definition: a wider \"extended amygdala\" also includes nearby regions such as the bed nucleus of the stria terminalis, which the 3D model used here does not count as amygdala.",
+  "sources": [
+    {
+      "id": "openstax-psych-2020",
+      "citation": "Spielman RM, Jenkins WJ, Lovett MD (2020). Psychology 2e, section 3.4: The Brain and Spinal Cord. OpenStax, Houston.",
+      "url": "https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord"
+    },
+    {
+      "id": "sah-2003",
+      "citation": "Sah P, Faber ESL, Lopez De Armentia M, Power J (2003). The amygdaloid complex: anatomy and physiology. Physiological Reviews, 83(3), 803–834.",
+      "url": "https://doi.org/10.1152/physrev.00002.2003"
+    },
+    {
+      "id": "ledoux-2000",
+      "citation": "LeDoux JE (2000). Emotion circuits in the brain. Annual Review of Neuroscience, 23, 155–184.",
+      "url": "https://doi.org/10.1146/annurev.neuro.23.1.155"
+    },
+    {
+      "id": "phelps-ledoux-2005",
+      "citation": "Phelps EA, LeDoux JE (2005). Contributions of the amygdala to emotion processing: from animal models to human behavior. Neuron, 48(2), 175–187.",
+      "url": "https://doi.org/10.1016/j.neuron.2005.09.025"
+    },
+    {
+      "id": "labar-1995",
+      "citation": "LaBar KS, LeDoux JE, Spencer DD, Phelps EA (1995). Impaired fear conditioning following unilateral temporal lobectomy in humans. Journal of Neuroscience, 15(10), 6846–6855.",
+      "url": "https://doi.org/10.1523/JNEUROSCI.15-10-06846.1995"
+    },
+    {
+      "id": "bechara-1995",
+      "citation": "Bechara A, Tranel D, Damasio H, Adolphs R, Rockland C, Damasio AR (1995). Double dissociation of conditioning and declarative knowledge relative to the amygdala and hippocampus in humans. Science, 269(5227), 1115–1118.",
+      "url": "https://doi.org/10.1126/science.7652558"
+    },
+    {
+      "id": "feinstein-2011",
+      "citation": "Feinstein JS, Adolphs R, Damasio A, Tranel D (2011). The human amygdala and the induction and experience of fear. Current Biology, 21(1), 34–38.",
+      "url": "https://doi.org/10.1016/j.cub.2010.11.042"
+    },
+    {
+      "id": "feinstein-2013",
+      "citation": "Feinstein JS, Buzza C, Hurlemann R, Follmer RL, Dahdaleh NS, Coryell WH, Welsh MJ, Tranel D, Wemmie JA (2013). Fear and panic in humans with bilateral amygdala damage. Nature Neuroscience, 16(3), 270–272.",
+      "url": "https://doi.org/10.1038/nn.3323"
+    },
+    {
+      "id": "mcgaugh-2004",
+      "citation": "McGaugh JL (2004). The amygdala modulates the consolidation of memories of emotionally arousing experiences. Annual Review of Neuroscience, 27, 1–28.",
+      "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144157"
+    },
+    {
+      "id": "phelps-2004",
+      "citation": "Phelps EA (2004). Human emotion and memory: interactions of the amygdala and hippocampal complex. Current Opinion in Neurobiology, 14(2), 198–202.",
+      "url": "https://doi.org/10.1016/j.conb.2004.03.015"
+    },
+    {
+      "id": "sergerie-2008",
+      "citation": "Sergerie K, Chochol C, Armony JL (2008). The role of the amygdala in emotional processing: a quantitative meta-analysis of functional neuroimaging studies. Neuroscience & Biobehavioral Reviews, 32(4), 811–830.",
+      "url": "https://doi.org/10.1016/j.neubiorev.2007.12.002"
+    },
+    {
+      "id": "siebert-2003",
+      "citation": "Siebert M, Markowitsch HJ, Bartel P (2003). Amygdala, affect and cognition: evidence from 10 patients with Urbach-Wiethe disease. Brain, 126(12), 2627–2637.",
+      "url": "https://doi.org/10.1093/brain/awg271"
+    },
+    {
+      "id": "adolphs-2005",
+      "citation": "Adolphs R, Gosselin F, Buchanan TW, Tranel D, Schyns P, Damasio AR (2005). A mechanism for impaired fear recognition after amygdala damage. Nature, 433(7021), 68–72.",
+      "url": "https://doi.org/10.1038/nature03086"
+    },
+    {
+      "id": "paton-2006",
+      "citation": "Paton JJ, Belova MA, Morrison SE, Salzman CD (2006). The primate amygdala represents the positive and negative value of visual stimuli during learning. Nature, 439(7078), 865–870.",
+      "url": "https://doi.org/10.1038/nature04490"
+    },
+    {
+      "id": "baxter-murray-2002",
+      "citation": "Baxter MG, Murray EA (2002). The amygdala and reward. Nature Reviews Neuroscience, 3(7), 563–573.",
+      "url": "https://doi.org/10.1038/nrn875"
+    },
+    {
+      "id": "murray-2007",
+      "citation": "Murray EA (2007). The amygdala, reward and emotion. Trends in Cognitive Sciences, 11(11), 489–497.",
+      "url": "https://doi.org/10.1016/j.tics.2007.08.013"
+    },
+    {
+      "id": "janak-tye-2015",
+      "citation": "Janak PH, Tye KM (2015). From circuits to behaviour in the amygdala. Nature, 517(7534), 284–292.",
+      "url": "https://doi.org/10.1038/nature14188"
+    },
+    {
+      "id": "anderson-phelps-2001",
+      "citation": "Anderson AK, Phelps EA (2001). Lesions of the human amygdala impair enhanced perception of emotionally salient events. Nature, 411(6835), 305–309.",
+      "url": "https://doi.org/10.1038/35077083"
+    },
+    {
+      "id": "pessoa-adolphs-2010",
+      "citation": "Pessoa L, Adolphs R (2010). Emotion processing and the amygdala: from a 'low road' to 'many roads' of evaluating biological significance. Nature Reviews Neuroscience, 11(11), 773–782.",
+      "url": "https://doi.org/10.1038/nrn2920"
+    },
+    {
+      "id": "adolphs-1998",
+      "citation": "Adolphs R, Tranel D, Damasio AR (1998). The human amygdala in social judgment. Nature, 393(6684), 470–474.",
+      "url": "https://doi.org/10.1038/30982"
+    },
+    {
+      "id": "kennedy-2009",
+      "citation": "Kennedy DP, Gläscher J, Tyszka JM, Adolphs R (2009). Personal space regulation by the human amygdala. Nature Neuroscience, 12(10), 1226–1227.",
+      "url": "https://doi.org/10.1038/nn.2381"
+    },
+    {
+      "id": "bickart-2011",
+      "citation": "Bickart KC, Wright CI, Dautoff RJ, Dickerson BC, Barrett LF (2011). Amygdala volume and social network size in humans. Nature Neuroscience, 14(2), 163–164.",
+      "url": "https://doi.org/10.1038/nn.2724"
+    },
+    {
+      "id": "etkin-wager-2007",
+      "citation": "Etkin A, Wager TD (2007). Functional neuroimaging of anxiety: a meta-analysis of emotional processing in PTSD, social anxiety disorder, and specific phobia. American Journal of Psychiatry, 164(10), 1476–1488.",
+      "url": "https://doi.org/10.1176/appi.ajp.2007.07030504"
+    },
+    {
+      "id": "ledoux-pine-2016",
+      "citation": "LeDoux JE, Pine DS (2016). Using neuroscience to help understand fear and anxiety: a two-system framework. American Journal of Psychiatry, 173(11), 1083–1093.",
+      "url": "https://doi.org/10.1176/appi.ajp.2016.16030353"
+    },
+    {
+      "id": "ledoux-2014",
+      "citation": "LeDoux JE (2014). Coming to terms with fear. Proceedings of the National Academy of Sciences, 111(8), 2871–2878.",
+      "url": "https://doi.org/10.1073/pnas.1400335111"
+    },
+    {
+      "id": "lindquist-2012",
+      "citation": "Lindquist KA, Wager TD, Kober H, Bliss-Moreau E, Barrett LF (2012). The brain basis of emotion: a meta-analytic review. Behavioral and Brain Sciences, 35(3), 121–143.",
+      "url": "https://doi.org/10.1017/S0140525X11000446"
+    }
+  ]
+}
