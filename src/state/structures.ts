@@ -16,22 +16,6 @@ export const STRUCTURE_IDS = [
 
 export type StructureId = (typeof STRUCTURE_IDS)[number];
 
-/**
- * English display names (spec §7.1), used for hover labels. The content files of Phase 3
- * will also carry names; when they exist, these should come from there instead.
- */
-export const STRUCTURE_NAMES: Record<StructureId, string> = {
-  'frontal-lobe': 'Frontal lobe',
-  'parietal-lobe': 'Parietal lobe',
-  'temporal-lobe': 'Temporal lobe',
-  'occipital-lobe': 'Occipital lobe',
-  cerebellum: 'Cerebellum',
-  brainstem: 'Brainstem',
-  thalamus: 'Thalamus',
-  hippocampus: 'Hippocampus',
-  amygdala: 'Amygdala',
-};
-
 export function isStructureId(value: unknown): value is StructureId {
   return typeof value === 'string' && (STRUCTURE_IDS as readonly string[]).includes(value);
 }

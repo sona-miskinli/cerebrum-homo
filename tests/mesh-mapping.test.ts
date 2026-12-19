@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import mapping from '../models/mapping.json';
 import meshList from '../models/mesh-list.md?raw';
 import { findStructure } from '../src/scene/meshMapping.ts';
-import { STRUCTURE_IDS, STRUCTURE_NAMES } from '../src/state/structures.ts';
+import { STRUCTURE_IDS } from '../src/state/structures.ts';
 
 const mapped = mapping as Record<string, string[]>;
 const allMeshes = [...meshList.matchAll(/^\| \d+ \| `([^`]+)`/gm)].map((m) => m[1]);
@@ -37,11 +37,5 @@ describe('findStructure (which structure a hovered mesh belongs to)', () => {
 
   it('finds nothing for no object', () => {
     expect(findStructure(null)).toBeNull();
-  });
-});
-
-describe('structure names for hover labels', () => {
-  it('has a name for every structure', () => {
-    for (const id of STRUCTURE_IDS) expect(STRUCTURE_NAMES[id]).toMatch(/^[A-Z][a-z]+( [a-z]+)?$/);
   });
 });

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
+import { structureName } from '../content/content.ts';
 import { useAppStore } from '../state/store.ts';
-import { STRUCTURE_NAMES } from '../state/structures.ts';
 
 /** Gap between the mouse pointer and the label, in pixels. */
 const OFFSET = 14;
@@ -35,7 +35,7 @@ export function HoverLabel({ container }: { container: RefObject<HTMLElement | n
   return (
     // Only for mouse users; the structure list (T4.3) is the way in for screen readers.
     <div ref={label} className="hover-label" hidden={!hoveredId} aria-hidden="true">
-      {hoveredId && STRUCTURE_NAMES[hoveredId]}
+      {hoveredId && structureName(hoveredId)}
     </div>
   );
 }
