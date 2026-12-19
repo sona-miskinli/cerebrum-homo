@@ -1,0 +1,139 @@
+{
+  "id": "parietal-lobe",
+  "name": "Parietal lobe",
+  "latinName": "Lobus parietalis",
+  "altNames": [],
+  "group": "Lobes",
+  "summary": "The parietal lobe lies behind the frontal lobe, separated from it by the **central sulcus**, and above the temporal lobe; at the back it borders the occipital lobe. Its front ridge, the postcentral gyrus, holds the **primary somatosensory cortex**, which receives signals for touch, temperature, pain and the position of the body. Behind it, the upper and lower parts of the lobe (the superior and inferior parietal lobules) and the **precuneus** on its inner surface combine information from several senses, which helps us know where things are around us and where our own body is. It does this in networks: with the frontal lobe for attention and movement, with the occipital lobe for vision, and with the thalamus, which relays signals from the body.",
+  "involvedIn": [
+    {
+      "function": "Feeling the body: touch, pressure, vibration, temperature, pain and the position of the limbs. Signals from the body reach the primary somatosensory cortex in the postcentral gyrus through the thalamus. Like the motor cortex just in front of it, it holds a map of the body, with neighboring strips handling neighboring body parts.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "penfield-1937"]
+    },
+    {
+      "function": "Using what we see and feel to guide movements, such as reaching for a cup and shaping the hand to grasp it. Areas behind the somatosensory cortex combine vision, touch and body position and work closely with the motor areas of the frontal lobe. After damage here, people can see an object clearly but still reach for it inaccurately (**optic ataxia**).",
+      "evidence": "established",
+      "sourceIds": ["culham-2006", "goodale-1992"]
+    },
+    {
+      "function": "The \"two visual streams\" idea: seeing splits into a route through the parietal lobe that guides actions (\"vision for action\") and a route through the temporal lobe that recognizes objects. That there are two such routes is widely accepted, but how independent they are, and whether the parietal route serves only action, is argued about. One proposal splits the parietal route itself into three: for reaching and grasping, for keeping places in mind, and for finding one's way.",
+      "evidence": "debated",
+      "sourceIds": ["goodale-1992", "schenk-2010", "kravitz-2011"]
+    },
+    {
+      "function": "Directing attention: choosing what to focus on and moving attention around the space around us. A network of areas along the top of the parietal lobe and in the frontal lobe steers attention on purpose; a second network, stronger on the right side, pulls attention toward unexpected events.",
+      "evidence": "established",
+      "sourceIds": ["corbetta-2002"]
+    },
+    {
+      "function": "Spatial neglect: after damage to the right half of the brain, many people fail to notice or respond to things on their left side, often without being aware of the problem. The damage usually involves the lower parietal lobe and neighboring temporal and frontal areas. Neglect is much more common after right-sided than after left-sided damage.",
+      "evidence": "established",
+      "sourceIds": ["corbetta-2011"]
+    },
+    {
+      "function": "Working with numbers and quantities. Part of a groove in the parietal lobe, the **intraparietal sulcus**, becomes active whenever people compare, estimate or calculate with numbers, whether written as digits or as words, and damage in this region can disturb calculation.",
+      "evidence": "established",
+      "sourceIds": ["dehaene-2003"]
+    },
+    {
+      "function": "Language, reading and meaning. The supramarginal and angular gyri in the lower parietal lobe, especially on the left, are part of the language network. The angular gyrus also becomes active in remembering, attention, number facts and understanding other people, and it is debated whether it does one general job or several different jobs in separate subregions.",
+      "evidence": "debated",
+      "sourceIds": ["seghier-2013"]
+    },
+    {
+      "function": "Remembering one's own past, imagining scenes and thinking about oneself. The **precuneus**, on the inner surface of the parietal lobe, is one of the main hubs of the **default mode network**, a set of areas that is most active when people are not focused on the outside world. That this network exists is well established; what it does, and what the precuneus adds, is still debated.",
+      "evidence": "debated",
+      "sourceIds": ["cavanna-2006", "buckner-2008"]
+    },
+    {
+      "function": "\"Einstein's genius came from his unusual parietal lobes.\" A 1999 study reported that parts of the lower parietal lobe in Einstein's brain were wider than in a comparison group, and the story is often repeated. But it rests on one brain, examined after his death, and cannot show that these differences caused his abilities; a later review found that the studies of his brain do not support the claim.",
+      "evidence": "weak",
+      "sourceIds": ["witelson-1999", "hines-2014"]
+    }
+  ],
+  "relatedStructures": ["frontal-lobe", "occipital-lobe", "temporal-lobe", "thalamus"],
+  "unknowns": "Studies in monkeys have mapped many small parietal areas with separate jobs, and human brain scans suggest similar subregions, but the human parietal lobe becomes active in so many different tasks that matching the two and drawing clear borders is still hard. It is unclear whether any part of it works only on numbers, or whether number tasks borrow areas that also handle space and attention. Researchers also disagree about spatial neglect: some studies point to the parietal lobe as the key damaged area, others to the neighboring superior temporal gyrus, and some argue that neglect comes from a disturbed network rather than from damage to one spot. The angular gyrus and precuneus take part in so many tasks that their basic job remains an open question.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.2: Central Processing. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "penfield-1937",
+      "citation": "Penfield W, Boldrey E (1937). Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain, 60(4), 389–443.",
+      "url": "https://doi.org/10.1093/brain/60.4.389"
+    },
+    {
+      "id": "culham-2006",
+      "citation": "Culham JC, Valyear KF (2006). Human parietal cortex in action. Current Opinion in Neurobiology, 16(2), 205–212.",
+      "url": "https://doi.org/10.1016/j.conb.2006.03.005"
+    },
+    {
+      "id": "goodale-1992",
+      "citation": "Goodale MA, Milner AD (1992). Separate visual pathways for perception and action. Trends in Neurosciences, 15(1), 20–25.",
+      "url": "https://doi.org/10.1016/0166-2236(92)90344-8"
+    },
+    {
+      "id": "schenk-2010",
+      "citation": "Schenk T, McIntosh RD (2010). Do we have independent visual streams for perception and action? Cognitive Neuroscience, 1(1), 52–62.",
+      "url": "https://doi.org/10.1080/17588920903388950"
+    },
+    {
+      "id": "kravitz-2011",
+      "citation": "Kravitz DJ, Saleem KS, Baker CI, Mishkin M (2011). A new neural framework for visuospatial processing. Nature Reviews Neuroscience, 12(4), 217–230.",
+      "url": "https://doi.org/10.1038/nrn3008"
+    },
+    {
+      "id": "corbetta-2002",
+      "citation": "Corbetta M, Shulman GL (2002). Control of goal-directed and stimulus-driven attention in the brain. Nature Reviews Neuroscience, 3(3), 201–215.",
+      "url": "https://doi.org/10.1038/nrn755"
+    },
+    {
+      "id": "corbetta-2011",
+      "citation": "Corbetta M, Shulman GL (2011). Spatial neglect and attention networks. Annual Review of Neuroscience, 34, 569–599.",
+      "url": "https://doi.org/10.1146/annurev-neuro-061010-113731"
+    },
+    {
+      "id": "dehaene-2003",
+      "citation": "Dehaene S, Piazza M, Pinel P, Cohen L (2003). Three parietal circuits for number processing. Cognitive Neuropsychology, 20(3–6), 487–506.",
+      "url": "https://doi.org/10.1080/02643290244000239"
+    },
+    {
+      "id": "seghier-2013",
+      "citation": "Seghier ML (2013). The angular gyrus: multiple functions and multiple subdivisions. The Neuroscientist, 19(1), 43–61.",
+      "url": "https://doi.org/10.1177/1073858412440596"
+    },
+    {
+      "id": "cavanna-2006",
+      "citation": "Cavanna AE, Trimble MR (2006). The precuneus: a review of its functional anatomy and behavioural correlates. Brain, 129(3), 564–583.",
+      "url": "https://doi.org/10.1093/brain/awl004"
+    },
+    {
+      "id": "buckner-2008",
+      "citation": "Buckner RL, Andrews-Hanna JR, Schacter DL (2008). The brain's default network: anatomy, function, and relevance to disease. Annals of the New York Academy of Sciences, 1124, 1–38.",
+      "url": "https://doi.org/10.1196/annals.1440.011"
+    },
+    {
+      "id": "witelson-1999",
+      "citation": "Witelson SF, Kigar DL, Harvey T (1999). The exceptional brain of Albert Einstein. The Lancet, 353(9170), 2149–2153.",
+      "url": "https://doi.org/10.1016/S0140-6736(98)10327-6"
+    },
+    {
+      "id": "hines-2014",
+      "citation": "Hines T (2014). Neuromythology of Einstein's brain. Brain and Cognition, 88, 21–25.",
+      "url": "https://doi.org/10.1016/j.bandc.2014.04.004"
+    },
+    {
+      "id": "culham-2001",
+      "citation": "Culham JC, Kanwisher NG (2001). Neuroimaging of cognitive functions in human parietal cortex. Current Opinion in Neurobiology, 11(2), 157–163.",
+      "url": "https://doi.org/10.1016/S0959-4388(00)00191-4"
+    },
+    {
+      "id": "karnath-2001",
+      "citation": "Karnath HO, Ferber S, Himmelbach M (2001). Spatial awareness is a function of the temporal not the posterior parietal lobe. Nature, 411(6840), 950–953.",
+      "url": "https://doi.org/10.1038/35082075"
+    }
+  ]
+}
