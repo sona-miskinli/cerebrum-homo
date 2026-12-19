@@ -1,6 +1,7 @@
 import { BrainViewer } from './scene/BrainViewer.tsx';
+import { InfoPanel } from './ui/InfoPanel.tsx';
 
-/** Page layout (plan §5.3). For now a header and the 3D view; the side panels come in later tasks. */
+/** Page layout (plan §5.3): a header, the 3D view and the info panel on the right. */
 export default function App() {
   return (
     <div className="app">
@@ -9,6 +10,7 @@ export default function App() {
       </header>
       <main className="app-main">
         <BrainViewer />
+        <InfoPanel />
       </main>
     </div>
   );

@@ -103,9 +103,10 @@
 
 ## Phase 4: Interface
 
-- [ ] **T4.1 Info panel**
+- [x] **T4.1 Info panel**
   Shows all fields from spec §6.3 for the selected structure; overview when nothing is selected.
   *Done when:* every structure's panel shows name, Latin name, summary, functions with evidence labels, related structures, unknowns and sources.
+  > *Note:* `src/ui/InfoPanel.tsx` is a scrolling column right of the 3D view. It shows the selected structure (name, Latin name, other names, summary, "Involved in", "Works closely with", "What we don't know", numbered sources) or, with nothing selected, the overview, whose claims appear under "Facts and myths". Each claim has its `<EvidenceLabel>` and numbered links ("Sources 2, 3") that jump to the source list; source links open in a new tab. A "← The whole brain" button goes back to the overview (the camera stays where it is), and the panel scrolls to the top on every new selection. `src/content/content.ts` parses all content files once with the Zod schemas (`STRUCTURES`, `OVERVIEW`, `structureName`); `STRUCTURE_NAMES` is gone, so hover labels now take names from the content files too. `src/ui/Markdown.tsx` renders the `**bold**` and `*italic*` used in content texts, as React elements, never raw HTML. `tests/info-panel.test.tsx` checks every field of all 9 structures and the overview. Checked in Chrome. **For T4.2:** the related structures are plain pills in `StructureInfo`; turn them into buttons that call `select(id)`. **For T5.1:** the Latin name has `lang="la"`; Escape to go back is not wired yet.
 
 - [ ] **T4.2 Related structures**
   Related structures in the info panel are clickable and select that structure.
