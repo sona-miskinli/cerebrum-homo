@@ -1,0 +1,186 @@
+{
+  "id": "temporal-lobe",
+  "name": "Temporal lobe",
+  "latinName": "Lobus temporalis",
+  "altNames": [],
+  "group": "Lobes",
+  "summary": "The temporal lobe lies on the side of the brain, roughly behind the temples and above the ears, separated from the frontal and parietal lobes above it by a deep groove, the **lateral sulcus**; at the back it merges into the occipital lobe. Its outer surface has three long ridges (the superior, middle and inferior temporal gyri), and on its upper surface, hidden inside the lateral sulcus, lies **Heschl's gyrus**, home of the primary auditory cortex. The temporal lobe is involved in hearing, understanding speech, recognizing objects and faces, and knowing what things mean, working in networks with the other lobes. Tucked into its inner side are the **hippocampus** and the **amygdala**, which have their own pages here.",
+  "involvedIn": [
+    {
+      "function": "Hearing. Sound signals travel from the ears through the brainstem and a relay station in the thalamus (the medial geniculate nucleus) to the **primary auditory cortex** on Heschl's gyrus. Like a piano keyboard, it holds a map of pitch: neighboring strips respond best to neighboring sound frequencies.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "da-costa-2011"]
+    },
+    {
+      "function": "Understanding speech and recognizing voices. Areas along the superior temporal gyrus and the groove below it (the superior temporal sulcus) turn speech sounds into recognizable words, and some of them respond more to human voices than to other sounds. Unlike many language abilities, recognizing speech sounds seems to rely on the temporal lobes of both sides, not mainly the left.",
+      "evidence": "established",
+      "sourceIds": ["hickok-2007", "belin-2000"]
+    },
+    {
+      "function": "\"Wernicke's area\" is the language comprehension center. Textbooks traditionally name an area at the back of the left superior temporal gyrus as the place where language is understood. Modern studies agree that this region is part of the language network, but its borders are defined differently by different researchers, and one review argues it matters more for producing words (finding their sounds) than for understanding them. Many researchers now prefer to describe language as a network of areas rather than two classic centers.",
+      "evidence": "debated",
+      "sourceIds": ["binder-2015", "tremblay-2016"]
+    },
+    {
+      "function": "Recognizing what we see. From the visual cortex in the occipital lobe, a route of visual processing runs forward along the underside of the temporal lobe (the **ventral stream**, or \"vision for perception\"). Areas along it respond to more and more complex shapes, which lets us recognize objects whatever their size, position or angle.",
+      "evidence": "established",
+      "sourceIds": ["openstax-ap-2022", "goodale-1992", "kravitz-2013"]
+    },
+    {
+      "function": "Recognizing faces. A region on the **fusiform gyrus**, on the underside of the brain where the temporal and occipital lobes meet, responds much more strongly to faces than to other objects (the \"fusiform face area\"). Damage in and around the fusiform gyri, especially on the right, can cause **prosopagnosia**: difficulty recognizing familiar people by their faces, while other kinds of vision still work.",
+      "evidence": "established",
+      "sourceIds": ["kanwisher-1997", "barton-2008"]
+    },
+    {
+      "function": "Whether the fusiform face area is built only for faces. One view holds that it is a specialized face module; another, that it handles any objects we have become experts at telling apart, since car and bird experts showed responses there to cars and birds. Both sides have found supporting results, and the question is still argued about.",
+      "evidence": "debated",
+      "sourceIds": ["kanwisher-2010", "gauthier-2000"]
+    },
+    {
+      "function": "Knowing what words, objects and people mean. In **semantic dementia**, a disease in which the front of the temporal lobes slowly shrinks, people gradually lose the meaning of words and objects (what a camel is, what a key is for), across all senses, while other abilities such as day-to-day memory are relatively spared. This shows that the front parts of the temporal lobes are involved in storing general knowledge about the world.",
+      "evidence": "established",
+      "sourceIds": ["patterson-2007", "lambon-ralph-2017"]
+    },
+    {
+      "function": "Forming new memories of facts and events. This depends on the inner (medial) part of the temporal lobe: the hippocampus and the cortex around it. After surgery removed these parts on both sides, the patient H.M. could no longer form lasting new memories of facts and events, while his intelligence, language and older memories stayed largely intact. This is described in more detail on the hippocampus page.",
+      "evidence": "established",
+      "sourceIds": ["scoville-1957", "squire-1991"]
+    },
+    {
+      "function": "Out-of-body experiences: feeling that one's self has left the body and sees it from outside. Electrical stimulation near the border of the temporal and parietal lobes (the **temporo-parietal junction**) repeatedly triggered this feeling in one patient being examined before epilepsy surgery, and a review links such experiences to this region. But the evidence comes from few people, mostly patients, so how this region takes part is unclear.",
+      "evidence": "weak",
+      "sourceIds": ["blanke-2002", "blanke-2005"]
+    },
+    {
+      "function": "The \"God helmet\": weak magnetic fields aimed at the temporal lobes make people feel a presence or have a religious experience. The idea grew partly from reports that a small share of people with temporal lobe epilepsy have religious experiences around their seizures. But a double-blind test with 89 people found no effect of the magnetic fields: whether people reported such experiences was predicted by how suggestible they were, not by whether the fields were switched on.",
+      "evidence": "myth",
+      "sourceIds": ["granqvist-2005", "devinsky-2008"]
+    }
+  ],
+  "relatedStructures": [
+    "hippocampus",
+    "amygdala",
+    "occipital-lobe",
+    "parietal-lobe",
+    "frontal-lobe",
+    "thalamus"
+  ],
+  "unknowns": "Researchers still do not agree on how the human auditory cortex is divided into separate areas, or how these match the areas mapped in monkeys. It is unclear what \"Wernicke's area\" should refer to, or whether the name is still useful. A region on the upper surface of the temporal lobe, the **planum temporale**, is larger on the left than on the right in most brains, which was long taken as a sign of language specialization, but its borders are disputed and its link to language is not settled. Scientists debate whether the front of the temporal lobes works as a single \"hub\" that brings together knowledge from all senses, and how faces, words and other objects share the underside of the temporal lobe. Where the temporal lobe ends is also partly a matter of convention: anatomy books draw its borders with the occipital and parietal lobes and with the limbic structures on its inner side in different places. In the 3D model used here, the gyrus on its inner side (the parahippocampal gyrus) is counted as limbic and is not part of this structure.",
+  "sources": [
+    {
+      "id": "openstax-ap-2022",
+      "citation": "Betts JG, Young KA, Wise JA et al. (2022). Anatomy and Physiology 2e, section 14.2: Central Processing. OpenStax, Houston.",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing"
+    },
+    {
+      "id": "da-costa-2011",
+      "citation": "Da Costa S, van der Zwaag W, Marques JP, Frackowiak RSJ, Clarke S, Saenz M (2011). Human primary auditory cortex follows the shape of Heschl's gyrus. Journal of Neuroscience, 31(40), 14067–14075.",
+      "url": "https://doi.org/10.1523/JNEUROSCI.2000-11.2011"
+    },
+    {
+      "id": "hickok-2007",
+      "citation": "Hickok G, Poeppel D (2007). The cortical organization of speech processing. Nature Reviews Neuroscience, 8(5), 393–402.",
+      "url": "https://doi.org/10.1038/nrn2113"
+    },
+    {
+      "id": "belin-2000",
+      "citation": "Belin P, Zatorre RJ, Lafaille P, Ahad P, Pike B (2000). Voice-selective areas in human auditory cortex. Nature, 403(6767), 309–312.",
+      "url": "https://doi.org/10.1038/35002078"
+    },
+    {
+      "id": "binder-2015",
+      "citation": "Binder JR (2015). The Wernicke area: modern evidence and a reinterpretation. Neurology, 85(24), 2170–2175.",
+      "url": "https://doi.org/10.1212/WNL.0000000000002219"
+    },
+    {
+      "id": "tremblay-2016",
+      "citation": "Tremblay P, Dick AS (2016). Broca and Wernicke are dead, or moving past the classic model of language neurobiology. Brain and Language, 162, 60–71.",
+      "url": "https://doi.org/10.1016/j.bandl.2016.08.004"
+    },
+    {
+      "id": "goodale-1992",
+      "citation": "Goodale MA, Milner AD (1992). Separate visual pathways for perception and action. Trends in Neurosciences, 15(1), 20–25.",
+      "url": "https://doi.org/10.1016/0166-2236(92)90344-8"
+    },
+    {
+      "id": "kravitz-2013",
+      "citation": "Kravitz DJ, Saleem KS, Baker CI, Ungerleider LG, Mishkin M (2013). The ventral visual pathway: an expanded neural framework for the processing of object quality. Trends in Cognitive Sciences, 17(1), 26–49.",
+      "url": "https://doi.org/10.1016/j.tics.2012.10.011"
+    },
+    {
+      "id": "kanwisher-1997",
+      "citation": "Kanwisher N, McDermott J, Chun MM (1997). The fusiform face area: a module in human extrastriate cortex specialized for face perception. Journal of Neuroscience, 17(11), 4302–4311.",
+      "url": "https://doi.org/10.1523/JNEUROSCI.17-11-04302.1997"
+    },
+    {
+      "id": "barton-2008",
+      "citation": "Barton JJS (2008). Structure and function in acquired prosopagnosia: lessons from a series of 10 patients with brain damage. Journal of Neuropsychology, 2(1), 197–225.",
+      "url": "https://doi.org/10.1348/174866407X214172"
+    },
+    {
+      "id": "kanwisher-2010",
+      "citation": "Kanwisher N (2010). Functional specificity in the human brain: a window into the functional architecture of the mind. Proceedings of the National Academy of Sciences, 107(25), 11163–11170.",
+      "url": "https://doi.org/10.1073/pnas.1005062107"
+    },
+    {
+      "id": "gauthier-2000",
+      "citation": "Gauthier I, Skudlarski P, Gore JC, Anderson AW (2000). Expertise for cars and birds recruits brain areas involved in face recognition. Nature Neuroscience, 3(2), 191–197.",
+      "url": "https://doi.org/10.1038/72140"
+    },
+    {
+      "id": "patterson-2007",
+      "citation": "Patterson K, Nestor PJ, Rogers TT (2007). Where do you know what you know? The representation of semantic knowledge in the human brain. Nature Reviews Neuroscience, 8(12), 976–987.",
+      "url": "https://doi.org/10.1038/nrn2277"
+    },
+    {
+      "id": "lambon-ralph-2017",
+      "citation": "Lambon Ralph MA, Jefferies E, Patterson K, Rogers TT (2017). The neural and computational bases of semantic cognition. Nature Reviews Neuroscience, 18(1), 42–55.",
+      "url": "https://doi.org/10.1038/nrn.2016.150"
+    },
+    {
+      "id": "scoville-1957",
+      "citation": "Scoville WB, Milner B (1957). Loss of recent memory after bilateral hippocampal lesions. Journal of Neurology, Neurosurgery & Psychiatry, 20(1), 11–21.",
+      "url": "https://doi.org/10.1136/jnnp.20.1.11"
+    },
+    {
+      "id": "squire-1991",
+      "citation": "Squire LR, Zola-Morgan S (1991). The medial temporal lobe memory system. Science, 253(5026), 1380–1386.",
+      "url": "https://doi.org/10.1126/science.1896849"
+    },
+    {
+      "id": "blanke-2002",
+      "citation": "Blanke O, Ortigue S, Landis T, Seeck M (2002). Stimulating illusory own-body perceptions. Nature, 419(6904), 269–270.",
+      "url": "https://doi.org/10.1038/419269a"
+    },
+    {
+      "id": "blanke-2005",
+      "citation": "Blanke O, Arzy S (2005). The out-of-body experience: disturbed self-processing at the temporo-parietal junction. The Neuroscientist, 11(1), 16–24.",
+      "url": "https://doi.org/10.1177/1073858404270885"
+    },
+    {
+      "id": "granqvist-2005",
+      "citation": "Granqvist P, Fredrikson M, Unge P, Hagenfeldt A, Valind S, Larhammar D, Larsson M (2005). Sensed presence and mystical experiences are predicted by suggestibility, not by the application of transcranial weak complex magnetic fields. Neuroscience Letters, 379(1), 1–6.",
+      "url": "https://doi.org/10.1016/j.neulet.2004.10.057"
+    },
+    {
+      "id": "devinsky-2008",
+      "citation": "Devinsky O, Lai G (2008). Spirituality and religion in epilepsy. Epilepsy & Behavior, 12(4), 636–643.",
+      "url": "https://doi.org/10.1016/j.yebeh.2007.11.011"
+    },
+    {
+      "id": "moerel-2014",
+      "citation": "Moerel M, De Martino F, Formisano E (2014). An anatomical and functional topography of human auditory cortical areas. Frontiers in Neuroscience, 8, 225.",
+      "url": "https://doi.org/10.3389/fnins.2014.00225"
+    },
+    {
+      "id": "geschwind-1968",
+      "citation": "Geschwind N, Levitsky W (1968). Human brain: left-right asymmetries in temporal speech region. Science, 161(3837), 186–187.",
+      "url": "https://doi.org/10.1126/science.161.3837.186"
+    },
+    {
+      "id": "shapleske-1999",
+      "citation": "Shapleske J, Rossell SL, Woodruff PWR, David AS (1999). The planum temporale: a systematic, quantitative review of its structural, functional and clinical significance. Brain Research Reviews, 29(1), 26–49.",
+      "url": "https://doi.org/10.1016/S0165-0173(98)00047-2"
+    }
+  ]
+}
