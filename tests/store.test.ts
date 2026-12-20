@@ -139,6 +139,15 @@ describe('store', () => {
       store.getState().setHidden('cerebellum', true);
       expect(store.getState().hiddenIds).toEqual(['cerebellum']);
     });
+
+    it('clears the hover when the hovered structure is hidden', () => {
+      const { store } = newStore();
+      store.getState().setHovered('cerebellum');
+      store.getState().setHidden('brainstem', true);
+      expect(store.getState().hoveredId).toBe('cerebellum');
+      store.getState().setHidden('cerebellum', true);
+      expect(store.getState().hoveredId).toBeNull();
+    });
   });
 
   it('tracks the hovered structure', () => {
