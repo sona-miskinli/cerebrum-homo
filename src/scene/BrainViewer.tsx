@@ -6,6 +6,7 @@ import { appStore, useAppStore } from '../state/store.ts';
 import { LayerControl } from '../ui/LayerControl.tsx';
 import { BrainModel } from './BrainModel.tsx';
 import { structureFocus } from './focus.ts';
+import { limitFrameTime } from './frameTime.ts';
 import { HoverLabel } from './HoverLabel.tsx';
 
 /**
@@ -19,13 +20,20 @@ const START_TARGET = [0, 0, 0] as const;
  * How gently the camera glides to a selected structure: camera-controls' `smoothTime`, the
  * rough time in seconds to get there (its default, used for zooming, is 0.25).
  */
-const FOCUS_SMOOTH_TIME = 0.5;
+const FOCUS_SMOOTH_TIME = 0.8;
 
 /** camera-controls' default `smoothTime`, for zooming, dragging to a stop and resetting. */
 const NORMAL_SMOOTH_TIME = 0.25;
 
 /** Auto-rotate speed in radians per second: one full turn takes about 40 seconds. */
 const AUTO_ROTATE_SPEED = 0.15;
+
+/** Keeps the first frame after a pause from skipping animations ahead (see `limitFrameTime`). */
+function SteadyFrameTime() {
+  const clock = useThree((state) => state.clock);
+  useEffect(() => limitFrameTime(clock), [clock]);
+  return null;
+}
 
 /** Turns the camera slowly around the brain, as long as `enabled` is true. */
 function AutoRotate({
@@ -193,6 +201,7 @@ export function BrainViewer() {
         // the pointer barely moved, so ending a drag over empty space doesn't count.
         onPointerMissed={() => appStore.getState().select(null)}
       >
+        <SteadyFrameTime />
         <hemisphereLight args={['#ffffff', '#555566', 1.2]} />
         <directionalLight position={[1, 2, 2]} intensity={1.6} />
         <directionalLight position={[-2, -1, -1]} intensity={0.5} />

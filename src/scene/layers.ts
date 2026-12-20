@@ -29,13 +29,22 @@ export const LAYER_STEPS = [
 ] as const;
 
 /**
+ * Below this opacity the outer layer stops hiding its own back surfaces. Above it, during
+ * the first half of a fade, the front of the brain still covers the far side; otherwise the
+ * far side would suddenly show through the moment the fade starts.
+ */
+export const SEE_OWN_BACK_BELOW = 0.5;
+
+/**
  * How the outer layer is drawn at a given opacity. It only catches the mouse while solid:
  * once you can see through it, hover and clicks go to the structures behind it.
+ * `depthWrite` decides whether its front surfaces hide its back surfaces.
  */
 export function layerLook(opacity: number) {
   return {
     visible: opacity > 0,
     transparent: opacity < 1,
+    depthWrite: opacity >= SEE_OWN_BACK_BELOW,
     pickable: opacity >= 1,
   };
 }
@@ -44,7 +53,7 @@ export function layerLook(opacity: number) {
  * How long the outer brain takes to fade when a structure is selected, in seconds. About as
  * long as the camera's glide to the structure, so both move together.
  */
-export const FADE_SECONDS = 1.2;
+export const FADE_SECONDS = 1.0;
 
 /**
  * The outer brain's opacity `elapsed` seconds into a fade from `from` to `to`. It starts
@@ -79,8 +88,8 @@ export function findOuterLayer(scene: Object3D): OuterLayer {
 }
 
 /**
- * Fades or hides the outer layer. Transparent materials don't write depth, so the faded
- * meshes never hide each other or the structures behind them; they only tint them.
+ * Fades or hides the outer layer. Once mostly faded, the materials stop writing depth, so the
+ * faded meshes never hide each other or the structures behind them; they only tint them.
  * Hidden or see-through meshes are also left out of picking: three.js picking ignores
  * `visible`, so without this a hidden cortex would still catch hover and clicks.
  */
@@ -89,7 +98,7 @@ export function applyLayer({ meshes, materials }: OuterLayer, opacity: number) {
   for (const material of materials) {
     if (material.transparent !== look.transparent) material.needsUpdate = true;
     material.transparent = look.transparent;
-    material.depthWrite = !look.transparent;
+    material.depthWrite = look.depthWrite;
     material.opacity = opacity;
     material.visible = look.visible;
   }

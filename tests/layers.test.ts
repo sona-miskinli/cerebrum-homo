@@ -61,9 +61,29 @@ describe('the outer layer (spec §6.4)', () => {
   });
 
   it('only catches the mouse while solid', () => {
-    expect(layerLook(1)).toEqual({ visible: true, transparent: false, pickable: true });
-    expect(layerLook(0.15)).toEqual({ visible: true, transparent: true, pickable: false });
-    expect(layerLook(0)).toEqual({ visible: false, transparent: true, pickable: false });
+    expect(layerLook(1)).toEqual({
+      visible: true,
+      transparent: false,
+      depthWrite: true,
+      pickable: true,
+    });
+    expect(layerLook(0.15)).toEqual({
+      visible: true,
+      transparent: true,
+      depthWrite: false,
+      pickable: false,
+    });
+    expect(layerLook(0)).toEqual({
+      visible: false,
+      transparent: true,
+      depthWrite: false,
+      pickable: false,
+    });
+  });
+
+  it('keeps hiding its own back surfaces during the first half of a fade', () => {
+    expect(layerLook(0.9)).toMatchObject({ transparent: true, depthWrite: true, pickable: false });
+    expect(layerLook(0.4)).toMatchObject({ depthWrite: false });
   });
 });
 
