@@ -57,6 +57,22 @@ function allowedMistakes(needle: string): number {
   return needle.length < 8 ? 1 : 2;
 }
 
+/**
+ * A normalized text spelled "by sound", so spellings that sound alike become equal:
+ * "th" → t, "ph" → f, h → g (Latin h is often written g when taken from Russian and some
+ * other languages: "gippokamp"), k → c, y → i, and double letters become single.
+ * "gipokampus" and "hippocampus" both become "gipocampus".
+ */
+export function soundAlike(text: string): string {
+  return text
+    .replace(/th/g, 't')
+    .replace(/ph/g, 'f')
+    .replace(/h/g, 'g')
+    .replace(/k/g, 'c')
+    .replace(/y/g, 'i')
+    .replace(/(.)\1+/g, '$1');
+}
+
 /** The structures a search found, in the list's order. */
 export interface SearchResult {
   ids: StructureId[];
@@ -67,21 +83,38 @@ export interface SearchResult {
 /**
  * Structures whose English name, Latin name or other names contain the search text (spec §6.5),
  * in the list's order. Case, accents and extra spaces don't matter; an empty search finds all.
- * When nothing contains it exactly, the search allows for a few spelling mistakes ("amigdala",
- * "talamus") and returns the structures that need the fewest corrections.
+ * When nothing contains it exactly, the search looks for close matches: it allows for a few
+ * typing mistakes ("amigdala", "talamus") and for spellings that sound alike ("gipokampus"),
+ * and returns the structures that need the fewest corrections.
  */
 export function searchStructures(query: string): SearchResult {
   const needle = normalize(query);
   if (needle === '') return { ids: [...STRUCTURE_IDS], close: false };
 
-  const distances = STRUCTURE_IDS.map((id) => {
+  const names = (id: StructureId) => {
     const { name, latinName, altNames = [] } = STRUCTURES[id];
-    const names = [name, latinName, ...altNames].map(normalize);
-    return { id, distance: Math.min(...names.map((text) => typoDistance(needle, text))) };
+    return [name, latinName, ...altNames].map(normalize);
+  };
+  const exact = STRUCTURE_IDS.filter((id) => names(id).some((text) => text.includes(needle)));
+  // Under 4 letters, a guess would be too wild.
+  if (exact.length > 0 || needle.length < 4) return { ids: exact, close: false };
+
+  // Mistakes needed to turn the search into the best-matching name, written normally or by
+  // sound. A sound-alike match may need at most one more correction: with more, "cerebrum"
+  // (a different part of the brain) would pass for "cerebellum".
+  const soundNeedle = soundAlike(needle);
+  const byMistakes = (text: string) => typoDistance(needle, text);
+  const bySound = (text: string) => {
+    const distance = typoDistance(soundNeedle, soundAlike(text));
+    return distance <= 1 ? distance : Infinity;
+  };
+  const distances = STRUCTURE_IDS.map((id) => {
+    const each = names(id).map((text) => Math.min(byMistakes(text), bySound(text)));
+    return { id, distance: Math.min(...each) };
   });
   const best = Math.min(...distances.map((d) => d.distance));
   if (best > allowedMistakes(needle)) return { ids: [], close: false };
-  return { ids: distances.filter((d) => d.distance === best).map((d) => d.id), close: best > 0 };
+  return { ids: distances.filter((d) => d.distance === best).map((d) => d.id), close: true };
 }
 
 /** One group of the structure list, e.g. "Lobes" with the four lobes. */

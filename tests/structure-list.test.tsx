@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   groupStructures,
   searchStructures,
+  soundAlike,
   STRUCTURES,
   typoDistance,
 } from '../src/content/content.ts';
@@ -172,6 +173,12 @@ describe('searchStructures (T4.4)', () => {
       ['parietel', 'parietal-lobe'],
       ['temporl', 'temporal-lobe'],
       ['frontl', 'frontal-lobe'],
+      // Spelled by sound: 3 typing mistakes, but sound-alike letters count as equal.
+      ['gipokampus', 'hippocampus'],
+      ['gippokamp', 'hippocampus'],
+      ['hipokamp', 'hippocampus'],
+      ['okcipital', 'occipital-lobe'],
+      ['amigdal', 'amygdala'],
     ];
     for (const [query, id] of misspellings) {
       expect(searchStructures(query), query).toEqual({
@@ -187,6 +194,22 @@ describe('searchStructures (T4.4)', () => {
     expect(found('amy')).toEqual(['amygdala']);
     expect(found('ami')).toEqual([]);
     expect(found('cort')).toEqual([]); // not "corp" in "Corpus amygdaloideum"
+    expect(found('kor')).toEqual([]);
+  });
+
+  it('does not offer a different structure whose name only looks alike', () => {
+    expect(found('cerebrum')).toEqual([]); // the big brain, not the cerebellum
+    expect(found('hypothalamus')).toEqual([]); // a different structure from the thalamus
+    expect(found('gipotalamus')).toEqual([]);
+  });
+});
+
+describe('soundAlike', () => {
+  it('writes sound-alike spellings the same way', () => {
+    expect(soundAlike('gipokampus')).toBe('gipocampus');
+    expect(soundAlike('hippocampus')).toBe('gipocampus');
+    expect(soundAlike('thalamus')).toBe(soundAlike('talamus'));
+    expect(soundAlike('amygdala')).toBe(soundAlike('amigdala'));
   });
 });
 
