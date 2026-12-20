@@ -56,6 +56,30 @@ body {
   font-size: 1.1rem;
 }
 
+/* Search box (spec §6.5): filters the list below as you type. */
+.structure-search {
+  box-sizing: border-box;
+  width: calc(100% - 1rem);
+  margin: 0.75rem 0.5rem 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+}
+
+.structure-search:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 1px;
+}
+
+.structure-search-note {
+  margin: 1rem 0.5rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, CanvasText 70%, transparent);
+}
+
 .structure-list h3 {
   margin: 1.25rem 0.5rem 0.35rem;
   font-size: 0.8rem;
