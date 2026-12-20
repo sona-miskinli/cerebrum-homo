@@ -108,7 +108,11 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
         setHidden: (id, hidden) =>
           set((state) => {
             const others = state.hiddenIds.filter((hiddenId) => hiddenId !== id);
-            return { hiddenIds: hidden ? [...others, id] : others };
+            return {
+              hiddenIds: hidden ? [...others, id] : others,
+              // A hidden structure can't be under the mouse, so its hover label goes too.
+              ...(hidden && state.hoveredId === id && { hoveredId: null }),
+            };
           }),
 
         setCortexOpacity: (opacity) =>

@@ -21,3 +21,25 @@ export const OVERVIEW: Overview = overviewSchema.parse(overviewFile);
 export function structureName(id: StructureId): string {
   return STRUCTURES[id].name;
 }
+
+/** One group of the structure list, e.g. "Lobes" with the four lobes. */
+export interface StructureGroup {
+  name: string;
+  ids: StructureId[];
+}
+
+/**
+ * Structures grouped by the `group` field of their content files, for the structure list
+ * (spec §6.5). Groups and the structures in them keep the order of spec §7.1: Lobes,
+ * Hindbrain, Deep structures. Pass `ids` to group only some of them (e.g. search results).
+ */
+export function groupStructures(ids: readonly StructureId[] = STRUCTURE_IDS): StructureGroup[] {
+  const groups: StructureGroup[] = [];
+  for (const id of ids) {
+    const name = STRUCTURES[id].group;
+    const group = groups.find((g) => g.name === name);
+    if (group) group.ids.push(id);
+    else groups.push({ name, ids: [id] });
+  }
+  return groups;
+}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
+import { applyHidden } from './hiding.ts';
 import { highlight } from './highlight.ts';
 import { applyLayer, fadeOpacity, findOuterLayer } from './layers.ts';
 import { findStructure } from './meshMapping.ts';
@@ -87,6 +88,7 @@ export function BrainModel() {
   const hoveredId = useAppStore((s) => s.hoveredId);
   const selectedId = useAppStore((s) => s.selectedId);
   const cortexOpacity = useAppStore((s) => s.cortexOpacity);
+  const hiddenIds = useAppStore((s) => s.hiddenIds);
 
   // The canvas only draws when asked (frameloop="demand" in BrainViewer), so every change
   // to the materials asks for a new frame with invalidate().
@@ -95,6 +97,12 @@ export function BrainModel() {
     highlight(materials, hoveredId, selectedId);
     invalidate();
   }, [materials, hoveredId, selectedId, invalidate]);
+
+  // Structures hidden from the structure list are neither drawn nor picked.
+  useEffect(() => {
+    applyHidden(scene, hiddenIds);
+    invalidate();
+  }, [scene, hiddenIds, invalidate]);
 
   // When `cortexOpacity` changes, the outer brain either switches at once (layer control) or
   // fades gradually while the camera glides (selecting a structure; `cortexFade` says which).
