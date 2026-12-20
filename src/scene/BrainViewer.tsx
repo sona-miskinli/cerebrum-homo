@@ -1,11 +1,12 @@
 import { CameraControls, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { MathUtils } from 'three';
+import { MathUtils, type Vector3 } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { LayerControl } from '../ui/LayerControl.tsx';
 import { BrainModel } from './BrainModel.tsx';
 import { structureFocus } from './focus.ts';
+import { limitFrameTime } from './frameTime.ts';
 import { HoverLabel } from './HoverLabel.tsx';
 
 /**
@@ -15,8 +16,24 @@ import { HoverLabel } from './HoverLabel.tsx';
 const START_POSITION = [-0.19, 0.08, 0.24] as const;
 const START_TARGET = [0, 0, 0] as const;
 
+/**
+ * How gently the camera glides to a selected structure: camera-controls' `smoothTime`, the
+ * rough time in seconds to get there (its default, used for zooming, is 0.25).
+ */
+const FOCUS_SMOOTH_TIME = 0.4;
+
+/** camera-controls' default `smoothTime`, for zooming, dragging to a stop and resetting. */
+const NORMAL_SMOOTH_TIME = 0.25;
+
 /** Auto-rotate speed in radians per second: one full turn takes about 40 seconds. */
 const AUTO_ROTATE_SPEED = 0.15;
+
+/** Keeps the first frame after a pause from skipping animations ahead (see `limitFrameTime`). */
+function SteadyFrameTime() {
+  const clock = useThree((state) => state.clock);
+  useEffect(() => limitFrameTime(clock), [clock]);
+  return null;
+}
 
 /** Turns the camera slowly around the brain, as long as `enabled` is true. */
 function AutoRotate({
@@ -26,8 +43,15 @@ function AutoRotate({
   controls: RefObject<CameraControls | null>;
   enabled: boolean;
 }) {
+  // The canvas only draws when asked (frameloop="demand"), so keep asking while rotating.
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    if (enabled) invalidate();
+  }, [enabled, invalidate]);
   useFrame((_, delta) => {
-    if (enabled) controls.current?.rotate(AUTO_ROTATE_SPEED * delta, 0, false);
+    if (!enabled) return;
+    controls.current?.rotate(AUTO_ROTATE_SPEED * delta, 0, false);
+    invalidate();
   });
   return null;
 }
@@ -87,10 +111,22 @@ function FocusOnSelect({
       cameraControls.maxDistance,
     );
     const position = focus.direction.multiplyScalar(distance).add(focus.target);
-    void cameraControls.setLookAt(...position.toArray(), ...focus.target.toArray(), true);
+    glideTo(cameraControls, position, focus.target);
   }, [selectedId, controls, scene, camera, onFocus]);
 
   return null;
+}
+
+/**
+ * Moves the camera to `position`, looking at `target`, in a slow, gentle glide that takes
+ * roughly as long as the outer brain's fade (FADE_SECONDS), so both happen together.
+ * Afterwards zooming and resetting get their normal speed back.
+ */
+function glideTo(cameraControls: CameraControls, position: Vector3, target: Vector3) {
+  cameraControls.smoothTime = FOCUS_SMOOTH_TIME;
+  void cameraControls
+    .setLookAt(...position.toArray(), ...target.toArray(), true)
+    .then(() => (cameraControls.smoothTime = NORMAL_SMOOTH_TIME));
 }
 
 /** "Loading the brain… 42 %" while the model downloads. Disappears when loading is done. */
@@ -153,6 +189,10 @@ export function BrainViewer() {
   return (
     <div className="viewer" ref={viewer} data-hovering={hovering || undefined}>
       <Canvas
+        // Draw a new frame only when something changes (camera move, hover, fade), not 60
+        // times a second while the brain sits still. Constant redrawing kept the graphics
+        // chip busy and made scrolling the info panel stutter.
+        frameloop="demand"
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
         onPointerEnter={() => (pointerInside.current = true)}
@@ -161,6 +201,7 @@ export function BrainViewer() {
         // the pointer barely moved, so ending a drag over empty space doesn't count.
         onPointerMissed={() => appStore.getState().select(null)}
       >
+        <SteadyFrameTime />
         <hemisphereLight args={['#ffffff', '#555566', 1.2]} />
         <directionalLight position={[1, 2, 2]} intensity={1.6} />
         <directionalLight position={[-2, -1, -1]} intensity={0.5} />

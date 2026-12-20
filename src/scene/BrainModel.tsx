@@ -1,11 +1,11 @@
 import { Center, useGLTF } from '@react-three/drei';
-import type { ThreeEvent } from '@react-three/fiber';
-import { useEffect, useMemo } from 'react';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
 import { highlight } from './highlight.ts';
-import { applyLayer, findOuterLayer } from './layers.ts';
+import { applyLayer, fadeOpacity, findOuterLayer } from './layers.ts';
 import { findStructure } from './meshMapping.ts';
 
 /** Where the optimized model is served from. BASE_URL is "/" locally and "/cerebrum-homo/" on GitHub Pages. */
@@ -88,10 +88,38 @@ export function BrainModel() {
   const selectedId = useAppStore((s) => s.selectedId);
   const cortexOpacity = useAppStore((s) => s.cortexOpacity);
 
-  useEffect(() => highlight(materials, hoveredId, selectedId), [materials, hoveredId, selectedId]);
+  // The canvas only draws when asked (frameloop="demand" in BrainViewer), so every change
+  // to the materials asks for a new frame with invalidate().
+  const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {
-    if (outerLayer) applyLayer(outerLayer, cortexOpacity);
-  }, [outerLayer, cortexOpacity]);
+    highlight(materials, hoveredId, selectedId);
+    invalidate();
+  }, [materials, hoveredId, selectedId, invalidate]);
+
+  // When `cortexOpacity` changes, the outer brain either switches at once (layer control) or
+  // fades gradually while the camera glides (selecting a structure; `cortexFade` says which).
+  // A fade runs frame by frame, asking for the next frame until it is done.
+  const fade = useRef({ shown: NaN, from: NaN, to: NaN, elapsed: 0 });
+  useEffect(() => invalidate(), [cortexOpacity, invalidate]);
+  useFrame((_, delta) => {
+    if (!outerLayer) return;
+    const current = fade.current;
+    if (current.to !== cortexOpacity) {
+      // A new target. The first one (on load) and layer-control changes are shown at once.
+      const smooth = appStore.getState().cortexFade && !Number.isNaN(current.shown);
+      fade.current = smooth
+        ? { shown: current.shown, from: current.shown, to: cortexOpacity, elapsed: 0 }
+        : { shown: cortexOpacity, from: cortexOpacity, to: cortexOpacity, elapsed: 0 };
+      if (!smooth) applyLayer(outerLayer, cortexOpacity);
+    }
+    const next = fade.current;
+    if (next.shown === next.to) return;
+    // A long pause between frames (e.g. a background tab) shouldn't skip the fade.
+    next.elapsed += Math.min(delta, 0.1);
+    next.shown = fadeOpacity(next.from, next.to, next.elapsed);
+    applyLayer(outerLayer, next.shown);
+    invalidate();
+  });
 
   // The model sits where the brain is in the Visible Human body (about 0.82 m above the
   // origin). <Center> moves it so the middle of the brain is at the origin, where the camera looks.

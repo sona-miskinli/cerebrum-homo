@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { OVERVIEW, STRUCTURES, structureName } from '../content/content.ts';
 import type { Evidence, Overview, Source, Structure } from '../content/schema.ts';
 import { appStore, useAppStore } from '../state/store.ts';
-import { isStructureId } from '../state/structures.ts';
+import { isStructureId, type StructureId } from '../state/structures.ts';
 import { EvidenceLabel } from './EvidenceLabel.tsx';
 import { Markdown } from './Markdown.tsx';
 
@@ -102,8 +102,22 @@ function InfoHeader({
   );
 }
 
-/** Everything spec §6.3 asks for about one structure. */
-export function StructureInfo({ structure }: { structure: Structure }) {
+/** Selects a structure the same way a click in the 3D view does (plan §5.1). */
+function selectStructure(id: StructureId) {
+  appStore.getState().select(id);
+}
+
+/**
+ * Everything spec §6.3 asks for about one structure. Clicking a related structure calls
+ * `onSelect`, which selects it in the app; tests pass their own.
+ */
+export function StructureInfo({
+  structure,
+  onSelect = selectStructure,
+}: {
+  structure: Structure;
+  onSelect?: (id: StructureId) => void;
+}) {
   const related = structure.relatedStructures.filter(isStructureId);
 
   return (
@@ -131,7 +145,11 @@ export function StructureInfo({ structure }: { structure: Structure }) {
           <h3>Works closely with</h3>
           <ul className="related-list">
             {related.map((id) => (
-              <li key={id}>{structureName(id)}</li>
+              <li key={id}>
+                <button type="button" onClick={() => onSelect(id)}>
+                  {structureName(id)}
+                </button>
+              </li>
             ))}
           </ul>
         </section>

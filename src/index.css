@@ -108,10 +108,19 @@ body {
   gap: 0.4rem;
 }
 
-.related-list li {
+.related-list button {
+  font: inherit;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: Canvas;
+  color: CanvasText;
+  cursor: pointer;
+}
+
+.related-list button:hover {
+  border-color: color-mix(in srgb, currentColor 70%, transparent);
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
 }
 
 .source-list {

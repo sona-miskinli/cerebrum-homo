@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import mapping from '../models/mapping.json';
 import {
   applyLayer,
+  FADE_SECONDS,
+  fadeOpacity,
   findOuterLayer,
   isOuterLayer,
   LAYER_STEPS,
@@ -59,9 +61,29 @@ describe('the outer layer (spec §6.4)', () => {
   });
 
   it('only catches the mouse while solid', () => {
-    expect(layerLook(1)).toEqual({ visible: true, transparent: false, pickable: true });
-    expect(layerLook(0.15)).toEqual({ visible: true, transparent: true, pickable: false });
-    expect(layerLook(0)).toEqual({ visible: false, transparent: true, pickable: false });
+    expect(layerLook(1)).toEqual({
+      visible: true,
+      transparent: false,
+      depthWrite: true,
+      pickable: true,
+    });
+    expect(layerLook(0.15)).toEqual({
+      visible: true,
+      transparent: true,
+      depthWrite: false,
+      pickable: false,
+    });
+    expect(layerLook(0)).toEqual({
+      visible: false,
+      transparent: true,
+      depthWrite: false,
+      pickable: false,
+    });
+  });
+
+  it('keeps hiding its own back surfaces during the first half of a fade', () => {
+    expect(layerLook(0.9)).toMatchObject({ transparent: true, depthWrite: true, pickable: false });
+    expect(layerLook(0.4)).toMatchObject({ depthWrite: false });
   });
 });
 
@@ -111,5 +133,25 @@ describe('applyLayer', () => {
       opacity: 1,
       visible: true,
     });
+  });
+});
+
+describe('fadeOpacity', () => {
+  it('starts at `from` and ends exactly at `to` after FADE_SECONDS', () => {
+    expect(fadeOpacity(1, 0.15, 0)).toBe(1);
+    expect(fadeOpacity(1, 0.15, FADE_SECONDS)).toBe(0.15);
+    expect(fadeOpacity(1, 0.15, FADE_SECONDS * 2)).toBe(0.15);
+  });
+
+  it('is halfway at half time, and moves slowly at the start and end', () => {
+    expect(fadeOpacity(0, 1, FADE_SECONDS / 2)).toBeCloseTo(0.5);
+    const tenth = FADE_SECONDS / 10;
+    const firstStep = fadeOpacity(0, 1, tenth);
+    const middleStep = fadeOpacity(0, 1, FADE_SECONDS / 2 + tenth) - 0.5;
+    expect(firstStep).toBeLessThan(middleStep / 2);
+  });
+
+  it('works in both directions', () => {
+    expect(fadeOpacity(0.15, 1, FADE_SECONDS / 2)).toBeCloseTo(0.575);
   });
 });
