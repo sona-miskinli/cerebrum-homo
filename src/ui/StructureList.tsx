@@ -40,8 +40,9 @@ export function StructureListView({
   onSelect = selectStructure,
   onSetHidden = setHidden,
 }: StructureListViewProps) {
-  const matches = searchStructures(query);
+  const { ids: matches, close } = searchStructures(query);
   const searching = query.trim() !== '';
+  const found = `${matches.length} ${close ? 'close ' : ''}${matches.length === 1 ? 'match' : 'matches'} found`;
   return (
     <nav className="structure-list" aria-labelledby="structure-list-title">
       <h2 id="structure-list-title">Structures</h2>
@@ -62,11 +63,13 @@ export function StructureListView({
         }}
       />
       <p className="visually-hidden" role="status">
-        {searching &&
-          `${matches.length} ${matches.length === 1 ? 'structure' : 'structures'} found`}
+        {searching && found}
       </p>
       {searching && matches.length === 0 && (
-        <p className="structure-search-empty">No structure matches “{query.trim()}”.</p>
+        <p className="structure-search-note">No structure matches “{query.trim()}”.</p>
+      )}
+      {searching && close && (
+        <p className="structure-search-note">Nothing is spelled “{query.trim()}”. Did you mean:</p>
       )}
       {groupStructures(matches).map((group) => (
         <section key={group.name}>

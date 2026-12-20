@@ -28,16 +28,60 @@ function normalize(text: string): string {
 }
 
 /**
+ * The fewest typing mistakes that turn `needle` into some part of `text`: a wrong, missing or
+ * extra letter, or two neighbouring letters swapped, each count as one. 0 means `text`
+ * contains `needle` exactly. (Edit distance to the best-matching substring.)
+ */
+export function typoDistance(needle: string, text: string): number {
+  // rows[i][j]: mistakes to match the first i letters of needle, ending at letter j of text.
+  // Row 0 is all zeros, because the match may start anywhere in text.
+  const rows: number[][] = [Array.from({ length: text.length + 1 }, () => 0)];
+  for (let i = 1; i <= needle.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= text.length; j++) {
+      const same = needle[i - 1] === text[j - 1] ? 0 : 1;
+      let best = Math.min(rows[i - 1][j] + 1, row[j - 1] + 1, rows[i - 1][j - 1] + same);
+      const swapped =
+        i > 1 && j > 1 && needle[i - 1] === text[j - 2] && needle[i - 2] === text[j - 1];
+      if (swapped) best = Math.min(best, rows[i - 2][j - 2] + 1);
+      row.push(best);
+    }
+    rows.push(row);
+  }
+  return Math.min(...rows[needle.length]);
+}
+
+/** How many typing mistakes a search may contain: none for very short searches. */
+function allowedMistakes(needle: string): number {
+  if (needle.length < 5) return 0;
+  return needle.length < 8 ? 1 : 2;
+}
+
+/** The structures a search found, in the list's order. */
+export interface SearchResult {
+  ids: StructureId[];
+  /** True when nothing matched exactly and these are close matches, allowing for typos. */
+  close: boolean;
+}
+
+/**
  * Structures whose English name, Latin name or other names contain the search text (spec §6.5),
  * in the list's order. Case, accents and extra spaces don't matter; an empty search finds all.
+ * When nothing contains it exactly, the search allows for a few spelling mistakes ("amigdala",
+ * "talamus") and returns the structures that need the fewest corrections.
  */
-export function searchStructures(query: string): StructureId[] {
+export function searchStructures(query: string): SearchResult {
   const needle = normalize(query);
-  if (needle === '') return [...STRUCTURE_IDS];
-  return STRUCTURE_IDS.filter((id) => {
+  if (needle === '') return { ids: [...STRUCTURE_IDS], close: false };
+
+  const distances = STRUCTURE_IDS.map((id) => {
     const { name, latinName, altNames = [] } = STRUCTURES[id];
-    return [name, latinName, ...altNames].some((text) => normalize(text).includes(needle));
+    const names = [name, latinName, ...altNames].map(normalize);
+    return { id, distance: Math.min(...names.map((text) => typoDistance(needle, text))) };
   });
+  const best = Math.min(...distances.map((d) => d.distance));
+  if (best > allowedMistakes(needle)) return { ids: [], close: false };
+  return { ids: distances.filter((d) => d.distance === best).map((d) => d.id), close: best > 0 };
 }
 
 /** One group of the structure list, e.g. "Lobes" with the four lobes. */

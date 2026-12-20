@@ -1,7 +1,12 @@
 import { isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { groupStructures, searchStructures, STRUCTURES } from '../src/content/content.ts';
+import {
+  groupStructures,
+  searchStructures,
+  STRUCTURES,
+  typoDistance,
+} from '../src/content/content.ts';
 import { appStore } from '../src/state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../src/state/structures.ts';
 import {
@@ -115,37 +120,84 @@ describe('StructureListView (T4.3)', () => {
   });
 });
 
+/** The ids a search finds. */
+function found(query: string): StructureId[] {
+  return searchStructures(query).ids;
+}
+
 describe('searchStructures (T4.4)', () => {
   it('finds the amygdala by its Latin name or the start of its English name', () => {
-    expect(searchStructures('amygdaloideum')).toEqual(['amygdala']);
-    expect(searchStructures('amyg')).toEqual(['amygdala']);
+    expect(searchStructures('amygdaloideum')).toEqual({ ids: ['amygdala'], close: false });
+    expect(searchStructures('amyg')).toEqual({ ids: ['amygdala'], close: false });
   });
 
   it('matches English, Latin and other names, ignoring case, accents and extra spaces', () => {
-    expect(searchStructures('LOBUS')).toEqual([
+    expect(found('LOBUS')).toEqual([
       'frontal-lobe',
       'parietal-lobe',
       'temporal-lobe',
       'occipital-lobe',
     ]);
-    expect(searchStructures('  Brain   stem ')).toEqual(['brainstem']);
-    expect(searchStructures('Thálamus')).toEqual(['thalamus']);
-    expect(searchStructures('lobe')).toHaveLength(4);
+    expect(found('  Brain   stem ')).toEqual(['brainstem']);
+    expect(found('Thálamus')).toEqual(['thalamus']);
+    expect(found('lobe')).toHaveLength(4);
   });
 
   it('finds every structure by its own names', () => {
     for (const id of STRUCTURE_IDS) {
       const { name, latinName, altNames = [] } = STRUCTURES[id];
-      for (const text of [name, latinName, ...altNames]) {
-        expect(searchStructures(text)).toContain(id);
-      }
+      for (const text of [name, latinName, ...altNames]) expect(found(text)).toContain(id);
     }
   });
 
   it('finds everything for an empty search and nothing for an unknown word', () => {
-    expect(searchStructures('')).toEqual([...STRUCTURE_IDS]);
-    expect(searchStructures('   ')).toEqual([...STRUCTURE_IDS]);
-    expect(searchStructures('pineal')).toEqual([]);
+    expect(found('')).toEqual([...STRUCTURE_IDS]);
+    expect(found('   ')).toEqual([...STRUCTURE_IDS]);
+    expect(found('pineal')).toEqual([]);
+    expect(found('xyz')).toEqual([]);
+  });
+
+  it('allows for common misspellings, and says the matches are close ones', () => {
+    const misspellings: [string, StructureId][] = [
+      ['amigdala', 'amygdala'],
+      ['amgydala', 'amygdala'], // swapped letters
+      ['amigd', 'amygdala'], // still typing
+      ['talamus', 'thalamus'],
+      ['thalamos', 'thalamus'],
+      ['hipocampus', 'hippocampus'],
+      ['hippocamp', 'hippocampus'],
+      ['serebellum', 'cerebellum'],
+      ['brianstem', 'brainstem'],
+      ['ocipital', 'occipital-lobe'],
+      ['parietel', 'parietal-lobe'],
+      ['temporl', 'temporal-lobe'],
+      ['frontl', 'frontal-lobe'],
+    ];
+    for (const [query, id] of misspellings) {
+      expect(searchStructures(query), query).toEqual({
+        ids: [id],
+        close: !query.startsWith('hippocamp'),
+      });
+    }
+  });
+
+  it('prefers exact matches, and allows no mistakes in very short searches', () => {
+    // "thal" is in "thalamus"; with one mistake it would also match "frontalis".
+    expect(found('thal')).toEqual(['thalamus']);
+    expect(found('amy')).toEqual(['amygdala']);
+    expect(found('ami')).toEqual([]);
+    expect(found('cort')).toEqual([]); // not "corp" in "Corpus amygdaloideum"
+  });
+});
+
+describe('typoDistance', () => {
+  it('counts the mistakes against the best-matching part of the text', () => {
+    expect(typoDistance('amyg', 'corpus amygdaloideum')).toBe(0);
+    expect(typoDistance('amigdala', 'amygdala')).toBe(1); // wrong letter
+    expect(typoDistance('talamus', 'thalamus')).toBe(1); // missing letter
+    expect(typoDistance('thallamus', 'thalamus')).toBe(1); // extra letter
+    expect(typoDistance('amgydala', 'amygdala')).toBe(1); // swapped letters
+    expect(typoDistance('tlaamus', 'thalamus')).toBe(2);
   });
 });
 
@@ -158,13 +210,24 @@ describe('StructureListView search (T4.4)', () => {
     expect(html).toContain('<h3>Deep structures</h3>');
     expect(html).not.toContain('Hippocampus');
     expect(html).not.toContain('<h3>Lobes</h3>');
-    expect(html).toContain('1 structure found');
+    expect(html).toContain('1 match found');
+    expect(html).not.toContain('Did you mean');
   });
 
   it('says so when nothing matches', () => {
     const html = renderToStaticMarkup(<StructureListView {...listWith({ query: 'xyz' }).props} />);
     expect(html).toContain('No structure matches “xyz”.');
     expect(html).not.toContain('<h3>');
+  });
+
+  it('shows close matches for a misspelling, with a hint', () => {
+    const html = renderToStaticMarkup(
+      <StructureListView {...listWith({ query: 'amigdala' }).props} />,
+    );
+    expect(html).toContain('Nothing is spelled “amigdala”. Did you mean:');
+    expect(html).toContain('Amygdala');
+    expect(html).not.toContain('Hippocampus');
+    expect(html).toContain('1 close match found');
   });
 
   it('passes typed text on, and clears it with Escape', () => {

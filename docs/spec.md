@@ -80,6 +80,7 @@ The selected structure stays highlighted; the camera smoothly turns to face it.
 ### 6.5 Structure list and search
 - A side panel listing all structures, grouped (e.g. "Lobes", "Deep structures", "Hindbrain").
 - A search box filters the list as you type, matching both English and Latin names.
+- The search forgives small spelling mistakes ("amigdala", "talamus"): when nothing matches exactly, it shows the closest structures under "Did you mean:", so visitors also see the correct spelling. (Decided by the owner 2026-12-20.)
 - Clicking a list item selects the structure exactly as clicking it in 3D does: highlight, camera move, info panel.
 - Explored structures are marked in the list.
 

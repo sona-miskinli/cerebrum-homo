@@ -74,7 +74,7 @@ body {
   outline-offset: 1px;
 }
 
-.structure-search-empty {
+.structure-search-note {
   margin: 1rem 0.5rem;
   font-size: 0.9rem;
   color: color-mix(in srgb, CanvasText 70%, transparent);
