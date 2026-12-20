@@ -1,7 +1,7 @@
 import { useStore } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
-import { DEEP_STRUCTURE_IDS, isStructureId, type StructureId } from './structures.ts';
+import { DEEP_STRUCTURE_IDS, isStructureId, LOBE_IDS, type StructureId } from './structures.ts';
 
 /** `cortexOpacity` of the layer control's "See-through" step (spec §6.4). */
 export const SEE_THROUGH_OPACITY = 0.15;
@@ -16,6 +16,11 @@ export interface AppState {
   hiddenIds: StructureId[];
   /** Cortex layer: 1 = solid, 0 = hidden. */
   cortexOpacity: number;
+  /**
+   * How the 3D view shows the latest change of `cortexOpacity`: `true` = fade gradually
+   * while the camera glides (selecting a structure), `false` = switch at once (layer control).
+   */
+  cortexFade: boolean;
   /** Structures the visitor has opened at least once. Saved in the browser. */
   exploredIds: StructureId[];
   /** Whether the starting hint was closed. Saved in the browser. */
@@ -24,14 +29,27 @@ export interface AppState {
   /**
    * The one way to select a structure, whether from the 3D view, the list, search,
    * a related-structure link or the hint. `null` clears the selection (back to the overview).
-   * Selecting a structure marks it explored and shows it again if it was hidden. Selecting
-   * a deep structure while the outer brain is solid makes the outer brain see-through.
+   * Selecting a structure marks it explored and shows it again if it was hidden. It also
+   * makes sure it can be seen (spec §6.4): a deep structure makes a solid outer brain
+   * see-through, and a lobe makes a see-through or hidden outer brain solid again. Both
+   * fade gradually; the layer control (`setCortexOpacity`) switches at once.
    */
   select: (id: StructureId | null) => void;
   setHovered: (id: StructureId | null) => void;
   setHidden: (id: StructureId, hidden: boolean) => void;
   setCortexOpacity: (opacity: number) => void;
   dismissHint: () => void;
+}
+
+/**
+ * The outer brain's opacity that lets the selected structure be seen (spec §6.4). A deep
+ * structure is hidden behind a solid outer brain, and a lobe is hard to see when the outer
+ * brain is faded. The cerebellum and brainstem stay solid in every mode, so they change nothing.
+ */
+function visibleOpacity(id: StructureId, opacity: number): number {
+  if (DEEP_STRUCTURE_IDS.includes(id) && opacity === 1) return SEE_THROUGH_OPACITY;
+  if (LOBE_IDS.includes(id) && opacity < 1) return 1;
+  return opacity;
 }
 
 /** The part of the state that is saved in the browser between visits. */
@@ -67,17 +85,17 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
         hoveredId: null,
         hiddenIds: [],
         cortexOpacity: 1,
+        cortexFade: false,
         exploredIds: [],
         hintDismissed: false,
 
         select: (id) =>
           set((state) => {
             if (id === null) return { selectedId: null };
-            // A deep structure can't be seen through a solid outer brain, so fade it.
-            const revealDeep = DEEP_STRUCTURE_IDS.includes(id) && state.cortexOpacity === 1;
+            const cortexOpacity = visibleOpacity(id, state.cortexOpacity);
             return {
               selectedId: id,
-              ...(revealDeep && { cortexOpacity: SEE_THROUGH_OPACITY }),
+              ...(cortexOpacity !== state.cortexOpacity && { cortexOpacity, cortexFade: true }),
               exploredIds: state.exploredIds.includes(id)
                 ? state.exploredIds
                 : [...state.exploredIds, id],
@@ -93,7 +111,8 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
             return { hiddenIds: hidden ? [...others, id] : others };
           }),
 
-        setCortexOpacity: (opacity) => set({ cortexOpacity: Math.min(1, Math.max(0, opacity)) }),
+        setCortexOpacity: (opacity) =>
+          set({ cortexOpacity: Math.min(1, Math.max(0, opacity)), cortexFade: false }),
 
         dismissHint: () => set({ hintDismissed: true }),
       }),

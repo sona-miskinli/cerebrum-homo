@@ -139,6 +139,7 @@ Exception (decided by the owner 2026-12-19): T3.7–T3.12 skip step 3. Claude ch
 | `hoveredId` | Structure under the mouse |
 | `hiddenIds` | Structures hidden from the list |
 | `cortexOpacity` | 1 = solid, 0 = hidden (layer control) |
+| `cortexFade` | Whether the latest `cortexOpacity` change fades (selecting a structure) or switches at once (layer control) |
 | `exploredIds` | Structures the visitor has opened; saved in `localStorage` |
 | `hintDismissed` | Whether the starting hint was closed; saved in `localStorage` |
 
@@ -149,7 +150,7 @@ Selecting from the 3D view, the list, search, a related-structure link or the hi
 - **Picking:** each mesh knows which structure it belongs to (from `mapping.json`). Hover and click use raycasting provided by React Three Fiber.
 - **Highlighting:** hovered and selected structures get a brighter color / glow; other structures stay normal. A selected structure stays highlighted until something else is selected.
 - **Camera:** drei's `CameraControls`. On select, the camera smoothly fits the selected structure's bounding box. "Reset view" returns to the start position. Auto-rotate runs until the first interaction.
-- **Layers:** the outer-brain meshes (the four lobes and all unmapped meshes; everything except thalamus, hippocampus, amygdala, cerebellum and brainstem) use transparent materials whose opacity follows `cortexOpacity`. The control has three steps: solid (1), see-through (0.15) and hidden (0). The outer brain only catches hover and clicks while solid, so deep structures seen through it or under it can be clicked. A change of opacity fades over 0.6 s (`fadeStep` in `src/scene/layers.ts`). `select(id)` sets `cortexOpacity` to see-through when a deep structure is selected while it is solid (spec §6.4).
+- **Layers:** the outer-brain meshes (the four lobes and all unmapped meshes; everything except thalamus, hippocampus, amygdala, cerebellum and brainstem) use transparent materials whose opacity follows `cortexOpacity`. The control has three steps: solid (1), see-through (0.15) and hidden (0). The outer brain only catches hover and clicks while solid, so deep structures seen through it or under it can be clicked. `select(id)` sets `cortexOpacity` so the structure can be seen (deep structure → see-through if solid; lobe → solid if faded) and sets `cortexFade: true`; the layer control sets `cortexFade: false`. With `cortexFade`, the scene fades over 1.2 s on an ease in-out curve (`fadeOpacity` in `src/scene/layers.ts`), otherwise it switches at once. While gliding to a selected structure the camera uses a slower `smoothTime` (0.5 s instead of 0.25 s), so the glide and the fade take about as long; zooming keeps the normal speed.
 - **Drawing only when needed:** the canvas uses `frameloop="demand"`: it draws a frame only when something changes (camera move, auto-rotate, hover, highlight, fade), never while the brain sits still. Anything that changes the scene without moving the camera must call `invalidate()`. Constant redrawing made scrolling the info panel stutter.
 - **Hover labels:** an HTML label that follows the mouse (drei `Html` or a simple overlay).
 

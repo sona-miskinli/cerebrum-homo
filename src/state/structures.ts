@@ -25,3 +25,14 @@ export function isStructureId(value: unknown): value is StructureId {
  * is solid. Selecting one fades the outer brain to see-through (spec §6.4).
  */
 export const DEEP_STRUCTURE_IDS: readonly StructureId[] = ['thalamus', 'hippocampus', 'amygdala'];
+
+/**
+ * The four lobes: the clickable part of the outer brain. Selecting one brings a see-through
+ * or hidden outer brain back to solid, because a faded lobe is hard to see (spec §6.4).
+ */
+export const LOBE_IDS: readonly StructureId[] = [
+  'frontal-lobe',
+  'parietal-lobe',
+  'temporal-lobe',
+  'occipital-lobe',
+];

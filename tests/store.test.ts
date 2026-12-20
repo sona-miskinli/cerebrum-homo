@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { StateStorage } from 'zustand/middleware';
 import { describe, expect, it } from 'vitest';
 import { createAppStore, SEE_THROUGH_OPACITY } from '../src/state/store.ts';
-import { DEEP_STRUCTURE_IDS, STRUCTURE_IDS } from '../src/state/structures.ts';
+import { DEEP_STRUCTURE_IDS, LOBE_IDS, STRUCTURE_IDS } from '../src/state/structures.ts';
 
 /** A stand-in for the browser's localStorage. Sharing one between two stores acts like a page reload. */
 function memoryStorage(initial: Record<string, string> = {}) {
@@ -74,15 +74,27 @@ describe('store', () => {
       (id) => {
         const { store } = newStore();
         store.getState().select(id);
-        expect(store.getState().cortexOpacity).toBe(SEE_THROUGH_OPACITY);
+        expect(store.getState()).toMatchObject({
+          cortexOpacity: SEE_THROUGH_OPACITY,
+          cortexFade: true,
+        });
       },
     );
 
-    it('leaves a hidden or see-through outer brain as it is', () => {
+    it('leaves a hidden or see-through outer brain as it is for a deep structure', () => {
       const { store } = newStore();
       store.getState().setCortexOpacity(0);
       store.getState().select('hippocampus');
-      expect(store.getState().cortexOpacity).toBe(0);
+      expect(store.getState()).toMatchObject({ cortexOpacity: 0, cortexFade: false });
+    });
+
+    it.each(LOBE_IDS)('makes a faded or hidden outer brain solid again for %s', (id) => {
+      for (const opacity of [SEE_THROUGH_OPACITY, 0]) {
+        const { store } = newStore();
+        store.getState().setCortexOpacity(opacity);
+        store.getState().select(id);
+        expect(store.getState()).toMatchObject({ cortexOpacity: 1, cortexFade: true });
+      }
     });
 
     it('leaves the outer brain solid for the lobes, cerebellum and brainstem', () => {
@@ -91,6 +103,23 @@ describe('store', () => {
         store.getState().select(id);
         expect(store.getState().cortexOpacity).toBe(1);
       }
+    });
+
+    it.each(['cerebellum', 'brainstem'] as const)(
+      'leaves a see-through outer brain as it is for the %s',
+      (id) => {
+        const { store } = newStore();
+        store.getState().setCortexOpacity(SEE_THROUGH_OPACITY);
+        store.getState().select(id);
+        expect(store.getState().cortexOpacity).toBe(SEE_THROUGH_OPACITY);
+      },
+    );
+
+    it('switches at once when the layer control changes the outer brain', () => {
+      const { store } = newStore();
+      store.getState().select('thalamus');
+      store.getState().setCortexOpacity(1);
+      expect(store.getState()).toMatchObject({ cortexOpacity: 1, cortexFade: false });
     });
   });
 

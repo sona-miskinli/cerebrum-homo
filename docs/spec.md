@@ -74,7 +74,7 @@ The selected structure stays highlighted; the camera smoothly turns to face it.
 
 ### 6.4 Layers / revealing deep structures
 - A control to **fade or hide the outer brain** so deep structures become visible and clickable. "Outer brain" means the four lobes plus everything else in the forebrain around the deep structures (insula, limbic gyri, white matter, basal ganglia, ventricles…); fading only the lobes would leave the white matter covering the deep structures. The thalamus, hippocampus, amygdala, cerebellum and brainstem stay solid. (Decided by the owner 2026-12-11.)
-- Selecting the thalamus, hippocampus or amygdala (from any route: a related-structure link, the list, search, the hint) while the outer brain is solid fades it smoothly to see-through, so the structure can be seen. If the outer brain is already see-through or hidden, it stays as it is. Changing the layer control also fades smoothly. (Decided by the owner 2026-12-20.)
+- Selecting a structure (from any route: a related-structure link, the list, search, the hint) makes sure it can be seen. The thalamus, hippocampus or amygdala turn a solid outer brain see-through. A lobe turns a see-through or hidden outer brain solid again, because a faded lobe is hard to see. The cerebellum and brainstem change nothing. These changes fade gradually while the camera glides slowly to the structure, so both move together. Choosing a mode in the layer control switches at once, with no fade. (Decided by the owner 2026-12-20.)
 - Individual structures can be hidden/shown from the structure list (§6.5).
 
 ### 6.5 Structure list and search

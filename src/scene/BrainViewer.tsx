@@ -1,7 +1,7 @@
 import { CameraControls, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { MathUtils } from 'three';
+import { MathUtils, type Vector3 } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { LayerControl } from '../ui/LayerControl.tsx';
 import { BrainModel } from './BrainModel.tsx';
@@ -14,6 +14,15 @@ import { HoverLabel } from './HoverLabel.tsx';
  */
 const START_POSITION = [-0.19, 0.08, 0.24] as const;
 const START_TARGET = [0, 0, 0] as const;
+
+/**
+ * How gently the camera glides to a selected structure: camera-controls' `smoothTime`, the
+ * rough time in seconds to get there (its default, used for zooming, is 0.25).
+ */
+const FOCUS_SMOOTH_TIME = 0.5;
+
+/** camera-controls' default `smoothTime`, for zooming, dragging to a stop and resetting. */
+const NORMAL_SMOOTH_TIME = 0.25;
 
 /** Auto-rotate speed in radians per second: one full turn takes about 40 seconds. */
 const AUTO_ROTATE_SPEED = 0.15;
@@ -94,10 +103,22 @@ function FocusOnSelect({
       cameraControls.maxDistance,
     );
     const position = focus.direction.multiplyScalar(distance).add(focus.target);
-    void cameraControls.setLookAt(...position.toArray(), ...focus.target.toArray(), true);
+    glideTo(cameraControls, position, focus.target);
   }, [selectedId, controls, scene, camera, onFocus]);
 
   return null;
+}
+
+/**
+ * Moves the camera to `position`, looking at `target`, in a slow, gentle glide that takes
+ * roughly as long as the outer brain's fade (FADE_SECONDS), so both happen together.
+ * Afterwards zooming and resetting get their normal speed back.
+ */
+function glideTo(cameraControls: CameraControls, position: Vector3, target: Vector3) {
+  cameraControls.smoothTime = FOCUS_SMOOTH_TIME;
+  void cameraControls
+    .setLookAt(...position.toArray(), ...target.toArray(), true)
+    .then(() => (cameraControls.smoothTime = NORMAL_SMOOTH_TIME));
 }
 
 /** "Loading the brain… 42 %" while the model downloads. Disappears when loading is done. */

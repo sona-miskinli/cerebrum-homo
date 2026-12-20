@@ -40,17 +40,21 @@ export function layerLook(opacity: number) {
   };
 }
 
-/** How long the outer brain takes to fade all the way from solid to hidden, in seconds. */
-export const FADE_SECONDS = 0.6;
+/**
+ * How long the outer brain takes to fade when a structure is selected, in seconds. About as
+ * long as the camera's glide to the structure, so both move together.
+ */
+export const FADE_SECONDS = 1.2;
 
 /**
- * One animation frame of a fade: moves the shown opacity toward the target at an even speed,
- * landing exactly on the target. `delta` is the time since the last frame, in seconds.
+ * The outer brain's opacity `elapsed` seconds into a fade from `from` to `to`. It starts
+ * slowly, speeds up and slows down again at the end (an "ease in-out" curve), so it never
+ * starts or stops with a jolt.
  */
-export function fadeStep(shown: number, target: number, delta: number): number {
-  const step = delta / FADE_SECONDS;
-  if (Math.abs(target - shown) <= step) return target;
-  return shown + Math.sign(target - shown) * step;
+export function fadeOpacity(from: number, to: number, elapsed: number): number {
+  const t = Math.min(1, Math.max(0, elapsed / FADE_SECONDS));
+  const eased = t * t * (3 - 2 * t);
+  return t === 1 ? to : from + (to - from) * eased;
 }
 
 /** Normal three.js picking, and a version that never hits anything. */

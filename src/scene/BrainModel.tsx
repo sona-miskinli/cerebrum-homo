@@ -5,7 +5,7 @@ import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
 import { highlight } from './highlight.ts';
-import { applyLayer, fadeStep, findOuterLayer } from './layers.ts';
+import { applyLayer, fadeOpacity, findOuterLayer } from './layers.ts';
 import { findStructure } from './meshMapping.ts';
 
 /** Where the optimized model is served from. BASE_URL is "/" locally and "/cerebrum-homo/" on GitHub Pages. */
@@ -96,18 +96,28 @@ export function BrainModel() {
     invalidate();
   }, [materials, hoveredId, selectedId, invalidate]);
 
-  // The outer brain fades smoothly to a new opacity instead of jumping: each frame moves the
-  // shown opacity a step toward `cortexOpacity` and asks for another frame until it is there.
-  const shownOpacity = useRef<number | null>(null);
+  // When `cortexOpacity` changes, the outer brain either switches at once (layer control) or
+  // fades gradually while the camera glides (selecting a structure; `cortexFade` says which).
+  // A fade runs frame by frame, asking for the next frame until it is done.
+  const fade = useRef({ shown: NaN, from: NaN, to: NaN, elapsed: 0 });
   useEffect(() => invalidate(), [cortexOpacity, invalidate]);
   useFrame((_, delta) => {
-    if (!outerLayer || shownOpacity.current === cortexOpacity) return;
-    // The first frame jumps straight to the opacity (e.g. on load), later ones fade.
-    shownOpacity.current =
-      shownOpacity.current === null
-        ? cortexOpacity
-        : fadeStep(shownOpacity.current, cortexOpacity, Math.min(delta, 0.1));
-    applyLayer(outerLayer, shownOpacity.current);
+    if (!outerLayer) return;
+    const current = fade.current;
+    if (current.to !== cortexOpacity) {
+      // A new target. The first one (on load) and layer-control changes are shown at once.
+      const smooth = appStore.getState().cortexFade && !Number.isNaN(current.shown);
+      fade.current = smooth
+        ? { shown: current.shown, from: current.shown, to: cortexOpacity, elapsed: 0 }
+        : { shown: cortexOpacity, from: cortexOpacity, to: cortexOpacity, elapsed: 0 };
+      if (!smooth) applyLayer(outerLayer, cortexOpacity);
+    }
+    const next = fade.current;
+    if (next.shown === next.to) return;
+    // A long pause between frames (e.g. a background tab) shouldn't skip the fade.
+    next.elapsed += Math.min(delta, 0.1);
+    next.shown = fadeOpacity(next.from, next.to, next.elapsed);
+    applyLayer(outerLayer, next.shown);
     invalidate();
   });
 
