@@ -1,7 +1,7 @@
 import { isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { groupStructures, STRUCTURES } from '../src/content/content.ts';
+import { groupStructures, searchStructures, STRUCTURES } from '../src/content/content.ts';
 import { appStore } from '../src/state/store.ts';
 import { STRUCTURE_IDS, type StructureId } from '../src/state/structures.ts';
 import {
@@ -114,6 +114,82 @@ describe('StructureListView (T4.3)', () => {
     expect(hiding.filter(([, hidden]) => !hidden)).toHaveLength(1);
   });
 });
+
+describe('searchStructures (T4.4)', () => {
+  it('finds the amygdala by its Latin name or the start of its English name', () => {
+    expect(searchStructures('amygdaloideum')).toEqual(['amygdala']);
+    expect(searchStructures('amyg')).toEqual(['amygdala']);
+  });
+
+  it('matches English, Latin and other names, ignoring case, accents and extra spaces', () => {
+    expect(searchStructures('LOBUS')).toEqual([
+      'frontal-lobe',
+      'parietal-lobe',
+      'temporal-lobe',
+      'occipital-lobe',
+    ]);
+    expect(searchStructures('  Brain   stem ')).toEqual(['brainstem']);
+    expect(searchStructures('Thálamus')).toEqual(['thalamus']);
+    expect(searchStructures('lobe')).toHaveLength(4);
+  });
+
+  it('finds every structure by its own names', () => {
+    for (const id of STRUCTURE_IDS) {
+      const { name, latinName, altNames = [] } = STRUCTURES[id];
+      for (const text of [name, latinName, ...altNames]) {
+        expect(searchStructures(text)).toContain(id);
+      }
+    }
+  });
+
+  it('finds everything for an empty search and nothing for an unknown word', () => {
+    expect(searchStructures('')).toEqual([...STRUCTURE_IDS]);
+    expect(searchStructures('   ')).toEqual([...STRUCTURE_IDS]);
+    expect(searchStructures('pineal')).toEqual([]);
+  });
+});
+
+describe('StructureListView search (T4.4)', () => {
+  it('shows only the structures that match, with their group', () => {
+    const html = renderToStaticMarkup(
+      <StructureListView {...listWith({ query: 'amygdaloideum' }).props} />,
+    );
+    expect(html).toContain('Amygdala');
+    expect(html).toContain('<h3>Deep structures</h3>');
+    expect(html).not.toContain('Hippocampus');
+    expect(html).not.toContain('<h3>Lobes</h3>');
+    expect(html).toContain('1 structure found');
+  });
+
+  it('says so when nothing matches', () => {
+    const html = renderToStaticMarkup(<StructureListView {...listWith({ query: 'xyz' }).props} />);
+    expect(html).toContain('No structure matches “xyz”.');
+    expect(html).not.toContain('<h3>');
+  });
+
+  it('passes typed text on, and clears it with Escape', () => {
+    const queries: string[] = [];
+    const tree = StructureListView({ ...listWith().props, onQueryChange: (q) => queries.push(q) });
+    const input = findInput(tree);
+    input?.onChange({ target: { value: 'amyg' } });
+    input?.onKeyDown({ key: 'Escape' });
+    input?.onKeyDown({ key: 'a' });
+    expect(queries).toEqual(['amyg', '']);
+  });
+});
+
+interface FoundInput {
+  onChange: (event: { target: { value: string } }) => void;
+  onKeyDown: (event: { key: string }) => void;
+}
+
+/** The first `<input>` in a React element tree, with its handlers. */
+function findInput(node: ReactNode): FoundInput | undefined {
+  if (Array.isArray(node)) return node.map(findInput).find(Boolean);
+  if (!isValidElement<{ children?: ReactNode }>(node)) return undefined;
+  if (node.type === 'input') return node.props as unknown as FoundInput;
+  return findInput(node.props.children);
+}
 
 describe('StructureList', () => {
   it('renders in the page', () => {

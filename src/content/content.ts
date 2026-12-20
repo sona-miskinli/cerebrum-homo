@@ -22,6 +22,24 @@ export function structureName(id: StructureId): string {
   return STRUCTURES[id].name;
 }
 
+/** Lower case, without accents and with single spaces, so "  Amygdala" and "amygdala" compare equal. */
+function normalize(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Structures whose English name, Latin name or other names contain the search text (spec §6.5),
+ * in the list's order. Case, accents and extra spaces don't matter; an empty search finds all.
+ */
+export function searchStructures(query: string): StructureId[] {
+  const needle = normalize(query);
+  if (needle === '') return [...STRUCTURE_IDS];
+  return STRUCTURE_IDS.filter((id) => {
+    const { name, latinName, altNames = [] } = STRUCTURES[id];
+    return [name, latinName, ...altNames].some((text) => normalize(text).includes(needle));
+  });
+}
+
 /** One group of the structure list, e.g. "Lobes" with the four lobes. */
 export interface StructureGroup {
   name: string;
