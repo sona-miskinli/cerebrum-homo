@@ -32,7 +32,9 @@ export interface AppState {
    * Selecting a structure marks it explored and shows it again if it was hidden. It also
    * makes sure it can be seen (spec §6.4): a deep structure makes a solid outer brain
    * see-through, and a lobe makes a see-through or hidden outer brain solid again. Both
-   * fade gradually; the layer control (`setCortexOpacity`) switches at once.
+   * fade gradually; the layer control (`setCortexOpacity`) switches at once. The first
+   * selection also closes the starting hint for good (spec §6.6): the visitor has found
+   * out how the site works.
    */
   select: (id: StructureId | null) => void;
   setHovered: (id: StructureId | null) => void;
@@ -100,6 +102,7 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
                 ? state.exploredIds
                 : [...state.exploredIds, id],
               hiddenIds: state.hiddenIds.filter((hiddenId) => hiddenId !== id),
+              hintDismissed: true,
             };
           }),
 
