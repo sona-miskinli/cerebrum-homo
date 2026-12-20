@@ -2,6 +2,7 @@
 
 > Work through these **in order**, one task at a time. Each task is small enough to finish and check in one session.
 > When a task is done: tick its box, commit, and note anything important under it.
+> Then, **without being asked**, open the site on localhost for the owner's review: leave `npm run dev` running, open http://localhost:5173 in the browser, and say what to try. Only after that, offer to push, open a PR and merge. (Owner's rule, 2026-12-20.)
 > Based on `docs/spec.md` (what) and `docs/plan.md` (how).
 >
 > 👤 = needs the project owner (review, decision or approval)
