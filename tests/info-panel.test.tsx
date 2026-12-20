@@ -1,9 +1,11 @@
+import { isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { OVERVIEW, STRUCTURES, structureName } from '../src/content/content.ts';
 import { EVIDENCE_TEXT } from '../src/content/evidence.ts';
 import { InfoPanel, OverviewInfo, StructureInfo } from '../src/ui/InfoPanel.tsx';
 import { Markdown } from '../src/ui/Markdown.tsx';
+import { appStore } from '../src/state/store.ts';
 import { isStructureId, STRUCTURE_IDS } from '../src/state/structures.ts';
 
 /** The text a visitor reads: tags removed, HTML entities turned back into characters. */
@@ -79,6 +81,36 @@ describe('StructureInfo (spec §6.3)', () => {
       const number = structure.sources.findIndex((s) => s.id === sourceId) + 1;
       expect(html).toContain(`<a href="#source-hippocampus-${sourceId}">${number}</a>`);
     }
+  });
+});
+
+/** Every `<button>` in a React element tree (no DOM needed), with its text and click handler. */
+function findButtons(node: ReactNode): { text: string; onClick: () => void }[] {
+  if (Array.isArray(node)) return node.flatMap(findButtons);
+  if (!isValidElement<{ children?: ReactNode; onClick?: () => void }>(node)) return [];
+  const { children, onClick } = node.props;
+  if (node.type === 'button' && onClick) return [{ text: String(children), onClick }];
+  return findButtons(children);
+}
+
+describe('Related structures (spec §6.3, T4.2)', () => {
+  it.each(STRUCTURE_IDS)('every related structure of %s is a button that selects it', (id) => {
+    const structure = STRUCTURES[id];
+    const selected: string[] = [];
+    const buttons = findButtons(StructureInfo({ structure, onSelect: (r) => selected.push(r) }));
+    const related = structure.relatedStructures.filter(isStructureId);
+
+    expect(buttons.map((b) => b.text)).toEqual(related.map(structureName));
+    for (const button of buttons) button.onClick();
+    expect(selected).toEqual(related);
+  });
+
+  it('selects the structure in the app store by default', () => {
+    const buttons = findButtons(StructureInfo({ structure: STRUCTURES.hippocampus }));
+    const amygdala = buttons.find((b) => b.text === structureName('amygdala'));
+    amygdala?.onClick();
+    expect(appStore.getState().selectedId).toBe('amygdala');
+    appStore.getState().select(null);
   });
 });
 
