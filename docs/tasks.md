@@ -2,6 +2,7 @@
 
 > Work through these **in order**, one task at a time. Each task is small enough to finish and check in one session.
 > When a task is done: tick its box, commit, and note anything important under it.
+> Then, **without being asked**, open the site on localhost for the owner's review: leave `npm run dev` running, open http://localhost:5173 in the browser, and say what to try. Only after that, offer to push, open a PR and merge. (Owner's rule, 2026-12-20.)
 > Based on `docs/spec.md` (what) and `docs/plan.md` (how).
 >
 > 👤 = needs the project owner (review, decision or approval)
@@ -128,9 +129,10 @@
   *Done when:* it shows on the first visit only.
   > *Note:* `src/ui/StartingHint.tsx` is a small box at the top of the 3D view: "Click any part of the brain to learn about it. Not sure where to start? Try the hippocampus." The word *hippocampus* is a button that calls `select('hippocampus')`, so it glides, turns the outer brain See-through and marks it explored like any other route. A × button ("Close hint") closes it. The store already saved `hintDismissed` in the browser; now `select(id)` also sets it, so the hint goes away for good as soon as any structure is selected (from the hint, the 3D view, the list or a link): by then the visitor has found out how the site works. Going back to the overview does not close it, and a visitor who leaves without clicking anything sees it again next time. `StartingHintView` takes props (no store) so `tests/starting-hint.test.tsx` can press its buttons; the same file checks with a stand-in storage that the hint stays gone after a reload. Checked in the browser: shows on a fresh visit, the link opens the hippocampus and closes the hint, × closes it, both stay closed after a reload, no console errors. **For T5.1:** Escape does not close the hint yet. **Layer hint (owner's request, spec §6.6):** after the hint's hippocampus link the outer brain is See-through, and then the lobes can't be clicked, which the owner found confusing. `src/ui/LayerHint.tsx` shows, just above the layer control while the outer brain is see-through or hidden: "The lobes can't be clicked while the outer brain is see-through. Choose **Solid** below to click them again." It goes away for good (`layerHintDismissed`, saved) when closed or when Solid is chosen in the layer control; a lobe selected from the list turns the outer brain solid too, but that doesn't count as having learned the button. Both hints share `src/ui/HintBox.tsx`. Checked in the browser: hint link → layer hint shows; Solid → it goes; See-through again → it stays gone.
 
-- [ ] **T4.6 Progress**
+- [x] **T4.6 Progress**
   "You've explored X of 9 structures", saved in the browser (spec §6.7).
   *Done when:* the count survives a page reload.
+  > *Note:* `src/ui/Progress.tsx` shows "You've explored X of 9 structures" in the header, next to the title (plan §5.3). The count is the length of the store's `exploredIds`, which was already saved in the browser (T4.3), so this task only had to show it; 9 comes from `STRUCTURE_IDS`. It is an `aria-live="polite"` region, so screen readers hear the new count after a selection. `tests/progress.test.tsx` checks 0 at the start, that each structure counts once, 9 of 9 with everything opened, and that the count survives a reload (two stores sharing one in-memory storage). Checked in the browser: 1 → 3 after opening two structures from the list, still 3 after reloading the page, no console errors.
 
 - [ ] **T4.7 About page** 👤
   Spec §6.8: project, sober principles, evidence legend, model credits and license, medical note, licenses. Mention that the model is mirrored from one hemisphere.

@@ -15,6 +15,9 @@ body {
 }
 
 .app-header {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
   padding: 0.5rem 1.5rem;
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
@@ -22,6 +25,12 @@ body {
 .app-header h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+
+/* "You've explored X of 9 structures" (spec §6.7). */
+.progress {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 /* Below the header: the structure list on the left, the 3D view in the middle and the info
