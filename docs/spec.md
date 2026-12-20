@@ -30,6 +30,7 @@ The centerpiece is an **interactive 3D brain** that visitors explore themselves 
 - AI tutor / claim checker
 - User accounts or saving progress across devices
 - Mobile-optimized experience and a mobile app (planned for a later version; v1 should still not break badly on a phone, but it is not designed or tested for one)
+- Adaptive quality for weak graphics chips: lower the drawing resolution automatically when frames get slow. In v1 the see-through mode drops to about 30 fps at full-HD size on a low-end 2019 laptop (see T5.2 in `docs/tasks.md`); a mobile version will need this too. (Decided by the owner 2026-12-20.)
 - Languages other than English
 - More structures: the **insula** (insular lobe) and the **limbic lobe** (cingulate and parahippocampal gyri, etc.). The 3D model already has them as separate meshes. Notes for later: the insula is hidden inside the lateral sulcus, so it's reached through the layer control or the list. The limbic lobe would have to leave out the hippocampus (one mesh can belong to only one structure). And "limbic" is a debated concept, so that page needs careful sourcing. (Decided by the owner 2026-12-06.)
 
