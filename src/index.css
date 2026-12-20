@@ -228,14 +228,20 @@ body {
   color: color-mix(in srgb, CanvasText 70%, transparent);
 }
 
-/* A hidden structure's name is dimmed, so the list shows what is missing from the 3D view. */
-.structure-list li[data-hidden] .structure-list-name {
-  opacity: 0.5;
+/*
+ * A hidden structure's name is dimmed, so the list shows what is missing from the 3D view.
+ * 60 % still keeps a contrast of at least 4.5:1 (WCAG AA) in light and dark mode, also on
+ * the hover background; the earlier opacity 0.5 went down to 2.5:1 for the Latin name.
+ */
+.structure-list li[data-hidden] .structure-list-name,
+.structure-list li[data-hidden] .structure-list-latin {
+  color: color-mix(in srgb, CanvasText 60%, transparent);
 }
 
+/* A darker green on light backgrounds and a lighter one on dark, for 4.5:1 or more. */
 .structure-list-explored {
   flex: none;
-  color: #2e9e4f;
+  color: light-dark(#17652f, #3fb866);
   font-weight: 700;
 }
 
@@ -372,6 +378,37 @@ body {
 /* The canvas takes mouse and touch input itself, so stop the browser from scrolling the page. */
 .viewer canvas {
   touch-action: none;
+}
+
+/* Keyboard focus on the 3D view: a ring just inside its edge (outside, it would be cut off). */
+.viewer-canvas:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: -3px;
+}
+
+/* "Arrow keys turn the brain…", shown only while the 3D view has keyboard focus. */
+.viewer-keys {
+  display: none;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  max-width: 13rem;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  background: Canvas;
+  color: CanvasText;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.viewer:has(.viewer-canvas:focus-visible) .viewer-keys {
+  display: block;
+}
+
+/* Below the starting hint while it is shown. */
+.viewer:has(.starting-hint) .viewer-keys {
+  top: 5.5rem;
 }
 
 /* Over a structure: a pointer cursor shows it can be clicked. */
