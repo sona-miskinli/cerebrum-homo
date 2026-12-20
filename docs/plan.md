@@ -141,7 +141,8 @@ Exception (decided by the owner 2026-12-19): T3.7–T3.12 skip step 3. Claude ch
 | `cortexOpacity` | 1 = solid, 0 = hidden (layer control) |
 | `cortexFade` | Whether the latest `cortexOpacity` change fades (selecting a structure) or switches at once (layer control) |
 | `exploredIds` | Structures the visitor has opened; saved in `localStorage` |
-| `hintDismissed` | Whether the starting hint was closed; saved in `localStorage` |
+| `hintDismissed` | Whether the starting hint was closed (or any structure selected); saved in `localStorage` |
+| `layerHintDismissed` | Whether the "choose Solid" layer hint was closed (or Solid chosen in the layer control); saved in `localStorage` |
 
 Selecting from the 3D view, the list, search, a related-structure link or the hint all call the **same** `select(id)` action, so they always behave the same way.
 

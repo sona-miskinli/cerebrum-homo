@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } fr
 import { MathUtils, type Vector3 } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
 import { LayerControl } from '../ui/LayerControl.tsx';
+import { LayerHint } from '../ui/LayerHint.tsx';
 import { StartingHint } from '../ui/StartingHint.tsx';
 import { BrainModel } from './BrainModel.tsx';
 import { structureFocus } from './focus.ts';
@@ -223,6 +224,7 @@ export function BrainViewer() {
       <LoadingMessage />
       <HoverLabel container={viewer} />
       <StartingHint />
+      <LayerHint />
       <div className="viewer-controls">
         <LayerControl />
         <button type="button" onClick={resetView}>

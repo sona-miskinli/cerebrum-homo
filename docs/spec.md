@@ -87,6 +87,7 @@ The selected structure stays highlighted; the camera smoothly turns to face it.
 ### 6.6 Starting hints
 - First-time visitors see a short, dismissible hint, e.g. *"Click any part of the brain to learn about it. Not sure where to start? Try the hippocampus."*
 - The hint's suggested structure links directly to that structure.
+- While the outer brain is see-through or hidden, its lobes can't be clicked (only what is inside can). Selecting a deep structure fades it on its own, so a second hint, just above the layer control, says the lobes can't be clicked and to choose **Solid** to click them again. It stays away once the visitor closes it or chooses Solid themselves. (Decided by the owner 2026-12-20.)
 
 ### 6.7 Progress
 - A small indicator: "You've explored X of N structures."

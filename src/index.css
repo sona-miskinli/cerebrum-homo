@@ -304,10 +304,9 @@ body {
   max-width: calc(100% - 2rem);
 }
 
-/* First-visit hint (spec §6.6), at the top of the 3D view. */
-.starting-hint {
+/* Hints on top of the 3D view (spec §6.6): a small box with a × to close it. */
+.viewer-hint {
   position: absolute;
-  top: 1rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -324,12 +323,22 @@ body {
   line-height: 1.4;
 }
 
-.starting-hint p {
+.viewer-hint p {
   margin: 0;
 }
 
+/* First-visit hint, at the top. */
+.starting-hint {
+  top: 1rem;
+}
+
+/* "Choose Solid…", just above the layer control it points to. */
+.layer-hint {
+  bottom: 4.25rem;
+}
+
 /* The suggested structure looks like a link but is a button: it selects, it doesn't navigate. */
-.starting-hint-link {
+.viewer-hint-link {
   font: inherit;
   padding: 0;
   border: none;
@@ -339,7 +348,7 @@ body {
   cursor: pointer;
 }
 
-.starting-hint-close {
+.viewer-hint-close {
   flex: none;
   font: inherit;
   font-size: 1.2rem;
@@ -354,7 +363,7 @@ body {
   cursor: pointer;
 }
 
-.starting-hint-close:hover {
+.viewer-hint-close:hover {
   background: color-mix(in srgb, CanvasText 10%, Canvas);
 }
 

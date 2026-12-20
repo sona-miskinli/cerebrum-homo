@@ -1,5 +1,6 @@
 import { useAppStore } from '../state/store.ts';
 import type { StructureId } from '../state/structures.ts';
+import { HintBox } from './HintBox.tsx';
 
 /** The structure the hint suggests to start with (spec §6.6). */
 export const HINT_STRUCTURE_ID: StructureId = 'hippocampus';
@@ -18,27 +19,17 @@ export interface StartingHintViewProps {
 export function StartingHintView({ dismissed, onSelect, onDismiss }: StartingHintViewProps) {
   if (dismissed) return null;
   return (
-    <aside className="starting-hint" aria-label="Getting started">
-      <p>
-        Click any part of the brain to learn about it. Not sure where to start? Try the{' '}
-        <button
-          type="button"
-          className="starting-hint-link"
-          onClick={() => onSelect(HINT_STRUCTURE_ID)}
-        >
-          hippocampus
-        </button>
-        .
-      </p>
+    <HintBox className="starting-hint" label="Getting started" onDismiss={onDismiss}>
+      Click any part of the brain to learn about it. Not sure where to start? Try the{' '}
       <button
         type="button"
-        className="starting-hint-close"
-        aria-label="Close hint"
-        onClick={onDismiss}
+        className="viewer-hint-link"
+        onClick={() => onSelect(HINT_STRUCTURE_ID)}
       >
-        ×
+        hippocampus
       </button>
-    </aside>
+      .
+    </HintBox>
   );
 }
 
