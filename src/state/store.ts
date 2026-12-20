@@ -25,6 +25,11 @@ export interface AppState {
   exploredIds: StructureId[];
   /** Whether the starting hint was closed. Saved in the browser. */
   hintDismissed: boolean;
+  /**
+   * Whether the layer hint ("choose Solid to click the lobes") was closed, or the visitor has
+   * chosen Solid themselves. Saved in the browser.
+   */
+  layerHintDismissed: boolean;
 
   /**
    * The one way to select a structure, whether from the 3D view, the list, search,
@@ -32,13 +37,17 @@ export interface AppState {
    * Selecting a structure marks it explored and shows it again if it was hidden. It also
    * makes sure it can be seen (spec §6.4): a deep structure makes a solid outer brain
    * see-through, and a lobe makes a see-through or hidden outer brain solid again. Both
-   * fade gradually; the layer control (`setCortexOpacity`) switches at once.
+   * fade gradually; the layer control (`setCortexOpacity`) switches at once. The first
+   * selection also closes the starting hint for good (spec §6.6): the visitor has found
+   * out how the site works.
    */
   select: (id: StructureId | null) => void;
   setHovered: (id: StructureId | null) => void;
   setHidden: (id: StructureId, hidden: boolean) => void;
+  /** The layer control. Choosing Solid also closes the layer hint for good. */
   setCortexOpacity: (opacity: number) => void;
   dismissHint: () => void;
+  dismissLayerHint: () => void;
 }
 
 /**
@@ -53,19 +62,20 @@ function visibleOpacity(id: StructureId, opacity: number): number {
 }
 
 /** The part of the state that is saved in the browser between visits. */
-type SavedState = Pick<AppState, 'exploredIds' | 'hintDismissed'>;
+type SavedState = Pick<AppState, 'exploredIds' | 'hintDismissed' | 'layerHintDismissed'>;
 
 const STORAGE_KEY = 'cerebrum-homo';
 
 /** Saved data can be old or edited by hand, so keep only what still makes sense. */
 function readSavedState(saved: unknown): Partial<SavedState> {
   if (typeof saved !== 'object' || saved === null) return {};
-  const { exploredIds, hintDismissed } = saved as Record<string, unknown>;
+  const { exploredIds, hintDismissed, layerHintDismissed } = saved as Record<string, unknown>;
   return {
     ...(Array.isArray(exploredIds) && {
       exploredIds: [...new Set(exploredIds.filter(isStructureId))],
     }),
     ...(typeof hintDismissed === 'boolean' && { hintDismissed }),
+    ...(typeof layerHintDismissed === 'boolean' && { layerHintDismissed }),
   };
 }
 
@@ -88,6 +98,7 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
         cortexFade: false,
         exploredIds: [],
         hintDismissed: false,
+        layerHintDismissed: false,
 
         select: (id) =>
           set((state) => {
@@ -100,6 +111,7 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
                 ? state.exploredIds
                 : [...state.exploredIds, id],
               hiddenIds: state.hiddenIds.filter((hiddenId) => hiddenId !== id),
+              hintDismissed: true,
             };
           }),
 
@@ -116,9 +128,19 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
           }),
 
         setCortexOpacity: (opacity) =>
-          set({ cortexOpacity: Math.min(1, Math.max(0, opacity)), cortexFade: false }),
+          set(() => {
+            const cortexOpacity = Math.min(1, Math.max(0, opacity));
+            return {
+              cortexOpacity,
+              cortexFade: false,
+              // Choosing Solid is what the layer hint suggests: the visitor knows it now.
+              ...(cortexOpacity === 1 && { layerHintDismissed: true }),
+            };
+          }),
 
         dismissHint: () => set({ hintDismissed: true }),
+
+        dismissLayerHint: () => set({ layerHintDismissed: true }),
       }),
       {
         name: STORAGE_KEY,
@@ -127,6 +149,7 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
         partialize: (state): SavedState => ({
           exploredIds: state.exploredIds,
           hintDismissed: state.hintDismissed,
+          layerHintDismissed: state.layerHintDismissed,
         }),
         merge: (saved, current) => ({ ...current, ...readSavedState(saved) }),
       },

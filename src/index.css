@@ -304,6 +304,69 @@ body {
   max-width: calc(100% - 2rem);
 }
 
+/* Hints on top of the 3D view (spec §6.6): a small box with a × to close it. */
+.viewer-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: min(32rem, calc(100% - 2rem));
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+  line-height: 1.4;
+}
+
+.viewer-hint p {
+  margin: 0;
+}
+
+/* First-visit hint, at the top. */
+.starting-hint {
+  top: 1rem;
+}
+
+/* "Choose Solid…", just above the layer control it points to. */
+.layer-hint {
+  bottom: 4.25rem;
+}
+
+/* The suggested structure looks like a link but is a button: it selects, it doesn't navigate. */
+.viewer-hint-link {
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  color: LinkText;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.viewer-hint-close {
+  flex: none;
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.3rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.viewer-hint-close:hover {
+  background: color-mix(in srgb, CanvasText 10%, Canvas);
+}
+
 /* "Outer brain: Solid | See-through | Hidden": three buttons joined into one bar. */
 .layer-control {
   display: flex;

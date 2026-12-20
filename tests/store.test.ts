@@ -39,6 +39,7 @@ describe('store', () => {
     expect(state.cortexOpacity).toBe(1);
     expect(state.exploredIds).toEqual([]);
     expect(state.hintDismissed).toBe(false);
+    expect(state.layerHintDismissed).toBe(false);
   });
 
   describe('select', () => {
@@ -198,12 +199,14 @@ describe('store', () => {
         state: {
           exploredIds: ['hippocampus', 'pineal-gland', 42, 'hippocampus'],
           hintDismissed: 'yes',
+          layerHintDismissed: 1,
         },
         version: 1,
       });
       const state = newStore({ 'cerebrum-homo': saved }).store.getState();
       expect(state.exploredIds).toEqual(['hippocampus']);
       expect(state.hintDismissed).toBe(false);
+      expect(state.layerHintDismissed).toBe(false);
 
       const garbage = newStore({ 'cerebrum-homo': 'not json' }).store.getState();
       expect(garbage.exploredIds).toEqual([]);
