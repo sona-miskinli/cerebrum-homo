@@ -20,7 +20,7 @@ const START_TARGET = [0, 0, 0] as const;
  * How gently the camera glides to a selected structure: camera-controls' `smoothTime`, the
  * rough time in seconds to get there (its default, used for zooming, is 0.25).
  */
-const FOCUS_SMOOTH_TIME = 0.8;
+const FOCUS_SMOOTH_TIME = 0.4;
 
 /** camera-controls' default `smoothTime`, for zooming, dragging to a stop and resetting. */
 const NORMAL_SMOOTH_TIME = 0.25;

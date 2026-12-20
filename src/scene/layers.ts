@@ -53,7 +53,7 @@ export function layerLook(opacity: number) {
  * How long the outer brain takes to fade when a structure is selected, in seconds. About as
  * long as the camera's glide to the structure, so both move together.
  */
-export const FADE_SECONDS = 1.0;
+export const FADE_SECONDS = 0.5;
 
 /**
  * The outer brain's opacity `elapsed` seconds into a fade from `from` to `to`. It starts
