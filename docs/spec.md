@@ -195,5 +195,5 @@ Nothing at the moment. (A custom domain can still be added later.)
 ## 11. Licenses (planned)
 
 - **Code:** MIT (see `LICENSE`)
-- **Written content** (`content/`): CC BY 4.0 (to confirm)
+- **Written content** (`content/`): CC BY 4.0 (confirmed by the owner 2026-12-20)
 - **3D model** (`models/`): CC BY 4.0, with credit to the HRA / HuBMAP and the Allen Institute (credit line in `models/SOURCE.md`)

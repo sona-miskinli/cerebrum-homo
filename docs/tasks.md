@@ -134,9 +134,10 @@
   *Done when:* the count survives a page reload.
   > *Note:* `src/ui/Progress.tsx` shows "You've explored X of 9 structures" in the header, next to the title (plan §5.3). The count is the length of the store's `exploredIds`, which was already saved in the browser (T4.3), so this task only had to show it; 9 comes from `STRUCTURE_IDS`. It is an `aria-live="polite"` region, so screen readers hear the new count after a selection. `tests/progress.test.tsx` checks 0 at the start, that each structure counts once, 9 of 9 with everything opened, and that the count survives a reload (two stores sharing one in-memory storage). Checked in the browser: 1 → 3 after opening two structures from the list, still 3 after reloading the page, no console errors.
 
-- [ ] **T4.7 About page** 👤
+- [x] **T4.7 About page** 👤
   Spec §6.8: project, sober principles, evidence legend, model credits and license, medical note, licenses. Mention that the model is mirrored from one hemisphere.
   *Done when:* 👤 the owner approves the text.
+  > *Note:* Approved by the owner as is (2026-12-20). `src/ui/About.tsx`: an About button at the right of the header opens a full-page overlay, a native `<dialog>` opened with `showModal()`, so the browser keeps focus inside it, closes it with Escape and returns focus to the button. Sections: what this is, the sober rules, the evidence legend (built from `EVIDENCE_TEXT`, so it matches the info panel), the 3D model credit line from `models/SOURCE.md` plus the mirrored-hemispheres note, not medical advice, licenses (code MIT, content and model CC BY 4.0, libraries MIT). The mirroring note cites Toga & Thompson (2003), *Mapping brain asymmetry*, doi:10.1038/nrn1009 (checked in Crossref and PubMed, PMID 12511860; PubMed has no abstract). The header now also shows "For learning, not medical advice", since spec §5.5 asks for a visible note. The owner confirmed CC BY 4.0 for the written content; "to confirm" is gone from spec §11 and the README. `tests/about.test.tsx` checks the legend, credit, licenses, medical note and the closed dialog. Checked in the browser: Enter, Escape and Close work, focus returns to the button, no console errors.
 
 ## Phase 5: Finishing v1
 

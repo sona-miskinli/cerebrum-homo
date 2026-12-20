@@ -40,7 +40,7 @@ Pull requests run the same checks and build, but don't publish.
 ## Licenses
 
 - **Code:** MIT (see [`LICENSE`](LICENSE))
-- **Written content** (`content/`): CC BY 4.0 *(to confirm)*
+- **Written content** (`content/`): CC BY 4.0
 - **3D model** (`models/`): CC BY 4.0, from the Human Reference Atlas (HuBMAP / NIH), based on the Allen Human Reference Atlas. See [`models/SOURCE.md`](models/SOURCE.md)
 
 *Educational project. Not medical advice.*
