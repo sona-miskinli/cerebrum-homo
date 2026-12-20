@@ -1,7 +1,10 @@
 import { useStore } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
-import { isStructureId, type StructureId } from './structures.ts';
+import { DEEP_STRUCTURE_IDS, isStructureId, type StructureId } from './structures.ts';
+
+/** `cortexOpacity` of the layer control's "See-through" step (spec §6.4). */
+export const SEE_THROUGH_OPACITY = 0.15;
 
 /** App state from plan §5.1. */
 export interface AppState {
@@ -21,7 +24,8 @@ export interface AppState {
   /**
    * The one way to select a structure, whether from the 3D view, the list, search,
    * a related-structure link or the hint. `null` clears the selection (back to the overview).
-   * Selecting a structure marks it explored and shows it again if it was hidden.
+   * Selecting a structure marks it explored and shows it again if it was hidden. Selecting
+   * a deep structure while the outer brain is solid makes the outer brain see-through.
    */
   select: (id: StructureId | null) => void;
   setHovered: (id: StructureId | null) => void;
@@ -69,8 +73,11 @@ export function createAppStore(storage: () => StateStorage = browserStorage) {
         select: (id) =>
           set((state) => {
             if (id === null) return { selectedId: null };
+            // A deep structure can't be seen through a solid outer brain, so fade it.
+            const revealDeep = DEEP_STRUCTURE_IDS.includes(id) && state.cortexOpacity === 1;
             return {
               selectedId: id,
+              ...(revealDeep && { cortexOpacity: SEE_THROUGH_OPACITY }),
               exploredIds: state.exploredIds.includes(id)
                 ? state.exploredIds
                 : [...state.exploredIds, id],

@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import mapping from '../models/mapping.json';
 import {
   applyLayer,
+  FADE_SECONDS,
+  fadeStep,
   findOuterLayer,
   isOuterLayer,
   LAYER_STEPS,
@@ -111,5 +113,29 @@ describe('applyLayer', () => {
       opacity: 1,
       visible: true,
     });
+  });
+});
+
+describe('fadeStep', () => {
+  it('moves toward the target at an even speed, both ways', () => {
+    const tenth = FADE_SECONDS / 10;
+    expect(fadeStep(1, 0, tenth)).toBeCloseTo(0.9);
+    expect(fadeStep(0, 1, tenth)).toBeCloseTo(0.1);
+  });
+
+  it('lands exactly on the target instead of overshooting', () => {
+    expect(fadeStep(0.2, 0.15, FADE_SECONDS)).toBe(0.15);
+    expect(fadeStep(0.15, 0.15, 0.016)).toBe(0.15);
+  });
+
+  it('fades from solid to see-through in under FADE_SECONDS at 60 frames a second', () => {
+    let shown = 1;
+    let frames = 0;
+    while (shown !== 0.15 && frames < 1000) {
+      shown = fadeStep(shown, 0.15, 1 / 60);
+      frames++;
+    }
+    expect(shown).toBe(0.15);
+    expect(frames / 60).toBeLessThanOrEqual(FADE_SECONDS);
   });
 });

@@ -26,8 +26,15 @@ function AutoRotate({
   controls: RefObject<CameraControls | null>;
   enabled: boolean;
 }) {
+  // The canvas only draws when asked (frameloop="demand"), so keep asking while rotating.
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    if (enabled) invalidate();
+  }, [enabled, invalidate]);
   useFrame((_, delta) => {
-    if (enabled) controls.current?.rotate(AUTO_ROTATE_SPEED * delta, 0, false);
+    if (!enabled) return;
+    controls.current?.rotate(AUTO_ROTATE_SPEED * delta, 0, false);
+    invalidate();
   });
   return null;
 }
@@ -153,6 +160,10 @@ export function BrainViewer() {
   return (
     <div className="viewer" ref={viewer} data-hovering={hovering || undefined}>
       <Canvas
+        // Draw a new frame only when something changes (camera move, hover, fade), not 60
+        // times a second while the brain sits still. Constant redrawing kept the graphics
+        // chip busy and made scrolling the info panel stutter.
+        frameloop="demand"
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
         onPointerEnter={() => (pointerInside.current = true)}

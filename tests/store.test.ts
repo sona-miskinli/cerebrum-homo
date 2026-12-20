@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import type { StateStorage } from 'zustand/middleware';
 import { describe, expect, it } from 'vitest';
-import { createAppStore } from '../src/state/store.ts';
-import { STRUCTURE_IDS } from '../src/state/structures.ts';
+import { createAppStore, SEE_THROUGH_OPACITY } from '../src/state/store.ts';
+import { DEEP_STRUCTURE_IDS, STRUCTURE_IDS } from '../src/state/structures.ts';
 
 /** A stand-in for the browser's localStorage. Sharing one between two stores acts like a page reload. */
 function memoryStorage(initial: Record<string, string> = {}) {
@@ -67,6 +67,30 @@ describe('store', () => {
       store.getState().setHidden('amygdala', true);
       store.getState().select('thalamus');
       expect(store.getState().hiddenIds).toEqual(['amygdala']);
+    });
+
+    it.each(['thalamus', 'hippocampus', 'amygdala'] as const)(
+      'makes a solid outer brain see-through when %s is selected',
+      (id) => {
+        const { store } = newStore();
+        store.getState().select(id);
+        expect(store.getState().cortexOpacity).toBe(SEE_THROUGH_OPACITY);
+      },
+    );
+
+    it('leaves a hidden or see-through outer brain as it is', () => {
+      const { store } = newStore();
+      store.getState().setCortexOpacity(0);
+      store.getState().select('hippocampus');
+      expect(store.getState().cortexOpacity).toBe(0);
+    });
+
+    it('leaves the outer brain solid for the lobes, cerebellum and brainstem', () => {
+      const { store } = newStore();
+      for (const id of STRUCTURE_IDS.filter((s) => !DEEP_STRUCTURE_IDS.includes(s))) {
+        store.getState().select(id);
+        expect(store.getState().cortexOpacity).toBe(1);
+      }
     });
   });
 

@@ -19,3 +19,9 @@ export type StructureId = (typeof STRUCTURE_IDS)[number];
 export function isStructureId(value: unknown): value is StructureId {
   return typeof value === 'string' && (STRUCTURE_IDS as readonly string[]).includes(value);
 }
+
+/**
+ * The structures that sit deep inside the forebrain, hidden behind the outer brain while it
+ * is solid. Selecting one fades the outer brain to see-through (spec §6.4).
+ */
+export const DEEP_STRUCTURE_IDS: readonly StructureId[] = ['thalamus', 'hippocampus', 'amygdala'];

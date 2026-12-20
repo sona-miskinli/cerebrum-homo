@@ -1,5 +1,6 @@
 import { Mesh, type Material, type Object3D } from 'three';
-import type { StructureId } from '../state/structures.ts';
+import { SEE_THROUGH_OPACITY } from '../state/store.ts';
+import { DEEP_STRUCTURE_IDS, type StructureId } from '../state/structures.ts';
 import { findStructure } from './meshMapping.ts';
 
 /**
@@ -12,9 +13,7 @@ import { findStructure } from './meshMapping.ts';
 export const ALWAYS_SOLID: readonly StructureId[] = [
   'cerebellum',
   'brainstem',
-  'thalamus',
-  'hippocampus',
-  'amygdala',
+  ...DEEP_STRUCTURE_IDS,
 ];
 
 /** Whether a mesh of this structure (null = unmapped) belongs to the fading outer layer. */
@@ -25,7 +24,7 @@ export function isOuterLayer(id: StructureId | null): boolean {
 /** The steps of the layer control: the value of `cortexOpacity` for each. */
 export const LAYER_STEPS = [
   { label: 'Solid', opacity: 1 },
-  { label: 'See-through', opacity: 0.15 },
+  { label: 'See-through', opacity: SEE_THROUGH_OPACITY },
   { label: 'Hidden', opacity: 0 },
 ] as const;
 
@@ -39,6 +38,19 @@ export function layerLook(opacity: number) {
     transparent: opacity < 1,
     pickable: opacity >= 1,
   };
+}
+
+/** How long the outer brain takes to fade all the way from solid to hidden, in seconds. */
+export const FADE_SECONDS = 0.6;
+
+/**
+ * One animation frame of a fade: moves the shown opacity toward the target at an even speed,
+ * landing exactly on the target. `delta` is the time since the last frame, in seconds.
+ */
+export function fadeStep(shown: number, target: number, delta: number): number {
+  const step = delta / FADE_SECONDS;
+  if (Math.abs(target - shown) <= step) return target;
+  return shown + Math.sign(target - shown) * step;
 }
 
 /** Normal three.js picking, and a version that never hits anything. */
