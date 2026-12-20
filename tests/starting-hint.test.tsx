@@ -7,6 +7,9 @@ import type { StructureId } from '../src/state/structures.ts';
 import { LayerHintView } from '../src/ui/LayerHint.tsx';
 import { HINT_STRUCTURE_ID, StartingHintView } from '../src/ui/StartingHint.tsx';
 
+/** A stand-in click event: the button pressed, which here is not inside a 3D view. */
+const CLICK = { currentTarget: { closest: () => null } };
+
 /** Every `<button>` in a React element tree (no DOM needed), with its label and click handler. */
 function findButtons(node: ReactNode): { label: string; onClick: () => void }[] {
   if (Array.isArray(node)) return node.flatMap(findButtons);
@@ -16,12 +19,13 @@ function findButtons(node: ReactNode): { label: string; onClick: () => void }[] 
   }
   const props = node.props as {
     children?: ReactNode;
-    onClick?: () => void;
+    onClick?: (event: typeof CLICK) => void;
     'aria-label'?: string;
   };
+  const onClick = props.onClick;
   const found =
-    node.type === 'button' && props.onClick
-      ? [{ label: props['aria-label'] ?? String(props.children), onClick: props.onClick }]
+    node.type === 'button' && onClick
+      ? [{ label: props['aria-label'] ?? String(props.children), onClick: () => onClick(CLICK) }]
       : [];
   return [...found, ...findButtons(props.children)];
 }

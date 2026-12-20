@@ -1,6 +1,7 @@
 import { useAppStore } from '../state/store.ts';
 import type { StructureId } from '../state/structures.ts';
 import { HintBox } from './HintBox.tsx';
+import { selectAndFocusInfo } from './infoFocus.ts';
 
 /** The structure the hint suggests to start with (spec §6.6). */
 export const HINT_STRUCTURE_ID: StructureId = 'hippocampus';
@@ -40,7 +41,9 @@ export function StartingHintView({ dismissed, onSelect, onDismiss }: StartingHin
  */
 export function StartingHint() {
   const dismissed = useAppStore((s) => s.hintDismissed);
-  const select = useAppStore((s) => s.select);
   const dismissHint = useAppStore((s) => s.dismissHint);
-  return <StartingHintView dismissed={dismissed} onSelect={select} onDismiss={dismissHint} />;
+  // The link disappears with the hint, so focus moves on to the hippocampus's info.
+  return (
+    <StartingHintView dismissed={dismissed} onSelect={selectAndFocusInfo} onDismiss={dismissHint} />
+  );
 }

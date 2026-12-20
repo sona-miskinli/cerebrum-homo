@@ -4,6 +4,13 @@ import type { Evidence, Overview, Source, Structure } from '../content/schema.ts
 import { appStore, useAppStore } from '../state/store.ts';
 import { isStructureId, type StructureId } from '../state/structures.ts';
 import { EvidenceLabel } from './EvidenceLabel.tsx';
+import {
+  escapeGoesBack,
+  focusInfoTitle,
+  INFO_TITLE_ID,
+  selectAndFocusInfo,
+  takeFocusRequest,
+} from './infoFocus.ts';
 import { Markdown } from './Markdown.tsx';
 
 /** One statement with its evidence: an `involvedIn` item, or an overview `claim`. */
@@ -91,7 +98,10 @@ function InfoHeader({
 }) {
   return (
     <header className="info-header">
-      <h2 id="info-title">{name}</h2>
+      {/* tabIndex -1: not a Tab stop, but focus can be moved here (see infoFocus.ts). */}
+      <h2 id={INFO_TITLE_ID} tabIndex={-1}>
+        {name}
+      </h2>
       <p className="info-latin" lang="la">
         {latinName}
       </p>
@@ -102,18 +112,13 @@ function InfoHeader({
   );
 }
 
-/** Selects a structure the same way a click in the 3D view does (plan §5.1). */
-function selectStructure(id: StructureId) {
-  appStore.getState().select(id);
-}
-
 /**
  * Everything spec §6.3 asks for about one structure. Clicking a related structure calls
  * `onSelect`, which selects it in the app; tests pass their own.
  */
 export function StructureInfo({
   structure,
-  onSelect = selectStructure,
+  onSelect = selectAndFocusInfo,
 }: {
   structure: Structure;
   onSelect?: (id: StructureId) => void;
@@ -205,7 +210,9 @@ export function OverviewInfo({ overview }: { overview: Overview }) {
 
 /**
  * The panel on the right (spec §6.3, plan §5.3): the selected structure, or the whole-brain
- * overview when nothing is selected. It scrolls back to the top whenever the selection changes.
+ * overview when nothing is selected. It scrolls back to the top whenever the selection changes,
+ * and moves keyboard focus to its heading when a button that disappeared asked for it.
+ * Escape goes back to the whole brain (see `escapeGoesBack`).
  */
 export function InfoPanel() {
   const selectedId = useAppStore((s) => s.selectedId);
@@ -213,17 +220,30 @@ export function InfoPanel() {
 
   useEffect(() => {
     panel.current?.scrollTo({ top: 0 });
+    if (takeFocusRequest()) focusInfoTitle();
   }, [selectedId]);
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!escapeGoesBack(target, appStore.getState().selectedId)) return;
+      // Focus inside the panel would vanish with it, so it moves to the new heading.
+      // Focus elsewhere (the list, the 3D view) stays where it is.
+      const active = document.activeElement;
+      const focusInPanel = active === document.body || !!panel.current?.contains(active);
+      if (focusInPanel) selectAndFocusInfo(null);
+      else appStore.getState().select(null);
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
-    <aside className="info-panel" ref={panel} aria-labelledby="info-title">
+    <aside className="info-panel" ref={panel} aria-labelledby={INFO_TITLE_ID}>
       {selectedId ? (
         <>
-          <button
-            type="button"
-            className="info-back"
-            onClick={() => appStore.getState().select(null)}
-          >
+          <button type="button" className="info-back" onClick={() => selectAndFocusInfo(null)}>
             ← The whole brain
           </button>
           <StructureInfo structure={STRUCTURES[selectedId]} />

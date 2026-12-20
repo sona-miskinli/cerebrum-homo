@@ -1,8 +1,17 @@
 import { CameraControls, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react';
 import { MathUtils, type Vector3 } from 'three';
 import { appStore, useAppStore } from '../state/store.ts';
+import { cameraKeyMove } from './cameraKeys.ts';
 import { LayerControl } from '../ui/LayerControl.tsx';
 import { LayerHint } from '../ui/LayerHint.tsx';
 import { StartingHint } from '../ui/StartingHint.tsx';
@@ -188,6 +197,17 @@ export function BrainViewer() {
     controls.current?.setLookAt(...START_POSITION, ...START_TARGET, true);
   }
 
+  /** Arrow keys turn the brain, + and − zoom, while the 3D view has keyboard focus. */
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const move = cameraKeyMove(event.key);
+    const cameraControls = controls.current;
+    if (!move || !cameraControls || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault(); // the page itself should not scroll
+    setAutoRotate(false);
+    if (move.kind === 'rotate') void cameraControls.rotate(move.azimuth, move.polar, true);
+    else void cameraControls.dolly(move.distance, true);
+  }
+
   return (
     <div className="viewer" ref={viewer} data-hovering={hovering || undefined}>
       <Canvas
@@ -197,6 +217,13 @@ export function BrainViewer() {
         frameloop="demand"
         camera={{ position: [...START_POSITION], fov: 40, near: 0.01, far: 10 }}
         aria-label="Interactive 3D model of the human brain"
+        // A Tab stop, so the brain can be turned and zoomed with the keyboard too. The
+        // structure list is the keyboard way to select structures.
+        className="viewer-canvas"
+        tabIndex={0}
+        role="group"
+        aria-describedby="viewer-keys"
+        onKeyDown={onKeyDown}
         onPointerEnter={() => (pointerInside.current = true)}
         onPointerLeave={() => (pointerInside.current = false)}
         // A click that hits no mesh at all clears the selection. R3F only reports it when
@@ -221,6 +248,9 @@ export function BrainViewer() {
         <AutoRotate controls={controls} enabled={autoRotate} />
         <HoverFollowsCamera controls={controls} pointerInside={pointerInside} />
       </Canvas>
+      <p className="viewer-keys" id="viewer-keys">
+        Arrow keys turn the brain, + and − zoom. Choose structures in the list.
+      </p>
       <LoadingMessage />
       <HoverLabel container={viewer} />
       <StartingHint />
