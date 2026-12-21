@@ -168,16 +168,16 @@ A future guided tour will simply be an ordered list of structure `id`s, using th
 
 ## 9. Acceptance criteria (v1 is done when…)
 
-- [ ] The 3D brain loads and can be rotated, zoomed and reset in all four desktop browsers.
-- [ ] All 9 structures can be selected both by clicking in 3D and from the list.
-- [ ] Hippocampus, amygdala and thalamus can be revealed and selected using the layer control.
-- [ ] Every structure's info panel shows all fields from §6.3, including its Latin name.
-- [ ] Every `involvedIn` item has an evidence label and at least one source.
-- [ ] Related structures in the info panel are clickable and select that structure.
-- [ ] Search filters the list correctly.
-- [ ] Progress indicator updates and survives a page reload.
-- [ ] About/credits page exists with model credit, licenses and the medical note.
-- [ ] Meets the performance target in §8 on an average laptop.
+- [x] The 3D brain loads and can be rotated, zoomed and reset in all four desktop browsers.
+- [x] All 9 structures can be selected both by clicking in 3D and from the list.
+- [x] Hippocampus, amygdala and thalamus can be revealed and selected using the layer control.
+- [x] Every structure's info panel shows all fields from §6.3, including its Latin name.
+- [x] Every `involvedIn` item has an evidence label and at least one source.
+- [x] Related structures in the info panel are clickable and select that structure.
+- [x] Search filters the list correctly.
+- [x] Progress indicator updates and survives a page reload.
+- [x] About/credits page exists with model credit, licenses and the medical note.
+- [x] Meets the performance target in §8 on an average laptop.
 
 ## 10. Decisions and open questions
 
