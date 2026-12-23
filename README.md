@@ -2,7 +2,29 @@
 
 An interactive 3D website that gives people a **sober, evidence-based understanding of the human brain**. Visitors explore a realistic 3D brain by clicking on the structures they're curious about; every claim is labeled by how strong the evidence is and backed by a source.
 
-🚧 Early stage: the project is being built with spec-driven development.
+**Explore it here: https://sona-miskinli.github.io/cerebrum-homo/**
+
+[![The site with the temporal lobe selected: a structure list on the left, the 3D brain in the middle and the info panel on the right](docs/images/screenshot.png)](https://sona-miskinli.github.io/cerebrum-homo/)
+
+## What you can do
+
+- **Turn and zoom** a 3D brain made from a real anatomical atlas, not an artist's guess.
+- **Click a structure**, or find it in the list or with the search, by its English or Latin name. Version 1 covers nine: the four lobes, the cerebellum, the brainstem, the thalamus, the hippocampus and the amygdala.
+- **Look inside**: make the outer brain see-through or hide it to reach the deep structures.
+- **See how sure science is.** Every claim has sources and one of four labels:
+
+| Label | Meaning |
+|-------|---------|
+| 🟢 Well established | Consistent findings across many studies and methods; textbook consensus |
+| 🟡 Supported, still debated | Good evidence, but details or interpretation are actively debated |
+| 🟠 Early or weak evidence | Few studies, small samples, or mostly indirect evidence |
+| 🔴 Myth | Contradicted by the evidence |
+
+Every structure also has a "What we don't know" note.
+
+The site is made for current desktop versions of Chrome, Firefox, Safari and Edge, on screens at least 1280 px wide. It isn't designed for phones yet. Ideas for later versions are in [`docs/spec.md`](docs/spec.md) (section 3).
+
+Found a mistake, in the text or on the site? Please [open an issue](https://github.com/sona-miskinli/cerebrum-homo/issues), with a source if it's about the content.
 
 ## How to run
 
