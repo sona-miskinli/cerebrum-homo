@@ -160,4 +160,4 @@
 
 - [ ] **T5.5 Launch v1** 👤
   Final README, version tag `v1.0.0`, share the link.
-  > *Note (in progress):* README finished (link, screenshot, what you can do, evidence labels, how to report a mistake) and version set to 1.0.0 in `package.json`. Still to do once the owner approves: merge, put the tag `v1.0.0` on the merge commit in `main`, check the live site, share the link.
+  > *Note (in progress):* README finished (link, screenshot, what you can do, evidence labels, how to report a mistake) and version set to 1.0.0 in `package.json`. Added a tab icon (`public/favicon.svg`): outlines traced from the picture of our 3D model, so it is not an invented brain shape; this also ends the `/favicon.ico` 404 from T5.3. Still to do once the owner approves: merge, put the tag `v1.0.0` on the merge commit in `main`, check the live site, share the link.
